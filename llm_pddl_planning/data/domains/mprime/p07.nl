@@ -1,0 +1,82 @@
+You are immersed in a world where provinces, planets, foods, and emotions interact in complex ways, with the objective of addressing cravings and establishing harmonious relationships.
+
+Initially:
+- There are foods: mutton, haroset, popover, shrimp, snickers, pepper, pea, muffin, lobster, and pear.
+- There are pleasures: stimulation and learning.
+- There are pains: grief, depression, anger, loneliness, angina, jealousy, hangover, boils, dread, sciatica, abrasion, prostatitis, laceration, anxiety, and multiple instances of some pains with numerical suffixes indicating different instances (e.g., dread-3, depression-4, etc.).
+- There are provinces: arizona, manitoba, moravia, and surrey.
+- There are planets: mercury and saturn.
+- The following harmonies exist:
+  - Stimulation is in harmony with saturn.
+  - Learning is in harmony with saturn.
+- The following eating relationships exist:
+  - Mutton can be eaten to crave muffin.
+  - Pepper can be eaten to crave pea.
+  - Mutton can be eaten to crave pea.
+  - Muffin can be eaten to crave popover.
+  - Pea can be eaten to crave mutton.
+  - Popover can be eaten to crave lobster.
+  - Snickers can be eaten to crave shrimp.
+  - Shrimp can be eaten to crave snickers.
+  - Shrimp can be eaten to crave pepper.
+  - Pepper can be eaten to crave pear.
+  - Pepper can be eaten to crave shrimp.
+  - Pear can be eaten to crave lobster.
+  - Lobster can be eaten to crave haroset.
+  - Lobster can be eaten to crave muffin.
+  - Popover can be eaten to crave muffin.
+  - Lobster can be eaten to crave pear.
+  - Lobster can be eaten to crave popover.
+  - Snickers can be eaten to crave popover.
+  - Snickers can be eaten to crave pea.
+  - Haroset can be eaten to crave lobster.
+  - Pear can be eaten to crave pepper.
+  - Haroset can be eaten to crave shrimp.
+  - Muffin can be eaten to crave mutton.
+- The following cravings exist:
+  - Angina-8 craves muffin.
+  - Boils-15 craves pear.
+  - Anger craves mutton.
+  - Abrasion craves snickers.
+  - Depression-4 craves pea.
+  - Abrasion-1 craves pea.
+  - Hangover craves shrimp.
+  - Learning craves pea.
+  - Angina craves haroset.
+  - Stimulation craves snickers.
+  - Laceration craves pepper.
+  - Sciatica-16 craves lobster.
+  - Sciatica craves snickers.
+  - Grief-5 craves lobster.
+  - Anger-6 craves lobster.
+  - Jealousy craves popover.
+  - Anxiety craves pepper.
+  - Loneliness craves haroset.
+  - Dread-3 craves pea.
+  - Dread craves snickers.
+  - Prostatitis craves snickers.
+  - Prostatitis-7 craves lobster.
+  - Grief craves mutton.
+  - Depression craves mutton.
+  - Boils craves shrimp.
+  - Loneliness-2 craves pea.
+- The following foods are located in provinces:
+  - Muffin is in arizona.
+  - Pea is in moravia.
+  - Popover is in manitoba.
+  - Shrimp is in moravia.
+  - Snickers is in arizona.
+  - Haroset is in arizona.
+  - Pepper is in manitoba.
+  - Lobster is in surrey.
+  - Pear is in arizona.
+  - Mutton is in arizona.
+- The following attacks exist between provinces:
+  - Manitoba attacks moravia.
+  - Moravia attacks surrey.
+  - Arizona attacks manitoba.
+- The following orbital relationship exists:
+  - Mercury orbits saturn.
+
+Your goal is to achieve the following:
+- Jealousy craves muffin.

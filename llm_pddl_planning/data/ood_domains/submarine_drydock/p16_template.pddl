@@ -1,0 +1,6 @@
+(define (problem dock_drydockprob4398)
+    (:domain submarine_drydock)
+    (:objects dock_artifact0 dock_artifact1 dock_artifact2 dock_artifact3 dock_artifact4 dock_artifact5 dock_drydock0 dock_drydock1 dock_pier0 dock_pier1 dock_rack0 dock_rack1 dock_rack2 dock_rack3 dock_rack4 dock_rack5 dock_rack6 dock_rack7 dock_submarine0 dock_submarine1 dock_submarine2 dock_submarine3 dock_winch0 dock_winch1 dock_winch2 dock_winch3 dock_winch4 dock_winch5 dock_winch6 dock_winch7)
+    (:init )
+    (:goal (and ))
+)

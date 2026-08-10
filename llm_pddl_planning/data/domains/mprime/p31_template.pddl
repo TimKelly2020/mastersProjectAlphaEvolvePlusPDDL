@@ -1,0 +1,6 @@
+(define (problem strips-mprime-y-1)
+    (:domain mystery-prime-strips)
+    (:objects abrasion aesthetics alsace anger angina bacon cantelope chicken chocolate depression dread earth expectation grapefruit grief ham hangover haroset intoxication kentucky learning lemon loneliness love mars muffin neptune pistachio prostatitis quebec rest saturn sciatica snickers triumph understanding)
+    (:init )
+    (:goal (and ))
+)

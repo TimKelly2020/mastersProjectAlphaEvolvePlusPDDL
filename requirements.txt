@@ -1,0 +1,28 @@
+# Combined requirements for integrated system
+# llm-pddl-planning + openevolve
+
+# Core dependencies (both projects)
+openai>=1.12.0
+numpy>=1.22.0
+tqdm>=4.64.0
+scipy
+matplotlib
+
+# llm-pddl-planning specific
+httpx>=0.27.0
+wheel
+importlib-resources==6.1.1
+importlib-metadata==7.0.1
+fast-downward-textworld==20.6.1
+pddl==0.4.0
+backoff
+ml-collections
+ipdb
+networkx
+coloredlogs
+wandb
+
+dacite
+
+# openevolve specific
+pyyaml>=6.0

@@ -1,0 +1,54 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: marzipan, tofu, chicken, snickers, ham, and arugula.
+- There are pleasures: love, intoxication, empathy, and excitement.
+- There are pains: depression and sciatica.
+- There are provinces: manitoba, arizona, kentucky, bosnia, guanabara, and goias.
+- There are planets: uranus, earth, mars, and jupiter.
+- The following harmonies exist:
+  - Empathy is in harmony with mars.
+  - Excitement is in harmony with jupiter.
+  - Intoxication is in harmony with mars.
+  - Love is in harmony with jupiter.
+- The following eating relationships exist:
+  - Chicken can be eaten to crave arugula.
+  - Tofu can be eaten to crave arugula.
+  - Ham can be eaten to crave marzipan.
+  - Arugula can be eaten to crave tofu.
+  - Marzipan can be eaten to crave tofu.
+  - Ham can be eaten to crave snickers.
+  - Chicken can be eaten to crave ham.
+  - Chicken can be eaten to crave snickers.
+  - Snickers can be eaten to crave ham.
+  - Snickers can be eaten to crave chicken.
+  - Marzipan can be eaten to crave ham.
+  - Arugula can be eaten to crave chicken.
+  - Ham can be eaten to crave chicken.
+- The following attacks exist between provinces:
+  - Bosnia attacks guanabara.
+  - Arizona attacks kentucky.
+  - Manitoba attacks arizona.
+  - Kentucky attacks bosnia.
+  - Guanabara attacks goias.
+- The following foods are located in provinces:
+  - Tofu is in goias.
+  - Marzipan is in manitoba.
+  - Ham is in arizona.
+  - Snickers is in bosnia.
+  - Chicken is in bosnia.
+  - Arugula is in manitoba.
+- The following cravings exist:
+  - Sciatica craves arugula.
+  - Depression craves arugula.
+  - Excitement craves arugula.
+  - Empathy craves chicken.
+  - Love craves marzipan.
+  - Intoxication craves tofu.
+- The following orbital relationships exist:
+  - Uranus orbits earth.
+  - Earth orbits mars.
+  - Mars orbits jupiter.
+
+Your goal is to achieve the following:
+- Sciatica craves ham.

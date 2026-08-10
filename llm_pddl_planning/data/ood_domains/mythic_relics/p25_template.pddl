@@ -1,0 +1,6 @@
+(define (problem myth_logistics-14-0)
+    (:domain mythic_relics)
+    (:objects myth_apn1 myth_apn2 myth_apt1 myth_apt2 myth_apt3 myth_apt4 myth_apt5 myth_cit1 myth_cit2 myth_cit3 myth_cit4 myth_cit5 myth_obj11 myth_obj12 myth_obj13 myth_obj21 myth_obj22 myth_obj23 myth_obj31 myth_obj32 myth_obj33 myth_obj41 myth_obj42 myth_obj43 myth_obj51 myth_obj52 myth_obj53 myth_pos1 myth_pos2 myth_pos3 myth_pos4 myth_pos5 myth_tru1 myth_tru2 myth_tru3 myth_tru4 myth_tru5)
+    (:init )
+    (:goal (and ))
+)

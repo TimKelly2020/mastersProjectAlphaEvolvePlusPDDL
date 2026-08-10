@@ -1,0 +1,6 @@
+(define (problem strips-mprime-y-5)
+    (:domain mystery-prime-strips)
+    (:objects arizona arugula bosnia chicken depression earth empathy excitement goias guanabara ham intoxication jupiter kentucky love manitoba mars marzipan sciatica snickers tofu uranus)
+    (:init )
+    (:goal (and ))
+)

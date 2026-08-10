@@ -1,0 +1,79 @@
+You are immersed in a world where provinces, planets, foods, and emotions interact in complex ways, with the objective of addressing cravings and establishing harmonious relationships.
+
+Initially:
+- There are foods: beef, onion, tuna, flounder, cherry, muffin, and ham.
+- There are pleasures: satiety, stimulation, curiosity, and entertainment.
+- There are pains: anger, depression, prostatitis, grief, abrasion, loneliness, dread, angina, boils, laceration, sciatica, hangover, anxiety, jealousy, jealousy-2, depression-1, grief-7, dread-8, prostatitis-3, and boils-4.
+- There are provinces: alsace, arizona, kentucky, bosnia, and surrey.
+- There are planets: mercury, vulcan, pluto, and jupiter.
+- The following orbital relationships exist:
+  - Mercury orbits vulcan.
+  - Vulcan orbits pluto.
+  - Pluto orbits jupiter.
+- The following eating relationships exist:
+  - Onion can be eaten to crave muffin.
+  - Tuna can be eaten to crave muffin.
+  - Muffin can be eaten to crave ham.
+  - Flounder can be eaten to crave tuna.
+  - Tuna can be eaten to crave ham.
+  - Onion can be eaten to crave cherry.
+  - Tuna can be eaten to crave flounder.
+  - Beef can be eaten to crave tuna.
+  - Cherry can be eaten to crave flounder.
+  - Ham can be eaten to crave tuna.
+  - Onion can be eaten to crave beef.
+  - Cherry can be eaten to crave onion.
+  - Muffin can be eaten to crave tuna.
+  - Beef can be eaten to crave onion.
+  - Cherry can be eaten to crave beef.
+  - Muffin can be eaten to crave onion.
+  - Flounder can be eaten to crave cherry.
+  - Tuna can be eaten to crave beef.
+  - Ham can be eaten to crave muffin.
+- The following attacks exist between provinces:
+  - Arizona attacks kentucky.
+  - Alsace attacks arizona.
+  - Kentucky attacks bosnia.
+  - Bosnia attacks surrey.
+- The following foods are located in provinces:
+  - Beef is in surrey.
+  - Onion is in bosnia.
+  - Tuna is in kentucky.
+  - Ham is in surrey.
+  - Flounder is in kentucky.
+  - Muffin is in kentucky.
+  - Cherry is in surrey.
+- The following cravings exist:
+  - Laceration craves tuna.
+  - Dread craves onion.
+  - Prostatitis craves beef.
+  - Boils-4 craves ham.
+  - Entertainment craves ham.
+  - Satiety craves onion.
+  - Stimulation craves flounder.
+  - Curiosity craves cherry.
+  - Jealousy craves flounder.
+  - Loneliness craves onion.
+  - Anxiety craves flounder.
+  - Sciatica craves tuna.
+  - Grief craves beef.
+  - Grief-7 craves ham.
+  - Jealousy-2 craves cherry.
+  - Angina craves onion.
+  - Depression-1 craves muffin.
+  - Anger craves beef.
+  - Abrasion craves beef.
+  - Hangover craves tuna.
+  - Boils craves tuna.
+  - Prostatitis-3 craves ham.
+  - Dread-8 craves ham.
+  - Depression craves beef.
+- The following harmonies exist:
+  - Satiety is in harmony with vulcan.
+  - Entertainment is in harmony with jupiter.
+  - Stimulation is in harmony with pluto.
+  - Curiosity is in harmony with pluto.
+
+Your goal is to achieve the following:
+- Grief-7 craves beef.
+- Depression-1 craves beef.

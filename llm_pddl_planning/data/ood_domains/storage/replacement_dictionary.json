@@ -1,0 +1,545 @@
+[
+  {
+    "a": "museum_a"
+  },
+  {
+    "a1": "museum_a1"
+  },
+  {
+    "a2": "museum_a2"
+  },
+  {
+    "access": "museum_access"
+  },
+  {
+    "Alessandro": "museum_Alessandro"
+  },
+  {
+    "Alfonso": "museum_Alfonso"
+  },
+  {
+    "area": "museum_hall"
+  },
+  {
+    "Authors": "museum_Authors"
+  },
+  {
+    "available": "museum_available"
+  },
+  {
+    "c": "museum_c"
+  },
+  {
+    "c1": "museum_c1"
+  },
+  {
+    "c2": "museum_c2"
+  },
+  {
+    "clear": "museum_vacant"
+  },
+  {
+    "compatible": "museum_compatible"
+  },
+  {
+    "connected": "museum_connected"
+  },
+  {
+    "container": "museum_container"
+  },
+  {
+    "container-0-0": "museum_container-0-0"
+  },
+  {
+    "container-0-1": "museum_container-0-1"
+  },
+  {
+    "container-0-2": "museum_container-0-2"
+  },
+  {
+    "container-0-3": "museum_container-0-3"
+  },
+  {
+    "container-1-0": "museum_container-1-0"
+  },
+  {
+    "container-1-1": "museum_container-1-1"
+  },
+  {
+    "container-1-2": "museum_container-1-2"
+  },
+  {
+    "container-1-3": "museum_container-1-3"
+  },
+  {
+    "container-2-0": "museum_container-2-0"
+  },
+  {
+    "container-2-1": "museum_container-2-1"
+  },
+  {
+    "container-2-2": "museum_container-2-2"
+  },
+  {
+    "container-2-3": "museum_container-2-3"
+  },
+  {
+    "container-3-0": "museum_container-3-0"
+  },
+  {
+    "container-3-1": "museum_container-3-1"
+  },
+  {
+    "container-3-2": "museum_container-3-2"
+  },
+  {
+    "container-3-3": "museum_container-3-3"
+  },
+  {
+    "container-4-0": "museum_container-4-0"
+  },
+  {
+    "container-4-1": "museum_container-4-1"
+  },
+  {
+    "container-4-2": "museum_container-4-2"
+  },
+  {
+    "container-4-3": "museum_container-4-3"
+  },
+  {
+    "container0": "museum_container0"
+  },
+  {
+    "container1": "museum_container1"
+  },
+  {
+    "container2": "museum_container2"
+  },
+  {
+    "container3": "museum_container3"
+  },
+  {
+    "container4": "museum_container4"
+  },
+  {
+    "crate": "museum_relic"
+  },
+  {
+    "crate0": "museum_relic0"
+  },
+  {
+    "crate1": "museum_relic1"
+  },
+  {
+    "crate10": "museum_relic10"
+  },
+  {
+    "crate11": "museum_relic11"
+  },
+  {
+    "crate12": "museum_relic12"
+  },
+  {
+    "crate13": "museum_relic13"
+  },
+  {
+    "crate14": "museum_relic14"
+  },
+  {
+    "crate15": "museum_relic15"
+  },
+  {
+    "crate16": "museum_relic16"
+  },
+  {
+    "crate17": "museum_relic17"
+  },
+  {
+    "crate18": "museum_relic18"
+  },
+  {
+    "crate19": "museum_relic19"
+  },
+  {
+    "crate2": "museum_relic2"
+  },
+  {
+    "crate3": "museum_relic3"
+  },
+  {
+    "crate4": "museum_relic4"
+  },
+  {
+    "crate5": "museum_relic5"
+  },
+  {
+    "crate6": "museum_relic6"
+  },
+  {
+    "crate7": "museum_relic7"
+  },
+  {
+    "crate8": "museum_relic8"
+  },
+  {
+    "crate9": "museum_relic9"
+  },
+  {
+    "Depot": "museum_Depot"
+  },
+  {
+    "depot": "museum_gallery"
+  },
+  {
+    "depot0": "museum_gallery0"
+  },
+  {
+    "depot0-1-1": "museum_gallery0-1-1"
+  },
+  {
+    "depot0-1-2": "museum_gallery0-1-2"
+  },
+  {
+    "depot0-1-3": "museum_gallery0-1-3"
+  },
+  {
+    "depot0-1-4": "museum_gallery0-1-4"
+  },
+  {
+    "depot0-2-1": "museum_gallery0-2-1"
+  },
+  {
+    "depot0-2-2": "museum_gallery0-2-2"
+  },
+  {
+    "depot0-2-3": "museum_gallery0-2-3"
+  },
+  {
+    "depot0-2-4": "museum_gallery0-2-4"
+  },
+  {
+    "depot1": "museum_gallery1"
+  },
+  {
+    "depot1-1-1": "museum_gallery1-1-1"
+  },
+  {
+    "depot1-1-2": "museum_gallery1-1-2"
+  },
+  {
+    "depot1-1-3": "museum_gallery1-1-3"
+  },
+  {
+    "depot1-1-4": "museum_gallery1-1-4"
+  },
+  {
+    "depot1-2-1": "museum_gallery1-2-1"
+  },
+  {
+    "depot1-2-2": "museum_gallery1-2-2"
+  },
+  {
+    "depot1-2-3": "museum_gallery1-2-3"
+  },
+  {
+    "depot1-2-4": "museum_gallery1-2-4"
+  },
+  {
+    "depot2": "museum_gallery2"
+  },
+  {
+    "depot2-1-1": "museum_gallery2-1-1"
+  },
+  {
+    "depot2-1-2": "museum_gallery2-1-2"
+  },
+  {
+    "depot2-1-3": "museum_gallery2-1-3"
+  },
+  {
+    "depot2-1-4": "museum_gallery2-1-4"
+  },
+  {
+    "depot2-2-1": "museum_gallery2-2-1"
+  },
+  {
+    "depot2-2-2": "museum_gallery2-2-2"
+  },
+  {
+    "depot2-2-3": "museum_gallery2-2-3"
+  },
+  {
+    "depot2-2-4": "museum_gallery2-2-4"
+  },
+  {
+    "depot3": "museum_gallery3"
+  },
+  {
+    "depot3-1-1": "museum_gallery3-1-1"
+  },
+  {
+    "depot3-1-2": "museum_gallery3-1-2"
+  },
+  {
+    "depot3-1-3": "museum_gallery3-1-3"
+  },
+  {
+    "depot3-1-4": "museum_gallery3-1-4"
+  },
+  {
+    "depot3-2-1": "museum_gallery3-2-1"
+  },
+  {
+    "depot3-2-2": "museum_gallery3-2-2"
+  },
+  {
+    "depot3-2-3": "museum_gallery3-2-3"
+  },
+  {
+    "depot3-2-4": "museum_gallery3-2-4"
+  },
+  {
+    "depot4": "museum_gallery4"
+  },
+  {
+    "depot4-1-1": "museum_gallery4-1-1"
+  },
+  {
+    "depot4-1-2": "museum_gallery4-1-2"
+  },
+  {
+    "depot4-1-3": "museum_gallery4-1-3"
+  },
+  {
+    "depot4-1-4": "museum_gallery4-1-4"
+  },
+  {
+    "depot4-2-1": "museum_gallery4-2-1"
+  },
+  {
+    "depot4-2-2": "museum_gallery4-2-2"
+  },
+  {
+    "depot4-2-3": "museum_gallery4-2-3"
+  },
+  {
+    "depot4-2-4": "museum_gallery4-2-4"
+  },
+  {
+    "depot4-3-1": "museum_gallery4-3-1"
+  },
+  {
+    "depot4-3-2": "museum_gallery4-3-2"
+  },
+  {
+    "depot4-3-3": "museum_gallery4-3-3"
+  },
+  {
+    "Depots": "museum_Depots"
+  },
+  {
+    "drop": "museum_lower"
+  },
+  {
+    "from": "museum_from"
+  },
+  {
+    "Gerevini": "museum_Gerevini"
+  },
+  {
+    "go-in": "museum_enter-vault"
+  },
+  {
+    "go-out": "museum_exit-vault"
+  },
+  {
+    "h": "museum_h"
+  },
+  {
+    "hoist": "museum_curator-raise"
+  },
+  {
+    "hoist0": "museum_curator-raise0"
+  },
+  {
+    "hoist1": "museum_curator-raise1"
+  },
+  {
+    "hoist2": "museum_curator-raise2"
+  },
+  {
+    "hoist3": "museum_curator-raise3"
+  },
+  {
+    "hoist4": "museum_curator-raise4"
+  },
+  {
+    "in": "museum_in"
+  },
+  {
+    "IPC5": "museum_IPC5"
+  },
+  {
+    "lift": "museum_raise"
+  },
+  {
+    "lifting": "museum_raiseing"
+  },
+  {
+    "loadarea": "museum_loadhall"
+  },
+  {
+    "Map": "museum_Map"
+  },
+  {
+    "move": "museum_escort"
+  },
+  {
+    "object": "museum_object"
+  },
+  {
+    "of": "museum_of"
+  },
+  {
+    "on": "museum_on"
+  },
+  {
+    "p": "museum_p"
+  },
+  {
+    "place": "museum_place"
+  },
+  {
+    "point": "museum_point"
+  },
+  {
+    "Propositional": "museum_Propositional"
+  },
+  {
+    "s": "museum_s"
+  },
+  {
+    "Saetti": "museum_Saetti"
+  },
+  {
+    "Storage": "museum_Storage"
+  },
+  {
+    "storage-1": "museum_museum-1"
+  },
+  {
+    "storage-10": "museum_museum-10"
+  },
+  {
+    "storage-11": "museum_museum-11"
+  },
+  {
+    "storage-12": "museum_museum-12"
+  },
+  {
+    "storage-13": "museum_museum-13"
+  },
+  {
+    "storage-14": "museum_museum-14"
+  },
+  {
+    "storage-15": "museum_museum-15"
+  },
+  {
+    "storage-16": "museum_museum-16"
+  },
+  {
+    "storage-17": "museum_museum-17"
+  },
+  {
+    "storage-18": "museum_museum-18"
+  },
+  {
+    "storage-19": "museum_museum-19"
+  },
+  {
+    "storage-2": "museum_museum-2"
+  },
+  {
+    "storage-20": "museum_museum-20"
+  },
+  {
+    "storage-21": "museum_museum-21"
+  },
+  {
+    "storage-22": "museum_museum-22"
+  },
+  {
+    "storage-23": "museum_museum-23"
+  },
+  {
+    "storage-24": "museum_museum-24"
+  },
+  {
+    "storage-25": "museum_museum-25"
+  },
+  {
+    "storage-26": "museum_museum-26"
+  },
+  {
+    "storage-27": "museum_museum-27"
+  },
+  {
+    "storage-28": "museum_museum-28"
+  },
+  {
+    "storage-29": "museum_museum-29"
+  },
+  {
+    "storage-3": "museum_museum-3"
+  },
+  {
+    "storage-30": "museum_museum-30"
+  },
+  {
+    "storage-4": "museum_museum-4"
+  },
+  {
+    "storage-5": "museum_museum-5"
+  },
+  {
+    "storage-6": "museum_museum-6"
+  },
+  {
+    "storage-7": "museum_museum-7"
+  },
+  {
+    "storage-8": "museum_museum-8"
+  },
+  {
+    "storage-9": "museum_museum-9"
+  },
+  {
+    "Storage-Propositional": "museum_Storage-Propositional"
+  },
+  {
+    "storearea": "museum_vaulthall"
+  },
+  {
+    "surface": "museum_surface"
+  },
+  {
+    "the": "museum_the"
+  },
+  {
+    "to": "museum_to"
+  },
+  {
+    "Transit": "museum_Transit"
+  },
+  {
+    "transit0": "museum_corridor0"
+  },
+  {
+    "transitarea": "museum_corridorhall"
+  },
+  {
+    "x": "museum_x"
+  }
+]

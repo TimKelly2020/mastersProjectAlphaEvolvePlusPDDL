@@ -1,0 +1,15 @@
+The Storage-Propositional domain is designed for planning the movement and storage of crates using hoists in a storage facility. The facility is divided into different areas, including depots, store areas, and transit areas. Crates are stored on surfaces within these areas, and hoists are used to lift and move the crates between different locations.
+
+The actions defined in this domain include:
+
+1. lift: This action allows a hoist to lift a crate from a store area within a place. The preconditions are that the store area and the hoist's current area are connected, the hoist is at its current area and available, the crate is on the store area, and the store area is within the specified place. The effect is that the crate is no longer on the store area, the store area becomes clear, the hoist is no longer available as it is now lifting the crate, and the crate is no longer considered to be in the specified place.
+
+2. drop: This action allows a hoist to drop a crate onto a clear store area within a place. The preconditions are that the store area and the hoist's current area are connected, the hoist is at its current area and is lifting the crate, and the store area is clear and within the specified place. The effect is that the hoist is no longer lifting the crate, it becomes available again, the store area is no longer clear as it now has the crate on it, and the crate is now considered to be in the specified place.
+
+3. move: This action allows a hoist to move from one store area to another within the same depot. The preconditions are that the hoist is at the starting store area, the destination store area is clear, and the two store areas are connected. The effect is that the hoist is no longer at the starting store area, it is now at the destination store area, the destination store area is no longer clear, and the starting store area becomes clear.
+
+4. go-out: This action allows a hoist to move from a store area to a connected transit area. The precondition is that the hoist is at the store area and the two areas are connected. The effect is that the hoist is no longer at the store area, it is now at the transit area, and the store area becomes clear.
+
+5. go-in: This action allows a hoist to move from a transit area to a connected clear store area. The preconditions are that the hoist is at the transit area, the store area is clear, and the two areas are connected. The effect is that the hoist is no longer at the transit area, it is now at the store area, and the store area is no longer clear.
+
+The problem instance storage-30 specifies a particular configuration of the storage facility, including the locations of crates, hoists, and the connectivity between different areas. The goal of the problem is to move crates so that each crate is in its designated depot.

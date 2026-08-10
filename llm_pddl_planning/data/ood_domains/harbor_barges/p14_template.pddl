@@ -1,0 +1,6 @@
+(define (problem harbor_barge-14)
+    (:domain harbor_barges)
+    (:objects harbor_barge1 - harbor_barge harbor_a1 harbor_a2 harbor_a3 harbor_a4 - harbor_bargearea harbor_cranchored-atefish1 harbor_cranchored-atefish10 harbor_cranchored-atefish2 harbor_cranchored-atefish3 harbor_cranchored-atefish4 harbor_cranchored-atefish5 harbor_cranchored-atefish6 harbor_cranchored-atefish7 harbor_cranchored-atefish8 harbor_cranchored-atefish9 - harbor_cranchored-atefish harbor_l1 harbor_l2 harbor_l3 harbor_l4 harbor_l5 - harbor_isle harbor_t0 harbor_t1 harbor_t10 harbor_t11 harbor_t12 harbor_t13 harbor_t14 harbor_t15 harbor_t2 harbor_t3 harbor_t4 harbor_t5 harbor_t6 harbor_t7 harbor_t8 harbor_t9 - harbor_time)
+    (:init )
+    (:goal (and ))
+)

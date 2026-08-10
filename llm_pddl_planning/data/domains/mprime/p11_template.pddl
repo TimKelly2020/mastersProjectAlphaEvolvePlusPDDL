@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-11)
+    (:domain mystery-prime-strips)
+    (:objects alsace bacon boils bosnia cherry chicken dread hangover jealousy kentucky laceration loneliness lubricity manitoba neptune pear pistachio prostatitis quebec saturn sciatica shrimp surrey sweetroll tomato uranus)
+    (:init )
+    (:goal (and ))
+)

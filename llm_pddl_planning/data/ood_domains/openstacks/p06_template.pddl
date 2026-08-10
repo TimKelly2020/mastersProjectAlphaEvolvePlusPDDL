@@ -1,0 +1,6 @@
+(define (problem os-sequencedstrips-wbop_10_10-11)
+    (:domain openstacks-sequencedstrips)
+    (:objects n0 n1 n10 n2 n3 n4 n5 n6 n7 n8 n9 - count o1 o10 o2 o3 o4 o5 o6 o7 o8 o9 - order p1 p10 p2 p3 p4 p5 p6 p7 p8 p9 - product)
+    (:init )
+    (:goal (and ))
+)

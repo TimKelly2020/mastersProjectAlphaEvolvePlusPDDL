@@ -1,0 +1,6 @@
+(define (problem strips-movie-x-6)
+    (:domain movie-strips)
+    (:objects c1 c10 c2 c3 c4 c5 c6 c7 c8 c9 d1 d10 d2 d3 d4 d5 d6 d7 d8 d9 k1 k10 k2 k3 k4 k5 k6 k7 k8 k9 p1 p10 p2 p3 p4 p5 p6 p7 p8 p9 z1 z10 z2 z3 z4 z5 z6 z7 z8 z9)
+    (:init )
+    (:goal (and ))
+)

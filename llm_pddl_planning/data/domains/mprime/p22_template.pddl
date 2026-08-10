@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-22)
+    (:domain mystery-prime-strips)
+    (:objects abrasion abrasion-3 achievement aesthetics alsace anger angina anxiety bacon beef boils cantelope cherry chicken curiosity depression dread dread-2 entertainment excitement expectation goias grief guava ham hamburger hangover hangover-4 intoxication jealousy jupiter kale kentucky laceration lamb learning lettuce loneliness love lubricity marzipan mercury moravia muffin neptune onion oregon pea pepper popover prostatitis rest satiety satisfaction scallop sciatica sciatica-1 shrimp stimulation surrey triumph understanding uranus wonderbread wurst)
+    (:init )
+    (:goal (and ))
+)

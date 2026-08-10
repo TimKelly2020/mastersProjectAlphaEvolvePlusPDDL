@@ -1,0 +1,64 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: apple, flounder, haroset, hamburger, wurst, hotdog, and guava.
+- There are pleasures: entertainment, intoxication, curiosity, and excitement.
+- There are pains: dread, sciatica, abrasion, prostatitis, loneliness, anger, hangover, anxiety, laceration, boils, jealousy, angina, and grief.
+- There are provinces: bosnia, bavaria, arizona, manitoba, and kentucky.
+- There are planets: earth, uranus, saturn, and venus.
+- The following harmonies exist:
+  - Intoxication is in harmony with uranus.
+  - Excitement is in harmony with uranus.
+  - Entertainment is in harmony with venus.
+  - Curiosity is in harmony with uranus.
+- The following eating relationships exist:
+  - Apple can be eaten to crave guava.
+  - Guava can be eaten to crave apple.
+  - Hamburger can be eaten to crave haroset.
+  - Haroset can be eaten to crave guava.
+  - Flounder can be eaten to crave hamburger.
+  - Hamburger can be eaten to crave flounder.
+  - Hotdog can be eaten to crave wurst.
+  - Wurst can be eaten to crave flounder.
+  - Wurst can be eaten to crave hotdog.
+  - Flounder can be eaten to crave wurst.
+  - Haroset can be eaten to crave hamburger.
+- The following attacks exist between provinces:
+  - Bavaria attacks arizona.
+  - Bosnia attacks bavaria.
+  - Arizona attacks manitoba.
+  - Manitoba attacks kentucky.
+- The following foods are located in provinces:
+  - Hotdog is in bavaria.
+  - Wurst is in bavaria.
+  - Hamburger is in bosnia.
+  - Haroset is in arizona.
+  - Flounder is in arizona.
+  - Guava is in kentucky.
+  - Apple is in arizona.
+- The following cravings exist:
+  - Hangover craves haroset.
+  - Loneliness craves haroset.
+  - Anger craves haroset.
+  - Curiosity craves hotdog.
+  - Dread craves flounder.
+  - Intoxication craves haroset.
+  - Angina craves guava.
+  - Excitement craves guava.
+  - Jealousy craves guava.
+  - Sciatica craves flounder.
+  - Grief craves guava.
+  - Boils craves guava.
+  - Entertainment craves flounder.
+  - Prostatitis craves haroset.
+  - Abrasion craves haroset.
+  - Laceration craves wurst.
+  - Anxiety craves wurst.
+- The following orbital relationships exist:
+  - Earth orbits uranus.
+  - Uranus orbits saturn.
+  - Saturn orbits venus.
+
+Your goal is to achieve the following:
+- Sciatica craves hamburger.
+- Jealousy craves wurst.

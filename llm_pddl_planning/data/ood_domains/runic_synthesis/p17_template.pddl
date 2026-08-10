@@ -1,0 +1,6 @@
+(define (problem arc_strips-mprime-arc_x-17)
+    (:domain runic_synthesis)
+    (:objects arc_abrasion arc_abrasion-4 arc_achievement arc_alsace arc_anger arc_angina arc_anxiety arc_arugula arc_bavaria arc_boils arc_boils-1 arc_bosnia arc_cherry arc_depression arc_depression-7 arc_dread arc_earth arc_endive arc_entertainment arc_excitement arc_goias arc_grief arc_guanabara arc_ham arc_hangover arc_haroset arc_intoxication arc_jealousy arc_jealousy-2 arc_laceration arc_laceration-8 arc_loneliness arc_loneliness-3 arc_love arc_lubricity arc_marzipan arc_mercury arc_mutton arc_onion arc_papaya arc_potato arc_prostatitis arc_rest arc_rice arc_satiety arc_satisfaction arc_saturn arc_sciatica arc_shrimp arc_surrey arc_turkey arc_uranus arc_wonderbread arc_wurst arc_yogurt)
+    (:init )
+    (:goal (and ))
+)

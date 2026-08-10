@@ -1,0 +1,120 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: tomato, rice, popover, cantelope, tuna, papaya, chicken, scallop, beef, pistachio, muffin, mutton, potato, wonderbread, snickers, marzipan, turkey, onion, and bacon.
+- There are pleasures: love, intoxication, rest, aesthetics, achievement, excitement, satisfaction, curiosity, lubricity, understanding, and triumph.
+- There are pains: anger, hangover, sciatica, grief, abrasion, prostatitis, angina, boils, and loneliness.
+- There are provinces: bosnia, surrey, kentucky, alsace, goias, quebec, and arizona.
+- There are planets: venus, neptune, mars, and saturn.
+- The following harmonies exist:
+  - Excitement is in harmony with saturn.
+  - Satisfaction is in harmony with mars.
+  - Rest is in harmony with saturn.
+  - Achievement is in harmony with neptune.
+  - Aesthetics is in harmony with saturn.
+  - Curiosity is in harmony with saturn.
+  - Triumph is in harmony with saturn.
+  - Intoxication is in harmony with mars.
+  - Love is in harmony with neptune.
+  - Lubricity is in harmony with saturn.
+  - Understanding is in harmony with neptune.
+- The following eating relationships exist:
+  - Muffin can be eaten to crave bacon.
+  - Scallop can be eaten to crave chicken.
+  - Tuna can be eaten to crave rice.
+  - Mutton can be eaten to crave turkey.
+  - Chicken can be eaten to crave papaya.
+  - Chicken can be eaten to crave turkey.
+  - Wonderbread can be eaten to crave marzipan.
+  - Snickers can be eaten to crave potato.
+  - Turkey can be eaten to crave chicken.
+  - Onion can be eaten to crave turkey.
+  - Scallop can be eaten to crave beef.
+  - Tomato can be eaten to crave cantelope.
+  - Marzipan can be eaten to crave wonderbread.
+  - Turkey can be eaten to crave snickers.
+  - Beef can be eaten to crave papaya.
+  - Rice can be eaten to crave tuna.
+  - Popover can be eaten to crave rice.
+  - Papaya can be eaten to crave beef.
+  - Bacon can be eaten to crave wonderbread.
+  - Beef can be eaten to crave tuna.
+  - Onion can be eaten to crave mutton.
+  - Tuna can be eaten to crave beef.
+  - Turkey can be eaten to crave mutton.
+  - Bacon can be eaten to crave mutton.
+  - Tomato can be eaten to crave tuna.
+  - Muffin can be eaten to crave pistachio.
+  - Wonderbread can be eaten to crave bacon.
+  - Potato can be eaten to crave marzipan.
+  - Marzipan can be eaten to crave potato.
+  - Onion can be eaten to crave pistachio.
+  - Pistachio can be eaten to crave muffin.
+  - Cantelope can be eaten to crave popover.
+  - Wonderbread can be eaten to crave turkey.
+  - Bacon can be eaten to crave muffin.
+  - Chicken can be eaten to crave scallop.
+  - Mutton can be eaten to crave bacon.
+  - Pistachio can be eaten to crave onion.
+  - Turkey can be eaten to crave wonderbread.
+  - Potato can be eaten to crave snickers.
+  - Beef can be eaten to crave scallop.
+  - Tuna can be eaten to crave tomato.
+  - Rice can be eaten to crave popover.
+  - Snickers can be eaten to crave turkey.
+- The following cravings exist:
+  - Aesthetics craves cantelope.
+  - Angina craves snickers.
+  - Rest craves popover.
+  - Boils craves onion.
+  - Excitement craves scallop.
+  - Understanding craves marzipan.
+  - Triumph craves turkey.
+  - Anger craves popover.
+  - Satisfaction craves pistachio.
+  - Abrasion craves beef.
+  - Intoxication craves rice.
+  - Hangover craves cantelope.
+  - Prostatitis craves muffin.
+  - Love craves tomato.
+  - Lubricity craves wonderbread.
+  - Loneliness craves bacon.
+  - Achievement craves chicken.
+  - Sciatica craves papaya.
+  - Grief craves chicken.
+  - Curiosity craves potato.
+- The following foods are located in provinces:
+  - Onion is in goias.
+  - Rice is in bosnia.
+  - Pistachio is in alsace.
+  - Potato is in alsace.
+  - Cantelope is in goias.
+  - Beef is in kentucky.
+  - Bacon is in arizona.
+  - Tomato is in alsace.
+  - Mutton is in kentucky.
+  - Marzipan is in bosnia.
+  - Scallop is in surrey.
+  - Chicken is in kentucky.
+  - Snickers is in goias.
+  - Tuna is in alsace.
+  - Muffin is in alsace.
+  - Turkey is in alsace.
+  - Popover is in surrey.
+  - Papaya is in surrey.
+  - Wonderbread is in quebec.
+- The following attacks exist between provinces:
+  - Goias attacks quebec.
+  - Quebec attacks arizona.
+  - Bosnia attacks surrey.
+  - Surrey attacks kentucky.
+  - Kentucky attacks alsace.
+  - Alsace attacks goias.
+- The following orbital relationships exist:
+  - Mars orbits saturn.
+  - Venus orbits neptune.
+  - Neptune orbits mars.
+
+Your goal is to achieve the following:
+- Anger craves turkey.
+- Abrasion craves turkey.

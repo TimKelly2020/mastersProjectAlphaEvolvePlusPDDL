@@ -1,0 +1,7 @@
+(define (problem forge_forge-line3d-61)
+    (:domain forge_conveyor)
+    (:objects forge_seg-in-1a forge_seg-in-1b forge_seg-in-2a forge_seg-in-2b forge_seg-in-3a forge_seg-in-3b forge_seg-out-1a forge_seg-out-1b forge_seg-out-2a forge_seg-out-2b forge_seg-out-3a forge_seg-out-3b - forge_anvil-lane forge_ingot-in-1a forge_ingot-in-1b forge_ingot-in-2a forge_ingot-in-2b forge_ingot-in-3a forge_ingot-in-3b forge_ingot-out-1a forge_ingot-out-1b forge_ingot-out-2a forge_ingot-out-2b forge_ingot-out-3a forge_ingot-out-3b - forge_ingot)
+    (:init )
+    (:goal (and ))
+    (:metric minimize (forge_total-cost))
+)

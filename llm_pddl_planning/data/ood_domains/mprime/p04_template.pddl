@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-4)
+    (:domain mystery-prime-strips)
+    (:objects abrasion aesthetics anger arugula bacon bosnia cherry dread grapefruit ham hangover jealousy kentucky loneliness mars muffin oregon quebec scallion scallop sciatica shrimp surrey vulcan wurst)
+    (:init )
+    (:goal (and ))
+)

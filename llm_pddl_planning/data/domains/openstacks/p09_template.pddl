@@ -1,0 +1,6 @@
+(define (problem os-sequencedstrips-nwrssmaller4-4)
+    (:domain openstacks-sequencedstrips)
+    (:objects n0 n1 n10 n11 n12 n13 n14 n15 n2 n3 n4 n5 n6 n7 n8 n9 - count o1 o10 o11 o12 o13 o14 o15 o2 o3 o4 o5 o6 o7 o8 o9 - order p1 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p2 p20 p21 p22 p23 p24 p25 p3 p4 p5 p6 p7 p8 p9 - product)
+    (:init )
+    (:goal (and ))
+)

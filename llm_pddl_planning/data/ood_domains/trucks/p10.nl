@@ -1,0 +1,53 @@
+You are in charge of a logistics operation involving a truck and multiple packages that need to be delivered to various locations within a network of connected locations, all while considering the constraints of time and the capacity of the truck.
+
+Initially:
+- Truck1 is at location l3.
+- All areas of Truck1 (a1, a2, a3) are free.
+- The areas within Truck1 have the following closeness relationship:
+  - a1 is closer to the entrance than a2 and a3.
+  - a2 is closer to the entrance than a3.
+- Packages 1, 2, 3, 7, 8, and 9 are at location l2.
+- Packages 4, 5, and 6 are at location l4.
+- The locations are connected as follows:
+  - l1 is connected to l2, l3, and l4.
+  - l2 is connected to l1, l3, and l4.
+  - l3 is connected to l1, l2, and l4.
+  - l4 is connected to l1, l2, and l3.
+- The current time is t0.
+- The time points have the following less than or equal (le) relationships:
+  - t1 is less than or equal to all times from t1 to t12.
+  - t2 is less than or equal to all times from t2 to t12.
+  - t3 is less than or equal to all times from t3 to t12.
+  - t4 is less than or equal to all times from t4 to t12.
+  - t5 is less than or equal to all times from t5 to t12.
+  - t6 is less than or equal to all times from t6 to t12.
+  - t7 is less than or equal to all times from t7 to t12.
+  - t8 is less than or equal to all times from t8 to t12.
+  - t9 is less than or equal to all times from t9 to t12.
+  - t10 is less than or equal to all times from t10 to t12.
+  - t11 is less than or equal to t11 and t12.
+  - t12 is less than or equal to itself.
+- The time points have the following next relationships:
+  - t0 is followed by t1.
+  - t1 is followed by t2.
+  - t2 is followed by t3.
+  - t3 is followed by t4.
+  - t4 is followed by t5.
+  - t5 is followed by t6.
+  - t6 is followed by t7.
+  - t7 is followed by t8.
+  - t8 is followed by t9.
+  - t9 is followed by t10.
+  - t10 is followed by t11.
+  - t11 is followed by t12.
+
+Your goal is to achieve the following:
+- Package1 must be delivered to location l4 by time t4.
+- Package2 must be delivered to location l3 by time t4.
+- Package3 must be at its destination location l1.
+- Package4 must be at its destination location l1.
+- Package5 must be at its destination location l1.
+- Package6 must be delivered to location l1 by time t8.
+- Package7 must be at its destination location l1.
+- Package8 must be delivered to location l3 by time t12.
+- Package9 must be delivered to location l3 by time t12.

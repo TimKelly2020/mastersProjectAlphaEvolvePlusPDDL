@@ -1,0 +1,100 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: rice, okra, hotdog, tofu, muffin, tuna, pork, cantelope, turkey, baguette, arugula, wonderbread, pepper, flounder, lobster, scallop, tomato, and pistachio.
+- There are pleasures: achievement, love, triumph, stimulation, learning, lubricity, rest, aesthetics, and excitement.
+- There are pains: sciatica, hangover, anxiety, abrasion, and anger.
+- There are provinces: bavaria, goias, pennsylvania, bosnia, and surrey.
+- There are planets: earth, uranus, vulcan, and jupiter.
+- The following harmonies exist:
+  - Learning is in harmony with vulcan.
+  - Stimulation is in harmony with uranus.
+  - Achievement is in harmony with vulcan.
+  - Rest is in harmony with jupiter.
+  - Love is in harmony with jupiter.
+  - Aesthetics is in harmony with vulcan.
+  - Excitement is in harmony with jupiter.
+  - Triumph is in harmony with vulcan.
+  - Lubricity is in harmony with uranus.
+- The following eating relationships exist:
+  - Turkey can be eaten to crave baguette.
+  - Muffin can be eaten to crave tuna.
+  - Flounder can be eaten to crave wonderbread.
+  - Wonderbread can be eaten to crave scallop.
+  - Tuna can be eaten to crave muffin.
+  - Pistachio can be eaten to crave arugula.
+  - Rice can be eaten to crave tofu.
+  - Cantelope can be eaten to crave arugula.
+  - Pork can be eaten to crave lobster.
+  - Flounder can be eaten to crave lobster.
+  - Okra can be eaten to crave hotdog.
+  - Okra can be eaten to crave wonderbread.
+  - Arugula can be eaten to crave pistachio.
+  - Baguette can be eaten to crave turkey.
+  - Tomato can be eaten to crave scallop.
+  - Tuna can be eaten to crave okra.
+  - Scallop can be eaten to crave tomato.
+  - Hotdog can be eaten to crave okra.
+  - Hotdog can be eaten to crave tofu.
+  - Muffin can be eaten to crave rice.
+  - Wonderbread can be eaten to crave flounder.
+  - Wonderbread can be eaten to crave okra.
+  - Tofu can be eaten to crave rice.
+  - Tofu can be eaten to crave muffin.
+  - Tofu can be eaten to crave hotdog.
+  - Baguette can be eaten to crave tomato.
+  - Tomato can be eaten to crave baguette.
+  - Pistachio can be eaten to crave pepper.
+  - Lobster can be eaten to crave pork.
+  - Lobster can be eaten to crave flounder.
+  - Pepper can be eaten to crave turkey.
+  - Pork can be eaten to crave cantelope.
+  - Okra can be eaten to crave tuna.
+  - Cantelope can be eaten to crave pork.
+  - Turkey can be eaten to crave pepper.
+- The following attacks exist between provinces:
+  - Bavaria attacks goias.
+  - Goias attacks pennsylvania.
+  - Bosnia attacks surrey.
+  - Pennsylvania attacks bosnia.
+- The following foods are located in provinces:
+  - Pork is in bosnia.
+  - Flounder is in goias.
+  - Tuna is in surrey.
+  - Scallop is in pennsylvania.
+  - Turkey is in goias.
+  - Tofu is in goias.
+  - Tomato is in bosnia.
+  - Pepper is in goias.
+  - Cantelope is in pennsylvania.
+  - Hotdog is in bavaria.
+  - Rice is in bavaria.
+  - Wonderbread is in goias.
+  - Pistachio is in pennsylvania.
+  - Lobster is in goias.
+  - Baguette is in bosnia.
+  - Okra is in bosnia.
+  - Muffin is in bavaria.
+  - Arugula is in bavaria.
+- The following cravings exist:
+  - Excitement craves tomato.
+  - Hangover craves muffin.
+  - Lubricity craves arugula.
+  - Sciatica craves okra.
+  - Anxiety craves muffin.
+  - Love craves okra.
+  - Abrasion craves baguette.
+  - Triumph craves hotdog.
+  - Learning craves cantelope.
+  - Anger craves baguette.
+  - Rest craves wonderbread.
+  - Achievement craves rice.
+  - Aesthetics craves scallop.
+  - Stimulation craves muffin.
+- The following orbital relationships exist:
+  - Uranus orbits vulcan.
+  - Vulcan orbits jupiter.
+  - Earth orbits uranus.
+
+Your goal is to achieve the following:
+- Anxiety craves wonderbread.

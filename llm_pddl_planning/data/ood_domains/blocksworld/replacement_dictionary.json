@@ -1,0 +1,110 @@
+[
+  {
+    "arm-empty": "lib_arm-empty"
+  },
+  {
+    "b1": "lib_b1"
+  },
+  {
+    "b10": "lib_b10"
+  },
+  {
+    "b11": "lib_b11"
+  },
+  {
+    "b12": "lib_b12"
+  },
+  {
+    "b2": "lib_b2"
+  },
+  {
+    "b3": "lib_b3"
+  },
+  {
+    "b4": "lib_b4"
+  },
+  {
+    "b5": "lib_b5"
+  },
+  {
+    "b6": "lib_b6"
+  },
+  {
+    "b7": "lib_b7"
+  },
+  {
+    "b8": "lib_b8"
+  },
+  {
+    "b9": "lib_b9"
+  },
+  {
+    "blocksworld-4ops": "lib_booksworld-4ops"
+  },
+  {
+    "BW-rand-10": "lib_BW-rand-10"
+  },
+  {
+    "BW-rand-11": "lib_BW-rand-11"
+  },
+  {
+    "BW-rand-12": "lib_BW-rand-12"
+  },
+  {
+    "BW-rand-3": "lib_BW-rand-3"
+  },
+  {
+    "BW-rand-4": "lib_BW-rand-4"
+  },
+  {
+    "BW-rand-5": "lib_BW-rand-5"
+  },
+  {
+    "BW-rand-6": "lib_BW-rand-6"
+  },
+  {
+    "BW-rand-7": "lib_BW-rand-7"
+  },
+  {
+    "BW-rand-8": "lib_BW-rand-8"
+  },
+  {
+    "BW-rand-9": "lib_BW-rand-9"
+  },
+  {
+    "clear": "lib_uncovered"
+  },
+  {
+    "holding": "lib_checkedout"
+  },
+  {
+    "ob": "lib_ob"
+  },
+  {
+    "on": "lib_rests-on"
+  },
+  {
+    "on-table": "lib_rests-on-shelf"
+  },
+  {
+    "pickup": "lib_checkout"
+  },
+  {
+    "putdown": "lib_return"
+  },
+  {
+    "stack": "lib_reshelve"
+  },
+  {
+    "underob": "lib_underob"
+  },
+  {
+    "unstack": "lib_unshelve"
+  },
+  {
+    "x": "lib_x"
+  },
+  {
+    "y": "lib_y"
+  }
+]

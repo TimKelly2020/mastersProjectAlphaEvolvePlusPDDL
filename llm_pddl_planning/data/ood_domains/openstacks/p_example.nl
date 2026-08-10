@@ -1,0 +1,111 @@
+You are managing a production environment where you need to fulfill orders for various products by setting up machines, making products, starting and shipping orders, and managing stacks.
+
+Initially:
+- There is one machine available for configuration.
+- There are 101 counts, ranging from n0 to n100, representing the number of stacks available.
+- Each count has a successor, with n0 being the initial count of stacks available and n100 being the last.
+- There are 100 orders, o1 through o100, all waiting to be started.
+- Each order includes various products, p1 through p100.
+- The products included in each order are as follows:
+  - o1 includes p8, p64, p74
+  - o2 includes p1, p21, p74, p100
+  - o3 includes p27, p66, p88, p98
+  - o4 includes p51, p71, p77, p98
+  - o5 includes p2, p31, p61, p62, p95
+  - o6 includes p16, p24, p63
+  - o7 includes p29, p32, p40, p45, p76, p89
+  - o8 includes p23, p25, p39, p62
+  - o9 includes p70, p89, p90
+  - o10 includes p8, p33, p43, p85
+  - o11 includes p22, p31, p55, p89
+  - o12 includes p6, p91
+  - o13 includes p11, p29, p36, p51, p56, p59, p60, p100
+  - o14 includes p10, p15, p56, p60, p63, p99
+  - o15 includes p9, p70, p73, p81, p93
+  - o16 includes p28, p29, p45, p59
+  - o17 includes p13, p15, p38, p83, p89
+  - o18 includes p1, p8, p44, p63
+  - o19 includes p24, p31, p68, p71
+  - o20 includes p1, p25, p66, p71, p77, p88, p89, p100
+  - o21 includes p68, p77, p87, p93
+  - o22 includes p28, p49, p67, p68, p95, p100
+  - o23 includes p95
+  - o24 includes p10, p43, p74
+  - o25 includes p7, p15, p29, p65, p84
+  - o26 includes p4, p13, p26, p32, p69, p87, p90
+  - o27 includes p9, p43
+  - o28 includes p19, p77, p80, p85
+  - o29 includes p45, p63, p65, p71, p76
+  - o30 includes p2, p3, p31, p34, p39, p43, p52, p65
+  - o31 includes p36, p40, p75, p76, p82, p85
+  - o32 includes p8, p9, p20, p30, p35, p41, p77, p90
+  - o33 includes p46, p51
+  - o34 includes p9, p12, p16, p26, p41, p70
+  - o35 includes p4, p5, p7, p13, p90, p95, p98
+  - o36 includes p5, p6, p7, p23, p40, p83, p89
+  - o37 includes p23, p39, p66, p75, p93
+  - o38 includes p6, p29, p38, p98
+  - o39 includes p7, p18, p23, p31, p43, p67, p82
+  - o40 includes p5, p6, p21, p60, p73
+  - o41 includes p5, p10, p20, p100
+  - o42 includes p10, p11, p16, p30, p79
+  - o43 includes p2, p33, p46, p48
+  - o44 includes p3, p19, p48, p56, p72, p78, p91
+  - o45 includes p10, p30, p47
+  - o46 includes p15, p25, p42, p72, p75, p82, p86
+  - o47 includes p18, p30, p31, p53, p62, p100
+  - o48 includes p1, p22, p30, p65, p67
+  - o49 includes p43, p59, p75, p85, p93
+  - o50 includes p82
+  - o51 includes p4, p16, p30, p68
+  - o52 includes p13, p41, p50, p52, p56, p72
+  - o53 includes p31, p67
+  - o54 includes p17, p62, p83
+  - o55 includes p21, p22, p49, p65, p75, p83, p87
+  - o56 includes p11, p30, p31, p42, p47
+  - o57 includes p8, p17, p51, p79, p99
+  - o58 includes p17, p38, p52, p55, p57, p70
+  - o59 includes p59, p79
+  - o60 includes p30, p51, p55, p73, p77
+  - o61 includes p13, p47, p61, p65, p71, p74, p84, p92
+  - o62 includes p4, p15, p29, p43, p54, p59, p94
+  - o63 includes p2, p3, p10, p31, p85
+  - o64 includes p9, p17, p50, p51, p73, p97, p100
+  - o65 includes p34, p40, p49, p50, p51, p65, p69, p79, p99
+  - o66 includes p61
+  - o67 includes p3, p30, p41, p46, p54, p75
+  - o68 includes p47, p59, p60
+  - o69 includes p24, p27, p58, p69, p82, p83
+  - o70 includes p13, p27, p34, p48, p57
+  - o71 includes p17, p24, p71, p79
+  - o72 includes p34, p38, p52, p56, p62, p89
+  - o73 includes p17, p24, p54, p60, p63, p71
+  - o74 includes p33, p67, p72, p73, p79, p87
+  - o75 includes p31, p69, p74, p78, p96
+  - o76 includes p44, p63, p85, p86, p99
+  - o77 includes p46, p60, p78, p85, p92
+  - o78 includes p1, p69
+  - o79 includes p8, p16, p39, p59, p70
+  - o80 includes p72
+  - o81 includes p2, p7, p40, p57, p88
+  - o82 includes p12, p37, p48, p75
+  - o83 includes p37, p92
+  - o84 includes p29, p80, p84, p90
+  - o85 includes p4, p35, p37, p53, p62, p79
+  - o86 includes p11, p30, p42, p91
+  - o87 includes p31, p100
+  - o88 includes p9, p26, p44, p45, p50, p68, p87
+  - o89 includes p36, p72, p79
+  - o90 includes p9
+  - o91 includes p11, p12, p13, p16, p26, p75, p89
+  - o92 includes p4, p14, p55, p61, p70, p72, p77, p93
+  - o93 includes p3, p14, p28, p29, p70, p76, p98
+  - o94 includes p8, p11, p14, p32, p56, p58, p97
+  - o95 includes p1, p9, p10, p11, p17, p26, p40, p53, p77, p79, p96
+  - o96 includes p4, p25, p36, p83
+  - o97 includes p4, p5, p37, p68, p74
+  - o98 includes p29, p31, p43, p68
+  - o99 includes p4, p18, p80, p91, p93
+  - o100 includes p31, p37, p40
+
+Your goal is to ship all 100 orders, o1 through o100.

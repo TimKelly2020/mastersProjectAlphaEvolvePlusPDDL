@@ -1,0 +1,6 @@
+(define (problem ZTRAVEL-1-2)
+    (:domain zeno-travel)
+    (:objects city0 city1 city2 fl0 fl1 fl2 fl3 fl4 fl5 fl6 person1 person2 plane1)
+    (:init )
+    (:goal (and ))
+)

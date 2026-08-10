@@ -1,0 +1,77 @@
+{
+  "aux": {
+    "problem_candidates_aux": [
+      {
+        "best_conv_id": "11f648f6-068d-4f20-b39b-763fa62eb318",
+        "best_rating": 2.0,
+        "best_generated_domain_pddl": "(define (domain miconic)\n    (:requirements :strips)\n    (:predicates (above ?f1 ?f2)  (boarded ?p)  (destin ?p ?f)  (floor ?f)  (lift-at ?f)  (origin ?p ?f)  (passenger ?p)  (served ?p))\n    (:action board\n        :parameters (?f ?p)\n        :precondition (and (floor ?f) (passenger ?p) (lift-at ?f) (origin ?p ?f))\n        :effect (and (boarded ?p))\n    )\n     (:action depart\n        :parameters (?f ?p)\n        :precondition (and (floor ?f) (passenger ?p) (lift-at ?f) (destin ?p ?f) (boarded ?p))\n        :effect (and (served ?p) (not (boarded ?p)))\n    )\n     (:action down\n        :parameters (?f1 ?f2)\n        :precondition (and (floor ?f1) (floor ?f2) (lift-at ?f1) (above ?f1 ?f2))\n        :effect (and (lift-at ?f2) (not (lift-at ?f1)))\n    )\n     (:action up\n        :parameters (?f1 ?f2)\n        :precondition (and (floor ?f1) (floor ?f2) (lift-at ?f1) (above ?f2 ?f1))\n        :effect (and (lift-at ?f2) (not (lift-at ?f1)))\n    )\n)",
+        "turns_taken": 1,
+        "gen_problem_pddl": "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r1)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n        (passenger p0)\n        (origin p0 f0)\n        (destin p0 f1)\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)"
+      }
+    ],
+    "best_candidate_idx": 0
+  },
+  "cfg": {
+    "context_domain_name": "blocksworld",
+    "data_path": "./llm_pddl_planning/data",
+    "debug": false,
+    "env_args": {
+      "fd_py_path": "./llm_pddl_planning/src/downward-release-22.06.1/fast-downward.py",
+      "fd_search_time_limit": 300,
+      "val_bin_path": "./llm_pddl_planning/val-src/build/linux64/Release/bin/Validate"
+    },
+    "exp_flags": {},
+    "exp_path": "./llm_pddl_planning/experiments",
+    "gpt_args": {
+      "api_key": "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",
+      "model_name": "gpt-5.4-mini"
+    },
+    "log_prefix": "paper_table_2/miconic/gpt-5.4-mini-greedy",
+    "max_tasks": 5,
+    "planning_strategy_args": {
+      "best_of_n": 3,
+      "turns": 5
+    },
+    "problem_translation_args": {
+      "active": true,
+      "add_domain_proposal": false,
+      "logprob_candidates": 0,
+      "logprob_selection": false,
+      "n_candidates": 3,
+      "one_domain_per_candidate": true
+    },
+    "run_id": "490d9a50",
+    "search_args": {
+      "search_procedure": "greedy",
+      "time_limit_seconds": 1800
+    },
+    "seed": 42,
+    "target_domain_name": "miconic",
+    "wandb_args": {
+      "entity": "your-wandb-team",
+      "project": "your-wandb-project"
+    }
+  },
+  "summary_metrics": {
+    "correct_tasks_score": 0.8,
+    "rw_score": 0.8000000000000002,
+    "rw_t_to_gen_frac": 0.8,
+    "rw_gen_to_t_frac": 0.8,
+    "used_prompt_tokens": 8834,
+    "used_completion_tokens": 1957,
+    "cost_dollars": -1
+  },
+  "gen_problem_list": [
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r1)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n        (passenger p0)\n        (origin p0 f0)\n        (destin p0 f1)\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)",
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r2)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n        (passenger p0)\n        (origin p0 f1)\n        (destin p0 f0)\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)",
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r3)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n        (passenger p0)\n        (origin p0 f1)\n        (destin p0 f0)\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)",
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r4)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n        (passenger p0)\n        (origin p0 f1)\n        (destin p0 f0)\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)",
+    "(define (problem mixed-f4-p2-u0-v0-g0-a0-n0-A0-B0-N0-F0-r0)\n    (:domain miconic)\n    (:objects\n        f0 f1 f2 f3\n        p0 p1\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (floor f2)\n        (floor f3)\n\n        (above f0 f1)\n        (above f0 f2)\n        (above f0 f3)\n        (above f1 f2)\n        (above f1 f3)\n        (above f2 f3)\n\n        (passenger p0)\n        (passenger p1)\n\n        (origin p0 f3)\n        (destin p0 f2)\n\n        (origin p1 f1)\n        (destin p1 f3)\n\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n            (served p1)\n        )\n    )\n)"
+  ],
+  "task_0_problem_translation_candidates": [
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r1)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n        (passenger p0)\n        (origin p0 f0)\n        (destin p0 f1)\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)",
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r1)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n\n        (passenger p0)\n        (origin p0 f0)\n        (destination p0 f1)\n\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)",
+    "(define (problem mixed-f2-p1-u0-v0-g0-a0-n0-A0-B0-N0-F0-r1)\n    (:domain miconic)\n    (:objects\n        f0 f1\n        p0\n    )\n    (:init\n        (floor f0)\n        (floor f1)\n        (above f1 f0)\n\n        (passenger p0)\n        (origin p0 f0)\n        (destin p0 f1)\n\n        (lift-at f0)\n    )\n    (:goal\n        (and\n            (served p0)\n        )\n    )\n)"
+  ],
+  "best_gen_domain_pddl": "(define (domain miconic)\n    (:requirements :strips)\n    (:predicates (above ?f1 ?f2)  (boarded ?p)  (destin ?p ?f)  (floor ?f)  (lift-at ?f)  (origin ?p ?f)  (passenger ?p)  (served ?p))\n    (:action board\n        :parameters (?f ?p)\n        :precondition (and (floor ?f) (passenger ?p) (lift-at ?f) (origin ?p ?f))\n        :effect (and (boarded ?p))\n    )\n     (:action depart\n        :parameters (?f ?p)\n        :precondition (and (floor ?f) (passenger ?p) (lift-at ?f) (destin ?p ?f) (boarded ?p))\n        :effect (and (served ?p) (not (boarded ?p)))\n    )\n     (:action down\n        :parameters (?f1 ?f2)\n        :precondition (and (floor ?f1) (floor ?f2) (lift-at ?f1) (above ?f1 ?f2))\n        :effect (and (lift-at ?f2) (not (lift-at ?f1)))\n    )\n     (:action up\n        :parameters (?f1 ?f2)\n        :precondition (and (floor ?f1) (floor ?f2) (lift-at ?f1) (above ?f2 ?f1))\n        :effect (and (lift-at ?f2) (not (lift-at ?f1)))\n    )\n)"
+}

@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-26)
+    (:domain mystery-prime-strips)
+    (:objects bavaria boils depression earth empathy endive entertainment flounder hamburger hangover haroset jealousy kentucky learning manitoba marzipan moravia neptune oregon papaya pepper pistachio quebec rice satisfaction saturn scallop snickers turkey understanding venus)
+    (:init )
+    (:goal (and ))
+)

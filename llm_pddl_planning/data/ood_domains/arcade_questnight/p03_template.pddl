@@ -1,0 +1,6 @@
+(define (problem strips-arcade_quest-arcade_x-3)
+    (:domain arcade_questnight)
+    (:objects arcade_c1 arcade_c2 arcade_c3 arcade_c4 arcade_c5 arcade_c6 arcade_c7 arcade_d1 arcade_d2 arcade_d3 arcade_d4 arcade_d5 arcade_d6 arcade_d7 arcade_k1 arcade_k2 arcade_k3 arcade_k4 arcade_k5 arcade_k6 arcade_k7 arcade_p1 arcade_p2 arcade_p3 arcade_p4 arcade_p5 arcade_p6 arcade_p7 arcade_z1 arcade_z2 arcade_z3 arcade_z4 arcade_z5 arcade_z6 arcade_z7)
+    (:init )
+    (:goal (and ))
+)

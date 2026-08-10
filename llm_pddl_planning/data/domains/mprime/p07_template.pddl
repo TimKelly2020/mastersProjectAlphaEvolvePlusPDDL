@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-7)
+    (:domain mystery-prime-strips)
+    (:objects abrasion abrasion-1 anger anger-6 angina angina-8 anxiety arizona boils boils-15 depression depression-4 dread dread-3 grief grief-5 hangover haroset jealousy laceration learning lobster loneliness loneliness-2 manitoba mercury moravia muffin mutton pea pear pepper popover prostatitis prostatitis-7 saturn sciatica sciatica-16 shrimp snickers stimulation surrey)
+    (:init )
+    (:goal (and ))
+)

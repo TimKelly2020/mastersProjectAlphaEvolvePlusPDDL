@@ -1,0 +1,74 @@
+(define (problem harbor_barge-2)
+(:domain harbor_barges)
+(:objects
+	harbor_barge1 - harbor_barge
+	harbor_cranchored-atefish1 - harbor_cranchored-atefish
+	harbor_cranchored-atefish2 - harbor_cranchored-atefish
+	harbor_cranchored-atefish3 - harbor_cranchored-atefish
+	harbor_cranchored-atefish4 - harbor_cranchored-atefish
+	harbor_l1 - harbor_isle
+	harbor_l2 - harbor_isle
+	harbor_l3 - harbor_isle
+	harbor_t0 - harbor_time
+	harbor_t1 - harbor_time
+	harbor_t2 - harbor_time
+	harbor_t3 - harbor_time
+	harbor_t4 - harbor_time
+	harbor_t5 - harbor_time
+	harbor_t6 - harbor_time
+	harbor_a1 - harbor_bargearea
+	harbor_a2 - harbor_bargearea)
+
+(:init
+	(at harbor_barge1 harbor_l2)
+	(harbor_free harbor_a1 harbor_barge1)
+	(harbor_free harbor_a2 harbor_barge1)
+	(harbor_nearer-channel harbor_a1 harbor_a2)
+	(at harbor_cranchored-atefish1 harbor_l1)
+	(at harbor_cranchored-atefish2 harbor_l1)
+	(at harbor_cranchored-atefish3 harbor_l1)
+	(at harbor_cranchored-atefish4 harbor_l1)
+	(harbor_connected harbor_l1 harbor_l2)
+	(harbor_connected harbor_l1 harbor_l3)
+	(harbor_connected harbor_l2 harbor_l1)
+	(harbor_connected harbor_l2 harbor_l3)
+	(harbor_connected harbor_l3 harbor_l1)
+	(harbor_connected harbor_l3 harbor_l2)
+	(harbor_time-now harbor_t0)
+	(harbor_le harbor_t1 harbor_t1)
+	(harbor_le harbor_t1 harbor_t2)
+	(harbor_le harbor_t1 harbor_t3)
+	(harbor_le harbor_t1 harbor_t4)
+	(harbor_le harbor_t1 harbor_t5)
+	(harbor_le harbor_t1 harbor_t6)
+	(harbor_le harbor_t2 harbor_t2)
+	(harbor_le harbor_t2 harbor_t3)
+	(harbor_le harbor_t2 harbor_t4)
+	(harbor_le harbor_t2 harbor_t5)
+	(harbor_le harbor_t2 harbor_t6)
+	(harbor_le harbor_t3 harbor_t3)
+	(harbor_le harbor_t3 harbor_t4)
+	(harbor_le harbor_t3 harbor_t5)
+	(harbor_le harbor_t3 harbor_t6)
+	(harbor_le harbor_t4 harbor_t4)
+	(harbor_le harbor_t4 harbor_t5)
+	(harbor_le harbor_t4 harbor_t6)
+	(harbor_le harbor_t5 harbor_t5)
+	(harbor_le harbor_t5 harbor_t6)
+	(harbor_le harbor_t6 harbor_t6)
+	(harbor_next harbor_t0 harbor_t1)
+	(harbor_next harbor_t1 harbor_t2)
+	(harbor_next harbor_t2 harbor_t3)
+	(harbor_next harbor_t3 harbor_t4)
+	(harbor_next harbor_t4 harbor_t5)
+	(harbor_next harbor_t5 harbor_t6))
+
+(:goal (and 
+	(harbor_land-canchored-atched harbor_cranchored-atefish1 harbor_l2 harbor_t3)
+	(harbor_land-canchored-atched harbor_cranchored-atefish2 harbor_l2 harbor_t3)
+	(harbor_anchored-at-destin-holdanchored-ation harbor_cranchored-atefish3 harbor_l2)
+	(harbor_land-canchored-atched harbor_cranchored-atefish4 harbor_l3 harbor_t6)))
+
+
+
+)

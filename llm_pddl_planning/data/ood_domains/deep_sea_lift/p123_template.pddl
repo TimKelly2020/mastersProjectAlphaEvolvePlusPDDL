@@ -1,0 +1,6 @@
+(define (problem mixed-sub_f50-sub_p25-u0-v0-g0-a0-n0-A0-B0-N0-F0-r3)
+    (:domain deep_sea_lift)
+    (:objects sub_f0 sub_f1 sub_f10 sub_f11 sub_f12 sub_f13 sub_f14 sub_f15 sub_f16 sub_f17 sub_f18 sub_f19 sub_f2 sub_f20 sub_f21 sub_f22 sub_f23 sub_f24 sub_f25 sub_f26 sub_f27 sub_f28 sub_f29 sub_f3 sub_f30 sub_f31 sub_f32 sub_f33 sub_f34 sub_f35 sub_f36 sub_f37 sub_f38 sub_f39 sub_f4 sub_f40 sub_f41 sub_f42 sub_f43 sub_f44 sub_f45 sub_f46 sub_f47 sub_f48 sub_f49 sub_f5 sub_f6 sub_f7 sub_f8 sub_f9 sub_p0 sub_p1 sub_p10 sub_p11 sub_p12 sub_p13 sub_p14 sub_p15 sub_p16 sub_p17 sub_p18 sub_p19 sub_p2 sub_p20 sub_p21 sub_p22 sub_p23 sub_p24 sub_p3 sub_p4 sub_p5 sub_p6 sub_p7 sub_p8 sub_p9)
+    (:init )
+    (:goal (and ))
+)

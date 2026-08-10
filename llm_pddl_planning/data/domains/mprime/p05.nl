@@ -1,0 +1,70 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: broccoli, chocolate, turkey, tuna, sweetroll, shrimp, cherry, and scallop.
+- There are pleasures: satisfaction, excitement, intoxication, and lubricity.
+- There are pains: sciatica, anxiety, grief, boils, depression, abrasion, prostatitis, angina, jealousy, laceration, anger, grief-2, dread, loneliness, and hangover.
+- There are provinces: alsace, kentucky, goias, and arizona.
+- There are planets: uranus, mercury, earth, and mars.
+- The following harmonies exist:
+  - Excitement is in harmony with mars.
+  - Lubricity is in harmony with earth.
+  - Satisfaction is in harmony with earth.
+  - Intoxication is in harmony with earth.
+- The following eating relationships exist:
+  - Scallop can be eaten to crave cherry.
+  - Tuna can be eaten to crave broccoli.
+  - Sweetroll can be eaten to crave scallop.
+  - Cherry can be eaten to crave shrimp.
+  - Shrimp can be eaten to crave sweetroll.
+  - Cherry can be eaten to crave scallop.
+  - Broccoli can be eaten to crave chocolate.
+  - Turkey can be eaten to crave chocolate.
+  - Chocolate can be eaten to crave shrimp.
+  - Chocolate can be eaten to crave turkey.
+  - Chocolate can be eaten to crave broccoli.
+  - Turkey can be eaten to crave tuna.
+  - Broccoli can be eaten to crave tuna.
+  - Scallop can be eaten to crave sweetroll.
+  - Shrimp can be eaten to crave chocolate.
+- The following attacks exist between provinces:
+  - Kentucky attacks goias.
+  - Alsace attacks kentucky.
+  - Goias attacks arizona.
+- The following foods are located in provinces:
+  - Tuna is in arizona.
+  - Cherry is in kentucky.
+  - Scallop is in alsace.
+  - Shrimp is in kentucky.
+  - Turkey is in kentucky.
+  - Broccoli is in arizona.
+  - Chocolate is in goias.
+  - Sweetroll is in alsace.
+- The following cravings exist:
+  - Satisfaction craves broccoli.
+  - Jealousy craves shrimp.
+  - Grief craves broccoli.
+  - Intoxication craves tuna.
+  - Hangover craves scallop.
+  - Excitement craves turkey.
+  - Loneliness craves scallop.
+  - Depression craves turkey.
+  - Lubricity craves sweetroll.
+  - Dread craves scallop.
+  - Grief-2 craves scallop.
+  - Angina craves shrimp.
+  - Laceration craves shrimp.
+  - Anxiety craves broccoli.
+  - Prostatitis craves turkey.
+  - Boils craves broccoli.
+  - Abrasion craves turkey.
+  - Anger craves cherry.
+  - Sciatica craves broccoli.
+- The following orbital relationships exist:
+  - Uranus orbits mercury.
+  - Mercury orbits earth.
+  - Earth orbits mars.
+
+Your goal is to achieve the following:
+- Loneliness craves shrimp.
+- Grief craves shrimp.

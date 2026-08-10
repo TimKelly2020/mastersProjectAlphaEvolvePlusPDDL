@@ -1,0 +1,6 @@
+(define (problem cour_DLOG-5-5-20)
+    (:domain mounted_couriers)
+    (:objects cour_beast1 cour_beast2 cour_beast3 cour_beast4 cour_beast5 cour_p0-5 cour_p0-9 cour_p1-7 cour_p1-9 cour_p10-11 cour_p11-3 cour_p11-8 cour_p12-8 cour_p13-12 cour_p13-5 cour_p16-6 cour_p17-10 cour_p18-14 cour_p18-17 cour_p18-4 cour_p18-8 cour_p19-18 cour_p2-10 cour_p2-12 cour_p2-4 cour_p3-13 cour_p3-18 cour_p5-15 cour_p5-16 cour_p5-2 cour_p5-3 cour_p6-0 cour_p6-10 cour_p6-15 cour_p6-19 cour_p7-0 cour_p7-1 cour_p7-4 cour_p7-5 cour_rider1 cour_rider2 cour_rider3 cour_rider4 cour_rider5 cour_s0 cour_s1 cour_s10 cour_s11 cour_s12 cour_s13 cour_s14 cour_s15 cour_s16 cour_s17 cour_s18 cour_s19 cour_s2 cour_s3 cour_s4 cour_s5 cour_s6 cour_s7 cour_s8 cour_s9 cour_scroll1 cour_scroll10 cour_scroll11 cour_scroll12 cour_scroll13 cour_scroll14 cour_scroll15 cour_scroll16 cour_scroll17 cour_scroll18 cour_scroll19 cour_scroll2 cour_scroll20 cour_scroll3 cour_scroll4 cour_scroll5 cour_scroll6 cour_scroll7 cour_scroll8 cour_scroll9)
+    (:init )
+    (:goal (and ))
+)

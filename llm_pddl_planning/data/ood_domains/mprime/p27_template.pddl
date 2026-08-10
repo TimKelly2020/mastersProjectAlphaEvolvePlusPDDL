@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-27)
+    (:domain mystery-prime-strips)
+    (:objects abrasion alsace anxiety arizona bavaria boils bosnia dread earth goias grief guanabara guava kentucky loneliness love manitoba mars mercury moravia muffin onion oregon pennsylvania popover pork quebec satisfaction scallion surrey triumph uranus wurst)
+    (:init )
+    (:goal (and ))
+)

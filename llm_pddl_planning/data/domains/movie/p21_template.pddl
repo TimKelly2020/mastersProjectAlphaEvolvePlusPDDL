@@ -1,0 +1,6 @@
+(define (problem strips-movie-x-21)
+    (:domain movie-strips)
+    (:objects c1 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c2 c20 c21 c22 c23 c24 c25 c3 c4 c5 c6 c7 c8 c9 d1 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d2 d20 d21 d22 d23 d24 d25 d3 d4 d5 d6 d7 d8 d9 k1 k10 k11 k12 k13 k14 k15 k16 k17 k18 k19 k2 k20 k21 k22 k23 k24 k25 k3 k4 k5 k6 k7 k8 k9 p1 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p2 p20 p21 p22 p23 p24 p25 p3 p4 p5 p6 p7 p8 p9 z1 z10 z11 z12 z13 z14 z15 z16 z17 z18 z19 z2 z20 z21 z22 z23 z24 z25 z3 z4 z5 z6 z7 z8 z9)
+    (:init )
+    (:goal (and ))
+)

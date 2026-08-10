@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-28)
+    (:domain mystery-prime-strips)
+    (:objects alsace anger angina anxiety boils bosnia broccoli earth goias grief hangover intoxication kentucky lamb loneliness moravia muffin neptune oregon pennsylvania quebec shrimp vulcan wurst)
+    (:init )
+    (:goal (and ))
+)

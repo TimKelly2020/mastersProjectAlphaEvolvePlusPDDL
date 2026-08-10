@@ -1,0 +1,7 @@
+(define (problem scanalyzer3d-17)
+    (:domain scanalyzer3d)
+    (:objects car-in-1 car-in-2 car-in-3 car-in-4 car-out-1 car-out-2 car-out-3 car-out-4 - car seg-in-1 seg-in-2 seg-in-3 seg-in-4 seg-out-1 seg-out-2 seg-out-3 seg-out-4 - segment)
+    (:init )
+    (:goal (and ))
+    (:metric minimize (total-cost))
+)

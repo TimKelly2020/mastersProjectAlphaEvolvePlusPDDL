@@ -1,0 +1,6 @@
+(define (problem weather_strips-sat-weather_x-1)
+    (:domain weather_balloons)
+    (:objects weather_GroundStation3 weather_Phenomenon15 weather_Phenomenon7 weather_Phenomenon9 weather_Planet13 weather_Planet14 weather_Planet16 weather_Planet19 weather_Planet6 weather_Star0 weather_Star1 weather_Star10 weather_Star11 weather_Star12 weather_Star17 weather_Star18 weather_Star2 weather_Star4 weather_Star5 weather_Star8 weather_image3 weather_infrared0 weather_infrared1 weather_sensor-pod0 weather_sensor-pod1 weather_sensor-pod2 weather_sensor-pod3 weather_sensor-pod4 weather_sensor-pod5 weather_sensor-pod6 weather_sensor-pod7 weather_sensor-pod8 weather_spectrograph4 weather_thermograph2 weather_weather-balloon0 weather_weather-balloon1 weather_weather-balloon2 weather_weather-balloon3 weather_weather-balloon4)
+    (:init )
+    (:goal (and ))
+)

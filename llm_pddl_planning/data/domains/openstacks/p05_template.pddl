@@ -1,0 +1,6 @@
+(define (problem os-sequencedstrips-small-8)
+    (:domain openstacks-sequencedstrips)
+    (:objects n0 n1 n2 n3 n4 n5 - count o1 o2 o3 o4 o5 - order p1 p2 p3 p4 p5 - product)
+    (:init )
+    (:goal (and ))
+)

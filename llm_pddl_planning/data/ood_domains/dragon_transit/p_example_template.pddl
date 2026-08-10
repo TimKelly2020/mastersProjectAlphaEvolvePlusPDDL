@@ -1,0 +1,6 @@
+(define (problem wyrm_ZTRAVEL-5-25)
+    (:domain dragon_transit)
+    (:objects wyrm_citadel0 wyrm_citadel1 wyrm_citadel10 wyrm_citadel11 wyrm_citadel12 wyrm_citadel13 wyrm_citadel14 wyrm_citadel15 wyrm_citadel16 wyrm_citadel17 wyrm_citadel18 wyrm_citadel19 wyrm_citadel2 wyrm_citadel20 wyrm_citadel21 wyrm_citadel3 wyrm_citadel4 wyrm_citadel5 wyrm_citadel6 wyrm_citadel7 wyrm_citadel8 wyrm_citadel9 wyrm_fl0 wyrm_fl1 wyrm_fl2 wyrm_fl3 wyrm_fl4 wyrm_fl5 wyrm_fl6 wyrm_plane1 wyrm_plane2 wyrm_plane3 wyrm_plane4 wyrm_plane5 wyrm_rider1 wyrm_rider10 wyrm_rider11 wyrm_rider12 wyrm_rider13 wyrm_rider14 wyrm_rider15 wyrm_rider16 wyrm_rider17 wyrm_rider18 wyrm_rider19 wyrm_rider2 wyrm_rider20 wyrm_rider21 wyrm_rider22 wyrm_rider23 wyrm_rider24 wyrm_rider25 wyrm_rider3 wyrm_rider4 wyrm_rider5 wyrm_rider6 wyrm_rider7 wyrm_rider8 wyrm_rider9)
+    (:init )
+    (:goal (and ))
+)

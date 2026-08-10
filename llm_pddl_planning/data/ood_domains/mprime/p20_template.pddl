@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-20)
+    (:domain mystery-prime-strips)
+    (:objects abrasion achievement aesthetics alsace arizona baguette bavaria bosnia cherry cod curiosity dread empathy expectation goias grief guanabara guava intoxication kentucky laceration love lubricity manitoba marzipan moravia muffin mutton neptune orange oregon pepper pluto pork potato quebec rice satisfaction saturn scallion surrey sweetroll triumph tuna turkey understanding venus wonderbread yogurt)
+    (:init )
+    (:goal (and ))
+)

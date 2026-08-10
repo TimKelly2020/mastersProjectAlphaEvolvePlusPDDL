@@ -1,0 +1,212 @@
+[
+  {
+    "A": "lib_A"
+  },
+  {
+    "B": "lib_B"
+  },
+  {
+    "BLOCKS": "lib_BLOCKS"
+  },
+  {
+    "BLOCKS-10-0": "lib_BLOCKS-10-0"
+  },
+  {
+    "BLOCKS-10-1": "lib_BLOCKS-10-1"
+  },
+  {
+    "BLOCKS-10-2": "lib_BLOCKS-10-2"
+  },
+  {
+    "BLOCKS-11-0": "lib_BLOCKS-11-0"
+  },
+  {
+    "BLOCKS-11-1": "lib_BLOCKS-11-1"
+  },
+  {
+    "BLOCKS-11-2": "lib_BLOCKS-11-2"
+  },
+  {
+    "BLOCKS-12-0": "lib_BLOCKS-12-0"
+  },
+  {
+    "BLOCKS-12-1": "lib_BLOCKS-12-1"
+  },
+  {
+    "BLOCKS-13-0": "lib_BLOCKS-13-0"
+  },
+  {
+    "BLOCKS-13-1": "lib_BLOCKS-13-1"
+  },
+  {
+    "BLOCKS-14-0": "lib_BLOCKS-14-0"
+  },
+  {
+    "BLOCKS-14-1": "lib_BLOCKS-14-1"
+  },
+  {
+    "BLOCKS-15-0": "lib_BLOCKS-15-0"
+  },
+  {
+    "BLOCKS-15-1": "lib_BLOCKS-15-1"
+  },
+  {
+    "BLOCKS-16-1": "lib_BLOCKS-16-1"
+  },
+  {
+    "BLOCKS-16-2": "lib_BLOCKS-16-2"
+  },
+  {
+    "BLOCKS-17-0": "lib_BLOCKS-17-0"
+  },
+  {
+    "BLOCKS-4-0": "lib_BLOCKS-4-0"
+  },
+  {
+    "BLOCKS-4-1": "lib_BLOCKS-4-1"
+  },
+  {
+    "BLOCKS-4-2": "lib_BLOCKS-4-2"
+  },
+  {
+    "BLOCKS-5-0": "lib_BLOCKS-5-0"
+  },
+  {
+    "BLOCKS-5-1": "lib_BLOCKS-5-1"
+  },
+  {
+    "BLOCKS-5-2": "lib_BLOCKS-5-2"
+  },
+  {
+    "BLOCKS-6-0": "lib_BLOCKS-6-0"
+  },
+  {
+    "BLOCKS-6-1": "lib_BLOCKS-6-1"
+  },
+  {
+    "BLOCKS-6-2": "lib_BLOCKS-6-2"
+  },
+  {
+    "BLOCKS-7-0": "lib_BLOCKS-7-0"
+  },
+  {
+    "BLOCKS-7-1": "lib_BLOCKS-7-1"
+  },
+  {
+    "BLOCKS-7-2": "lib_BLOCKS-7-2"
+  },
+  {
+    "BLOCKS-8-0": "lib_BLOCKS-8-0"
+  },
+  {
+    "BLOCKS-8-1": "lib_BLOCKS-8-1"
+  },
+  {
+    "BLOCKS-8-2": "lib_BLOCKS-8-2"
+  },
+  {
+    "BLOCKS-9-0": "lib_BLOCKS-9-0"
+  },
+  {
+    "BLOCKS-9-1": "lib_BLOCKS-9-1"
+  },
+  {
+    "BLOCKS-9-2": "lib_BLOCKS-9-2"
+  },
+  {
+    "C": "lib_C"
+  },
+  {
+    "CLEAR": "lib_CLEAR"
+  },
+  {
+    "clear": "lib_uncovered"
+  },
+  {
+    "D": "lib_D"
+  },
+  {
+    "E": "lib_E"
+  },
+  {
+    "F": "lib_F"
+  },
+  {
+    "G": "lib_G"
+  },
+  {
+    "H": "lib_H"
+  },
+  {
+    "HANDEMPTY": "lib_HANDEMPTY"
+  },
+  {
+    "handempty": "lib_librarian-free"
+  },
+  {
+    "holding": "lib_checkedout"
+  },
+  {
+    "I": "lib_I"
+  },
+  {
+    "J": "lib_J"
+  },
+  {
+    "K": "lib_K"
+  },
+  {
+    "L": "lib_L"
+  },
+  {
+    "M": "lib_M"
+  },
+  {
+    "N": "lib_N"
+  },
+  {
+    "O": "lib_O"
+  },
+  {
+    "ON": "lib_ON"
+  },
+  {
+    "on": "lib_rests-on"
+  },
+  {
+    "ONTABLE": "lib_ONTABLE"
+  },
+  {
+    "ontable": "lib_rests-onshelf"
+  },
+  {
+    "Op-blocks": "lib_Op-books"
+  },
+  {
+    "P": "lib_P"
+  },
+  {
+    "pick-up": "lib_pick-up"
+  },
+  {
+    "put-down": "lib_put-down"
+  },
+  {
+    "Q": "lib_Q"
+  },
+  {
+    "stack": "lib_reshelve"
+  },
+  {
+    "unstack": "lib_unshelve"
+  },
+  {
+    "world": "lib_world"
+  },
+  {
+    "x": "lib_x"
+  },
+  {
+    "y": "lib_y"
+  }
+]

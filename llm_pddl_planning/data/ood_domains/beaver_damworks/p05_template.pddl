@@ -1,0 +1,6 @@
+(define (problem dam_termes-00154-0060-4x3x5-random_towers_4x3_5_1_20)
+    (:domain beaver_damworks)
+    (:objects dam_n0 dam_n1 dam_n2 dam_n3 dam_n4 dam_n5 - dam_numb dam_pos-0-0 dam_pos-0-1 dam_pos-0-2 dam_pos-1-0 dam_pos-1-1 dam_pos-1-2 dam_pos-2-0 dam_pos-2-1 dam_pos-2-2 dam_pos-3-0 dam_pos-3-1 dam_pos-3-2 - dam_position)
+    (:init )
+    (:goal (and ))
+)

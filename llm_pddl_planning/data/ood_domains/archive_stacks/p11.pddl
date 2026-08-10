@@ -1,0 +1,28 @@
+
+
+(define (problem lib_BW-rand-8)
+(:domain archive_stacks)
+(:objects lib_b1 lib_b2 lib_b3 lib_b4 lib_b5 lib_b6 lib_b7 lib_b8 )
+(:init
+(lib_arm-empty)
+(lib_rests-lib_rests-on-shelf lib_b1)
+(lib_rests-on lib_b2 lib_b1)
+(lib_rests-on lib_b3 lib_b7)
+(lib_rests-on lib_b4 lib_b2)
+(lib_rests-on lib_b5 lib_b6)
+(lib_rests-on lib_b6 lib_b4)
+(lib_rests-on lib_b7 lib_b5)
+(lib_rests-on lib_b8 lib_b3)
+(lib_uncovered lib_b8)
+)
+(:goal
+(and
+(lib_rests-on lib_b1 lib_b8)
+(lib_rests-on lib_b2 lib_b3)
+(lib_rests-on lib_b3 lib_b5)
+(lib_rests-on lib_b4 lib_b2)
+(lib_rests-on lib_b8 lib_b7))
+)
+)
+
+

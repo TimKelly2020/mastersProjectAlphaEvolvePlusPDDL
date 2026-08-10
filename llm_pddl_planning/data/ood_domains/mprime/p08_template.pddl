@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-8)
+    (:domain mystery-prime-strips)
+    (:objects abrasion achievement aesthetics anger anxiety arugula baguette bavaria bosnia cantelope earth excitement flounder goias hangover hotdog jupiter learning lobster love lubricity muffin okra pennsylvania pepper pistachio pork rest rice scallop sciatica stimulation surrey tofu tomato triumph tuna turkey uranus vulcan wonderbread)
+    (:init )
+    (:goal (and ))
+)

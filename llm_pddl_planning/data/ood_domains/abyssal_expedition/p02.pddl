@@ -1,0 +1,61 @@
+(define (problem abyss_submarineprob4213) (:domain abyssal_expedition)
+(:objects
+	abyss_general - abyss_Lander
+	abyss_colour abyss_high_res abyss_low_res - abyss_Mode
+	abyss_submarine0 - abyss_Rover
+	abyss_submarine0cargo-bay - abyss_Store
+	abyss_trench0 abyss_trench1 abyss_trench2 abyss_trench3 - abyss_Waypoint
+	abyss_sonar0 abyss_sonar1 - abyss_Camera
+	abyss_anomaly0 abyss_anomaly1 - abyss_Objective
+	)
+(:init
+	(abyss_visible abyss_trench0 abyss_trench1)
+	(abyss_visible abyss_trench1 abyss_trench0)
+	(abyss_visible abyss_trench1 abyss_trench2)
+	(abyss_visible abyss_trench2 abyss_trench1)
+	(abyss_visible abyss_trench1 abyss_trench3)
+	(abyss_visible abyss_trench3 abyss_trench1)
+	(abyss_visible abyss_trench2 abyss_trench0)
+	(abyss_visible abyss_trench0 abyss_trench2)
+	(abyss_visible abyss_trench2 abyss_trench3)
+	(abyss_visible abyss_trench3 abyss_trench2)
+	(abyss_visible abyss_trench3 abyss_trench0)
+	(abyss_visible abyss_trench0 abyss_trench3)
+	(abyss_at_sediment_specimen abyss_trench0)
+	(abyss_at_coral_specimen abyss_trench0)
+	(abyss_at_mothership abyss_general abyss_trench1)
+	(abyss_channel_free abyss_general)
+	(at abyss_submarine0 abyss_trench0)
+	(abyss_available abyss_submarine0)
+	(abyss_cargo-bay_of abyss_submarine0cargo-bay abyss_submarine0)
+	(abyss_empty abyss_submarine0cargo-bay)
+	(abyss_equipped_for_sediment_analysis abyss_submarine0)
+	(abyss_equipped_for_coral_analysis abyss_submarine0)
+	(abyss_equipped_for_imaging abyss_submarine0)
+	(abyss_can_traverse abyss_submarine0 abyss_trench0 abyss_trench1)
+	(abyss_can_traverse abyss_submarine0 abyss_trench1 abyss_trench0)
+	(abyss_can_traverse abyss_submarine0 abyss_trench0 abyss_trench2)
+	(abyss_can_traverse abyss_submarine0 abyss_trench2 abyss_trench0)
+	(abyss_can_traverse abyss_submarine0 abyss_trench0 abyss_trench3)
+	(abyss_can_traverse abyss_submarine0 abyss_trench3 abyss_trench0)
+	(abyss_on_board abyss_sonar0 abyss_submarine0)
+	(abyss_calibration_target abyss_sonar0 abyss_anomaly0)
+	(abyss_supports abyss_sonar0 abyss_colour)
+	(abyss_supports abyss_sonar0 abyss_high_res)
+	(abyss_supports abyss_sonar0 abyss_low_res)
+	(abyss_on_board abyss_sonar1 abyss_submarine0)
+	(abyss_calibration_target abyss_sonar1 abyss_anomaly1)
+	(abyss_supports abyss_sonar1 abyss_high_res)
+	(abyss_visible_from abyss_anomaly0 abyss_trench0)
+	(abyss_visible_from abyss_anomaly1 abyss_trench0)
+	(abyss_visible_from abyss_anomaly1 abyss_trench1)
+	(abyss_visible_from abyss_anomaly1 abyss_trench2)
+)
+
+(:goal (and
+(abyss_uplinkd_sediment_data abyss_trench0)
+(abyss_uplinkd_coral_data abyss_trench0)
+(abyss_uplinkd_scan_data abyss_anomaly1 abyss_low_res)
+	)
+)
+)

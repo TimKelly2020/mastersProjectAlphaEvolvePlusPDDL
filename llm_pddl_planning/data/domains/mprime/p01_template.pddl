@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-1)
+    (:domain mystery-prime-strips)
+    (:objects abrasion alsace bosnia depression earth flounder guanabara hangover kentucky lamb mars okra pear pennsylvania pork quebec rest rice surrey uranus venus)
+    (:init )
+    (:goal (and ))
+)

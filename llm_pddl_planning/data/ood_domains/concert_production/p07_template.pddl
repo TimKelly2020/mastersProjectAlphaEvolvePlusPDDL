@@ -1,0 +1,6 @@
+(define (problem stage_os-sequencedstrips-wbop_10_10-18)
+    (:domain concert_production)
+    (:objects stage_p1 stage_p10 stage_p2 stage_p3 stage_p4 stage_p5 stage_p6 stage_p7 stage_p8 stage_p9 - stage_act stage_n0 stage_n1 stage_n10 stage_n2 stage_n3 stage_n4 stage_n5 stage_n6 stage_n7 stage_n8 stage_n9 - stage_count stage_o1 stage_o10 stage_o2 stage_o3 stage_o4 stage_o5 stage_o6 stage_o7 stage_o8 stage_o9 - stage_setlist)
+    (:init )
+    (:goal (and ))
+)

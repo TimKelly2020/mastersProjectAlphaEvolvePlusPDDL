@@ -1,0 +1,7 @@
+(define (problem lib_BLOCKS-4-2)
+(:domain library_stacks)
+(:objects lib_B lib_D lib_C lib_A )
+(:init (lib_CLEAR lib_A) (lib_CLEAR lib_C) (lib_CLEAR lib_D) (lib_ONTABLE lib_A) (lib_ONTABLE lib_B) (lib_ONTABLE lib_D)
+ (lib_ON lib_C lib_B) (lib_HANDEMPTY))
+(:goal (and (lib_ON lib_A lib_B) (lib_ON lib_B lib_C) (lib_ON lib_C lib_D)))
+)

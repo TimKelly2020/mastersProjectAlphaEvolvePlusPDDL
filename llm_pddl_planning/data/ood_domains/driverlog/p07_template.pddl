@@ -1,0 +1,6 @@
+(define (problem DLOG-3-3-6)
+    (:domain driverlog)
+    (:objects driver1 driver2 driver3 p0-1 p0-2 p2-1 package1 package2 package3 package4 package5 package6 s0 s1 s2 truck1 truck2 truck3)
+    (:init )
+    (:goal (and ))
+)

@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-5)
+    (:domain mystery-prime-strips)
+    (:objects abrasion alsace anger angina anxiety arizona boils broccoli cherry chocolate depression dread earth excitement goias grief grief-2 hangover intoxication jealousy kentucky laceration loneliness lubricity mars mercury prostatitis satisfaction scallop sciatica shrimp sweetroll tuna turkey uranus)
+    (:init )
+    (:goal (and ))
+)

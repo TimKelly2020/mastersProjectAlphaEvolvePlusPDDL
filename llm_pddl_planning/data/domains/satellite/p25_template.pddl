@@ -1,0 +1,6 @@
+(define (problem strips-sat-x-1)
+    (:domain satellite)
+    (:objects GroundStation3 Phenomenon13 Phenomenon14 Phenomenon8 Planet10 Planet5 Planet9 Star0 Star1 Star11 Star12 Star15 Star16 Star2 Star4 Star6 Star7 image2 image4 infrared0 infrared3 instrument0 instrument1 instrument10 instrument2 instrument3 instrument4 instrument5 instrument6 instrument7 instrument8 instrument9 satellite0 satellite1 satellite2 satellite3 satellite4 spectrograph1)
+    (:init )
+    (:goal (and ))
+)

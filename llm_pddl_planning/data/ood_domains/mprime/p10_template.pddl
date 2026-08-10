@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-10)
+    (:domain mystery-prime-strips)
+    (:objects abrasion abrasion-5 aesthetics alsace anger anger-10 anger-7 angina angina-3 angina-30 anxiety anxiety-12 anxiety-25 arugula bacon beef boils boils-15 boils-32 cantelope depression depression-14 dread dread-31 dread-8 expectation flounder grapefruit grief grief-2 grief-26 ham hamburger hangover hangover-29 hangover-6 intoxication jealousy jealousy-16 jealousy-28 kale kentucky laceration laceration-11 laceration-27 lamb learning loneliness loneliness-1 loneliness-9 love mars melon mercury moravia neptune orange oregon pepper pluto popover pork potato prostatitis prostatitis-13 prostatitis-24 quebec rest satisfaction sciatica sciatica-4 snickers stimulation surrey tofu triumph wurst)
+    (:init )
+    (:goal (and ))
+)

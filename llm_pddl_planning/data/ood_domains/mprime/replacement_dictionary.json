@@ -1,0 +1,1019 @@
+[
+  {
+    "a": "arc_a"
+  },
+  {
+    "abrasion": "arc_abrasion"
+  },
+  {
+    "abrasion-1": "arc_abrasion-1"
+  },
+  {
+    "abrasion-12": "arc_abrasion-12"
+  },
+  {
+    "abrasion-14": "arc_abrasion-14"
+  },
+  {
+    "abrasion-2": "arc_abrasion-2"
+  },
+  {
+    "abrasion-21": "arc_abrasion-21"
+  },
+  {
+    "abrasion-26": "arc_abrasion-26"
+  },
+  {
+    "abrasion-27": "arc_abrasion-27"
+  },
+  {
+    "abrasion-29": "arc_abrasion-29"
+  },
+  {
+    "abrasion-3": "arc_abrasion-3"
+  },
+  {
+    "abrasion-4": "arc_abrasion-4"
+  },
+  {
+    "abrasion-5": "arc_abrasion-5"
+  },
+  {
+    "abrasion-6": "arc_abrasion-6"
+  },
+  {
+    "achievement": "arc_achievement"
+  },
+  {
+    "aesthetics": "arc_aesthetics"
+  },
+  {
+    "alsace": "arc_alsace"
+  },
+  {
+    "anger": "arc_anger"
+  },
+  {
+    "anger-1": "arc_anger-1"
+  },
+  {
+    "anger-10": "arc_anger-10"
+  },
+  {
+    "anger-12": "arc_anger-12"
+  },
+  {
+    "anger-21": "arc_anger-21"
+  },
+  {
+    "anger-4": "arc_anger-4"
+  },
+  {
+    "anger-6": "arc_anger-6"
+  },
+  {
+    "anger-7": "arc_anger-7"
+  },
+  {
+    "anger-8": "arc_anger-8"
+  },
+  {
+    "anger-9": "arc_anger-9"
+  },
+  {
+    "angina": "arc_angina"
+  },
+  {
+    "angina-1": "arc_angina-1"
+  },
+  {
+    "angina-12": "arc_angina-12"
+  },
+  {
+    "angina-14": "arc_angina-14"
+  },
+  {
+    "angina-16": "arc_angina-16"
+  },
+  {
+    "angina-20": "arc_angina-20"
+  },
+  {
+    "angina-23": "arc_angina-23"
+  },
+  {
+    "angina-3": "arc_angina-3"
+  },
+  {
+    "angina-30": "arc_angina-30"
+  },
+  {
+    "angina-31": "arc_angina-31"
+  },
+  {
+    "angina-32": "arc_angina-32"
+  },
+  {
+    "angina-8": "arc_angina-8"
+  },
+  {
+    "anxiety": "arc_anxiety"
+  },
+  {
+    "anxiety-1": "arc_anxiety-1"
+  },
+  {
+    "anxiety-12": "arc_anxiety-12"
+  },
+  {
+    "anxiety-13": "arc_anxiety-13"
+  },
+  {
+    "anxiety-16": "arc_anxiety-16"
+  },
+  {
+    "anxiety-2": "arc_anxiety-2"
+  },
+  {
+    "anxiety-23": "arc_anxiety-23"
+  },
+  {
+    "anxiety-25": "arc_anxiety-25"
+  },
+  {
+    "anxiety-26": "arc_anxiety-26"
+  },
+  {
+    "anxiety-3": "arc_anxiety-3"
+  },
+  {
+    "anxiety-4": "arc_anxiety-4"
+  },
+  {
+    "anxiety-9": "arc_anxiety-9"
+  },
+  {
+    "apple": "arc_apple"
+  },
+  {
+    "arizona": "arc_arizona"
+  },
+  {
+    "arugula": "arc_arugula"
+  },
+  {
+    "attacks": "arc_linked-to"
+  },
+  {
+    "bacon": "arc_bacon"
+  },
+  {
+    "baguette": "arc_baguette"
+  },
+  {
+    "bavaria": "arc_bavaria"
+  },
+  {
+    "beef": "arc_beef"
+  },
+  {
+    "below": "arc_below"
+  },
+  {
+    "boils": "arc_boils"
+  },
+  {
+    "boils-1": "arc_boils-1"
+  },
+  {
+    "boils-12": "arc_boils-12"
+  },
+  {
+    "boils-13": "arc_boils-13"
+  },
+  {
+    "boils-15": "arc_boils-15"
+  },
+  {
+    "boils-2": "arc_boils-2"
+  },
+  {
+    "boils-27": "arc_boils-27"
+  },
+  {
+    "boils-29": "arc_boils-29"
+  },
+  {
+    "boils-3": "arc_boils-3"
+  },
+  {
+    "boils-30": "arc_boils-30"
+  },
+  {
+    "boils-32": "arc_boils-32"
+  },
+  {
+    "boils-4": "arc_boils-4"
+  },
+  {
+    "boils-5": "arc_boils-5"
+  },
+  {
+    "bosnia": "arc_bosnia"
+  },
+  {
+    "broccoli": "arc_broccoli"
+  },
+  {
+    "c": "arc_c"
+  },
+  {
+    "cantelope": "arc_cantelope"
+  },
+  {
+    "cherry": "arc_cherry"
+  },
+  {
+    "chicken": "arc_chicken"
+  },
+  {
+    "chocolate": "arc_chocolate"
+  },
+  {
+    "cod": "arc_cod"
+  },
+  {
+    "craves": "arc_seeks"
+  },
+  {
+    "cucumber": "arc_cucumber"
+  },
+  {
+    "curiosity": "arc_curiosity"
+  },
+  {
+    "depression": "arc_depression"
+  },
+  {
+    "depression-1": "arc_depression-1"
+  },
+  {
+    "depression-14": "arc_depression-14"
+  },
+  {
+    "depression-19": "arc_depression-19"
+  },
+  {
+    "depression-27": "arc_depression-27"
+  },
+  {
+    "depression-28": "arc_depression-28"
+  },
+  {
+    "depression-30": "arc_depression-30"
+  },
+  {
+    "depression-31": "arc_depression-31"
+  },
+  {
+    "depression-4": "arc_depression-4"
+  },
+  {
+    "depression-5": "arc_depression-5"
+  },
+  {
+    "depression-7": "arc_depression-7"
+  },
+  {
+    "depression-8": "arc_depression-8"
+  },
+  {
+    "dread": "arc_dread"
+  },
+  {
+    "dread-14": "arc_dread-14"
+  },
+  {
+    "dread-16": "arc_dread-16"
+  },
+  {
+    "dread-2": "arc_dread-2"
+  },
+  {
+    "dread-22": "arc_dread-22"
+  },
+  {
+    "dread-24": "arc_dread-24"
+  },
+  {
+    "dread-26": "arc_dread-26"
+  },
+  {
+    "dread-28": "arc_dread-28"
+  },
+  {
+    "dread-3": "arc_dread-3"
+  },
+  {
+    "dread-31": "arc_dread-31"
+  },
+  {
+    "dread-4": "arc_dread-4"
+  },
+  {
+    "dread-6": "arc_dread-6"
+  },
+  {
+    "dread-8": "arc_dread-8"
+  },
+  {
+    "drink": "arc_reroute"
+  },
+  {
+    "earth": "arc_earth"
+  },
+  {
+    "eats": "arc_fuses-with"
+  },
+  {
+    "empathy": "arc_empathy"
+  },
+  {
+    "endive": "arc_endive"
+  },
+  {
+    "entertainment": "arc_entertainment"
+  },
+  {
+    "excitement": "arc_excitement"
+  },
+  {
+    "expectation": "arc_expectation"
+  },
+  {
+    "fears": "arc_avoids"
+  },
+  {
+    "feast": "arc_transmute"
+  },
+  {
+    "FIX": "arc_FIX"
+  },
+  {
+    "fix": "arc_fix"
+  },
+  {
+    "flounder": "arc_flounder"
+  },
+  {
+    "food": "arc_essence"
+  },
+  {
+    "goias": "arc_goias"
+  },
+  {
+    "grapefruit": "arc_grapefruit"
+  },
+  {
+    "grief": "arc_grief"
+  },
+  {
+    "grief-1": "arc_grief-1"
+  },
+  {
+    "grief-15": "arc_grief-15"
+  },
+  {
+    "grief-19": "arc_grief-19"
+  },
+  {
+    "grief-2": "arc_grief-2"
+  },
+  {
+    "grief-25": "arc_grief-25"
+  },
+  {
+    "grief-26": "arc_grief-26"
+  },
+  {
+    "grief-28": "arc_grief-28"
+  },
+  {
+    "grief-31": "arc_grief-31"
+  },
+  {
+    "grief-5": "arc_grief-5"
+  },
+  {
+    "grief-6": "arc_grief-6"
+  },
+  {
+    "grief-7": "arc_grief-7"
+  },
+  {
+    "grief-9": "arc_grief-9"
+  },
+  {
+    "guanabara": "arc_guanabara"
+  },
+  {
+    "guava": "arc_guava"
+  },
+  {
+    "ham": "arc_ham"
+  },
+  {
+    "hamburger": "arc_hamburger"
+  },
+  {
+    "hangover": "arc_hangover"
+  },
+  {
+    "hangover-10": "arc_hangover-10"
+  },
+  {
+    "hangover-11": "arc_hangover-11"
+  },
+  {
+    "hangover-13": "arc_hangover-13"
+  },
+  {
+    "hangover-15": "arc_hangover-15"
+  },
+  {
+    "hangover-27": "arc_hangover-27"
+  },
+  {
+    "hangover-29": "arc_hangover-29"
+  },
+  {
+    "hangover-3": "arc_hangover-3"
+  },
+  {
+    "hangover-30": "arc_hangover-30"
+  },
+  {
+    "hangover-31": "arc_hangover-31"
+  },
+  {
+    "hangover-4": "arc_hangover-4"
+  },
+  {
+    "hangover-6": "arc_hangover-6"
+  },
+  {
+    "hangover-9": "arc_hangover-9"
+  },
+  {
+    "harmony": "arc_attuned"
+  },
+  {
+    "haroset": "arc_haroset"
+  },
+  {
+    "hotdog": "arc_hotdog"
+  },
+  {
+    "i": "arc_i"
+  },
+  {
+    "intoxication": "arc_intoxication"
+  },
+  {
+    "j": "arc_j"
+  },
+  {
+    "jealousy": "arc_jealousy"
+  },
+  {
+    "jealousy-11": "arc_jealousy-11"
+  },
+  {
+    "jealousy-16": "arc_jealousy-16"
+  },
+  {
+    "jealousy-2": "arc_jealousy-2"
+  },
+  {
+    "jealousy-22": "arc_jealousy-22"
+  },
+  {
+    "jealousy-25": "arc_jealousy-25"
+  },
+  {
+    "jealousy-28": "arc_jealousy-28"
+  },
+  {
+    "jealousy-32": "arc_jealousy-32"
+  },
+  {
+    "jealousy-8": "arc_jealousy-8"
+  },
+  {
+    "jupiter": "arc_jupiter"
+  },
+  {
+    "kale": "arc_kale"
+  },
+  {
+    "kentucky": "arc_kentucky"
+  },
+  {
+    "l1": "arc_l1"
+  },
+  {
+    "l11": "arc_l11"
+  },
+  {
+    "l12": "arc_l12"
+  },
+  {
+    "l13": "arc_l13"
+  },
+  {
+    "l2": "arc_l2"
+  },
+  {
+    "l21": "arc_l21"
+  },
+  {
+    "l22": "arc_l22"
+  },
+  {
+    "laceration": "arc_laceration"
+  },
+  {
+    "laceration-1": "arc_laceration-1"
+  },
+  {
+    "laceration-10": "arc_laceration-10"
+  },
+  {
+    "laceration-11": "arc_laceration-11"
+  },
+  {
+    "laceration-2": "arc_laceration-2"
+  },
+  {
+    "laceration-20": "arc_laceration-20"
+  },
+  {
+    "laceration-26": "arc_laceration-26"
+  },
+  {
+    "laceration-27": "arc_laceration-27"
+  },
+  {
+    "laceration-30": "arc_laceration-30"
+  },
+  {
+    "laceration-4": "arc_laceration-4"
+  },
+  {
+    "laceration-5": "arc_laceration-5"
+  },
+  {
+    "laceration-7": "arc_laceration-7"
+  },
+  {
+    "laceration-8": "arc_laceration-8"
+  },
+  {
+    "lamb": "arc_lamb"
+  },
+  {
+    "learning": "arc_learning"
+  },
+  {
+    "lemon": "arc_lemon"
+  },
+  {
+    "lettuce": "arc_lettuce"
+  },
+  {
+    "lobster": "arc_lobster"
+  },
+  {
+    "locale": "arc_stored-at"
+  },
+  {
+    "loneliness": "arc_loneliness"
+  },
+  {
+    "loneliness-1": "arc_loneliness-1"
+  },
+  {
+    "loneliness-11": "arc_loneliness-11"
+  },
+  {
+    "loneliness-14": "arc_loneliness-14"
+  },
+  {
+    "loneliness-15": "arc_loneliness-15"
+  },
+  {
+    "loneliness-17": "arc_loneliness-17"
+  },
+  {
+    "loneliness-2": "arc_loneliness-2"
+  },
+  {
+    "loneliness-24": "arc_loneliness-24"
+  },
+  {
+    "loneliness-3": "arc_loneliness-3"
+  },
+  {
+    "loneliness-31": "arc_loneliness-31"
+  },
+  {
+    "loneliness-32": "arc_loneliness-32"
+  },
+  {
+    "loneliness-6": "arc_loneliness-6"
+  },
+  {
+    "loneliness-8": "arc_loneliness-8"
+  },
+  {
+    "loneliness-9": "arc_loneliness-9"
+  },
+  {
+    "love": "arc_love"
+  },
+  {
+    "lubricity": "arc_lubricity"
+  },
+  {
+    "MALTE": "arc_MALTE"
+  },
+  {
+    "Malte": "arc_Malte"
+  },
+  {
+    "manitoba": "arc_manitoba"
+  },
+  {
+    "mars": "arc_mars"
+  },
+  {
+    "marzipan": "arc_marzipan"
+  },
+  {
+    "melon": "arc_melon"
+  },
+  {
+    "mercury": "arc_mercury"
+  },
+  {
+    "moravia": "arc_moravia"
+  },
+  {
+    "muffin": "arc_muffin"
+  },
+  {
+    "mutton": "arc_mutton"
+  },
+  {
+    "mystery-prime-strips": "arc_runic-synthesis"
+  },
+  {
+    "n": "arc_n"
+  },
+  {
+    "n1": "arc_n1"
+  },
+  {
+    "n2": "arc_n2"
+  },
+  {
+    "neptune": "arc_neptune"
+  },
+  {
+    "okra": "arc_okra"
+  },
+  {
+    "onion": "arc_onion"
+  },
+  {
+    "orange": "arc_orange"
+  },
+  {
+    "orbits": "arc_circles"
+  },
+  {
+    "oregon": "arc_oregon"
+  },
+  {
+    "overcome": "arc_stabilize"
+  },
+  {
+    "pain": "arc_blight"
+  },
+  {
+    "papaya": "arc_papaya"
+  },
+  {
+    "pea": "arc_pea"
+  },
+  {
+    "pear": "arc_pear"
+  },
+  {
+    "pennsylvania": "arc_pennsylvania"
+  },
+  {
+    "pepper": "arc_pepper"
+  },
+  {
+    "pistachio": "arc_pistachio"
+  },
+  {
+    "planet": "arc_constellation"
+  },
+  {
+    "pleasure": "arc_aura"
+  },
+  {
+    "pluto": "arc_pluto"
+  },
+  {
+    "popover": "arc_popover"
+  },
+  {
+    "pork": "arc_pork"
+  },
+  {
+    "potato": "arc_potato"
+  },
+  {
+    "prostatitis": "arc_prostatitis"
+  },
+  {
+    "prostatitis-13": "arc_prostatitis-13"
+  },
+  {
+    "prostatitis-18": "arc_prostatitis-18"
+  },
+  {
+    "prostatitis-2": "arc_prostatitis-2"
+  },
+  {
+    "prostatitis-23": "arc_prostatitis-23"
+  },
+  {
+    "prostatitis-24": "arc_prostatitis-24"
+  },
+  {
+    "prostatitis-29": "arc_prostatitis-29"
+  },
+  {
+    "prostatitis-3": "arc_prostatitis-3"
+  },
+  {
+    "prostatitis-4": "arc_prostatitis-4"
+  },
+  {
+    "prostatitis-7": "arc_prostatitis-7"
+  },
+  {
+    "province": "arc_district"
+  },
+  {
+    "quebec": "arc_quebec"
+  },
+  {
+    "rest": "arc_rest"
+  },
+  {
+    "rice": "arc_rice"
+  },
+  {
+    "s": "arc_s"
+  },
+  {
+    "s1": "arc_s1"
+  },
+  {
+    "s2": "arc_s2"
+  },
+  {
+    "satiety": "arc_satiety"
+  },
+  {
+    "satisfaction": "arc_satisfaction"
+  },
+  {
+    "saturn": "arc_saturn"
+  },
+  {
+    "scallion": "arc_scallion"
+  },
+  {
+    "scallop": "arc_scallop"
+  },
+  {
+    "sciatica": "arc_sciatica"
+  },
+  {
+    "sciatica-1": "arc_sciatica-1"
+  },
+  {
+    "sciatica-10": "arc_sciatica-10"
+  },
+  {
+    "sciatica-11": "arc_sciatica-11"
+  },
+  {
+    "sciatica-13": "arc_sciatica-13"
+  },
+  {
+    "sciatica-15": "arc_sciatica-15"
+  },
+  {
+    "sciatica-16": "arc_sciatica-16"
+  },
+  {
+    "sciatica-28": "arc_sciatica-28"
+  },
+  {
+    "sciatica-29": "arc_sciatica-29"
+  },
+  {
+    "sciatica-4": "arc_sciatica-4"
+  },
+  {
+    "sciatica-5": "arc_sciatica-5"
+  },
+  {
+    "sciatica-9": "arc_sciatica-9"
+  },
+  {
+    "see": "arc_see"
+  },
+  {
+    "shrimp": "arc_shrimp"
+  },
+  {
+    "snickers": "arc_snickers"
+  },
+  {
+    "stimulation": "arc_stimulation"
+  },
+  {
+    "strips-mprime-x-1": "arc_strips-mprime-x-1"
+  },
+  {
+    "strips-mprime-x-10": "arc_strips-mprime-x-10"
+  },
+  {
+    "strips-mprime-x-11": "arc_strips-mprime-x-11"
+  },
+  {
+    "strips-mprime-x-12": "arc_strips-mprime-x-12"
+  },
+  {
+    "strips-mprime-x-13": "arc_strips-mprime-x-13"
+  },
+  {
+    "strips-mprime-x-14": "arc_strips-mprime-x-14"
+  },
+  {
+    "strips-mprime-x-15": "arc_strips-mprime-x-15"
+  },
+  {
+    "strips-mprime-x-16": "arc_strips-mprime-x-16"
+  },
+  {
+    "strips-mprime-x-17": "arc_strips-mprime-x-17"
+  },
+  {
+    "strips-mprime-x-18": "arc_strips-mprime-x-18"
+  },
+  {
+    "strips-mprime-x-19": "arc_strips-mprime-x-19"
+  },
+  {
+    "strips-mprime-x-2": "arc_strips-mprime-x-2"
+  },
+  {
+    "strips-mprime-x-20": "arc_strips-mprime-x-20"
+  },
+  {
+    "strips-mprime-x-21": "arc_strips-mprime-x-21"
+  },
+  {
+    "strips-mprime-x-22": "arc_strips-mprime-x-22"
+  },
+  {
+    "strips-mprime-x-23": "arc_strips-mprime-x-23"
+  },
+  {
+    "strips-mprime-x-24": "arc_strips-mprime-x-24"
+  },
+  {
+    "strips-mprime-x-25": "arc_strips-mprime-x-25"
+  },
+  {
+    "strips-mprime-x-26": "arc_strips-mprime-x-26"
+  },
+  {
+    "strips-mprime-x-27": "arc_strips-mprime-x-27"
+  },
+  {
+    "strips-mprime-x-28": "arc_strips-mprime-x-28"
+  },
+  {
+    "strips-mprime-x-29": "arc_strips-mprime-x-29"
+  },
+  {
+    "strips-mprime-x-3": "arc_strips-mprime-x-3"
+  },
+  {
+    "strips-mprime-x-30": "arc_strips-mprime-x-30"
+  },
+  {
+    "strips-mprime-x-4": "arc_strips-mprime-x-4"
+  },
+  {
+    "strips-mprime-x-5": "arc_strips-mprime-x-5"
+  },
+  {
+    "strips-mprime-x-6": "arc_strips-mprime-x-6"
+  },
+  {
+    "strips-mprime-x-7": "arc_strips-mprime-x-7"
+  },
+  {
+    "strips-mprime-x-8": "arc_strips-mprime-x-8"
+  },
+  {
+    "strips-mprime-x-9": "arc_strips-mprime-x-9"
+  },
+  {
+    "strips-mprime-y-1": "arc_strips-mprime-y-1"
+  },
+  {
+    "strips-mprime-y-2": "arc_strips-mprime-y-2"
+  },
+  {
+    "strips-mprime-y-3": "arc_strips-mprime-y-3"
+  },
+  {
+    "strips-mprime-y-4": "arc_strips-mprime-y-4"
+  },
+  {
+    "strips-mprime-y-5": "arc_strips-mprime-y-5"
+  },
+  {
+    "succumb": "arc_destabilize"
+  },
+  {
+    "surrey": "arc_surrey"
+  },
+  {
+    "sweetroll": "arc_sweetroll"
+  },
+  {
+    "tofu": "arc_tofu"
+  },
+  {
+    "tomato": "arc_tomato"
+  },
+  {
+    "triumph": "arc_triumph"
+  },
+  {
+    "tuna": "arc_tuna"
+  },
+  {
+    "turkey": "arc_turkey"
+  },
+  {
+    "understanding": "arc_understanding"
+  },
+  {
+    "uranus": "arc_uranus"
+  },
+  {
+    "v": "arc_v"
+  },
+  {
+    "venus": "arc_venus"
+  },
+  {
+    "vulcan": "arc_vulcan"
+  },
+  {
+    "wonderbread": "arc_wonderbread"
+  },
+  {
+    "wurst": "arc_wurst"
+  },
+  {
+    "x": "arc_x"
+  },
+  {
+    "yogurt": "arc_yogurt"
+  }
+]

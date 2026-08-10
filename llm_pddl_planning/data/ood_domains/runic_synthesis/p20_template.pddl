@@ -1,0 +1,6 @@
+(define (problem arc_strips-mprime-arc_x-20)
+    (:domain runic_synthesis)
+    (:objects arc_abrasion arc_achievement arc_aesthetics arc_alsace arc_arizona arc_baguette arc_bavaria arc_bosnia arc_cherry arc_cod arc_curiosity arc_dread arc_empathy arc_expectation arc_goias arc_grief arc_guanabara arc_guava arc_intoxication arc_kentucky arc_laceration arc_love arc_lubricity arc_manitoba arc_marzipan arc_moravia arc_muffin arc_mutton arc_neptune arc_orange arc_oregon arc_pepper arc_pluto arc_pork arc_potato arc_quebec arc_rice arc_satisfaction arc_saturn arc_scallion arc_surrey arc_sweetroll arc_triumph arc_tuna arc_turkey arc_understanding arc_venus arc_wonderbread arc_yogurt)
+    (:init )
+    (:goal (and ))
+)

@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-12)
+    (:domain mystery-prime-strips)
+    (:objects abrasion anger arizona arugula broccoli excitement goias grief guanabara hotdog intoxication jupiter kale kentucky lettuce love neptune pennsylvania pluto pork quebec rest surrey turkey wurst)
+    (:init )
+    (:goal (and ))
+)

@@ -1,0 +1,356 @@
+[
+  {
+    "available": "dock_available"
+  },
+  {
+    "clear": "dock_vacant"
+  },
+  {
+    "crate": "dock_artifact"
+  },
+  {
+    "crate0": "dock_artifact0"
+  },
+  {
+    "crate1": "dock_artifact1"
+  },
+  {
+    "crate10": "dock_artifact10"
+  },
+  {
+    "crate11": "dock_artifact11"
+  },
+  {
+    "crate12": "dock_artifact12"
+  },
+  {
+    "crate13": "dock_artifact13"
+  },
+  {
+    "crate14": "dock_artifact14"
+  },
+  {
+    "crate15": "dock_artifact15"
+  },
+  {
+    "crate16": "dock_artifact16"
+  },
+  {
+    "crate17": "dock_artifact17"
+  },
+  {
+    "crate18": "dock_artifact18"
+  },
+  {
+    "crate19": "dock_artifact19"
+  },
+  {
+    "crate2": "dock_artifact2"
+  },
+  {
+    "crate3": "dock_artifact3"
+  },
+  {
+    "crate4": "dock_artifact4"
+  },
+  {
+    "crate5": "dock_artifact5"
+  },
+  {
+    "crate6": "dock_artifact6"
+  },
+  {
+    "crate7": "dock_artifact7"
+  },
+  {
+    "crate8": "dock_artifact8"
+  },
+  {
+    "crate9": "dock_artifact9"
+  },
+  {
+    "Depot": "dock_Depot"
+  },
+  {
+    "depot": "dock_drydock"
+  },
+  {
+    "depot0": "dock_drydock0"
+  },
+  {
+    "depot1": "dock_drydock1"
+  },
+  {
+    "depot2": "dock_drydock2"
+  },
+  {
+    "depot3": "dock_drydock3"
+  },
+  {
+    "depot4": "dock_drydock4"
+  },
+  {
+    "depot5": "dock_drydock5"
+  },
+  {
+    "depotprob1212": "dock_drydockprob1212"
+  },
+  {
+    "depotprob1234": "dock_drydockprob1234"
+  },
+  {
+    "depotprob1817": "dock_drydockprob1817"
+  },
+  {
+    "depotprob1818": "dock_drydockprob1818"
+  },
+  {
+    "depotprob1916": "dock_drydockprob1916"
+  },
+  {
+    "depotprob1935": "dock_drydockprob1935"
+  },
+  {
+    "depotprob4321": "dock_drydockprob4321"
+  },
+  {
+    "depotprob4398": "dock_drydockprob4398"
+  },
+  {
+    "depotprob4534": "dock_drydockprob4534"
+  },
+  {
+    "depotprob5451": "dock_drydockprob5451"
+  },
+  {
+    "depotprob5646": "dock_drydockprob5646"
+  },
+  {
+    "depotprob5656": "dock_drydockprob5656"
+  },
+  {
+    "depotprob6178": "dock_drydockprob6178"
+  },
+  {
+    "depotprob6512": "dock_drydockprob6512"
+  },
+  {
+    "depotprob6587": "dock_drydockprob6587"
+  },
+  {
+    "depotprob7512": "dock_drydockprob7512"
+  },
+  {
+    "depotprob7615": "dock_drydockprob7615"
+  },
+  {
+    "depotprob7654": "dock_drydockprob7654"
+  },
+  {
+    "depotprob8715": "dock_drydockprob8715"
+  },
+  {
+    "depotprob8765": "dock_drydockprob8765"
+  },
+  {
+    "depotprob9876": "dock_drydockprob9876"
+  },
+  {
+    "distributor": "dock_pier"
+  },
+  {
+    "distributor0": "dock_pier0"
+  },
+  {
+    "distributor1": "dock_pier1"
+  },
+  {
+    "distributor2": "dock_pier2"
+  },
+  {
+    "distributor3": "dock_pier3"
+  },
+  {
+    "distributor4": "dock_pier4"
+  },
+  {
+    "distributor5": "dock_pier5"
+  },
+  {
+    "drive": "dock_sail"
+  },
+  {
+    "drop": "dock_lower"
+  },
+  {
+    "hoist": "dock_winch"
+  },
+  {
+    "hoist0": "dock_winch0"
+  },
+  {
+    "hoist1": "dock_winch1"
+  },
+  {
+    "hoist10": "dock_winch10"
+  },
+  {
+    "hoist11": "dock_winch11"
+  },
+  {
+    "hoist12": "dock_winch12"
+  },
+  {
+    "hoist13": "dock_winch13"
+  },
+  {
+    "hoist14": "dock_winch14"
+  },
+  {
+    "hoist2": "dock_winch2"
+  },
+  {
+    "hoist3": "dock_winch3"
+  },
+  {
+    "hoist4": "dock_winch4"
+  },
+  {
+    "hoist5": "dock_winch5"
+  },
+  {
+    "hoist6": "dock_winch6"
+  },
+  {
+    "hoist7": "dock_winch7"
+  },
+  {
+    "hoist8": "dock_winch8"
+  },
+  {
+    "hoist9": "dock_winch9"
+  },
+  {
+    "in": "dock_in"
+  },
+  {
+    "lift": "dock_hoist-up"
+  },
+  {
+    "lifting": "dock_hoist-uping"
+  },
+  {
+    "load": "dock_stow"
+  },
+  {
+    "locatable": "dock_locatable"
+  },
+  {
+    "on": "dock_on"
+  },
+  {
+    "p": "dock_p"
+  },
+  {
+    "pallet": "dock_rack"
+  },
+  {
+    "pallet0": "dock_rack0"
+  },
+  {
+    "pallet1": "dock_rack1"
+  },
+  {
+    "pallet10": "dock_rack10"
+  },
+  {
+    "pallet11": "dock_rack11"
+  },
+  {
+    "pallet12": "dock_rack12"
+  },
+  {
+    "pallet13": "dock_rack13"
+  },
+  {
+    "pallet14": "dock_rack14"
+  },
+  {
+    "pallet15": "dock_rack15"
+  },
+  {
+    "pallet16": "dock_rack16"
+  },
+  {
+    "pallet17": "dock_rack17"
+  },
+  {
+    "pallet18": "dock_rack18"
+  },
+  {
+    "pallet19": "dock_rack19"
+  },
+  {
+    "pallet2": "dock_rack2"
+  },
+  {
+    "pallet3": "dock_rack3"
+  },
+  {
+    "pallet4": "dock_rack4"
+  },
+  {
+    "pallet5": "dock_rack5"
+  },
+  {
+    "pallet6": "dock_rack6"
+  },
+  {
+    "pallet7": "dock_rack7"
+  },
+  {
+    "pallet8": "dock_rack8"
+  },
+  {
+    "pallet9": "dock_rack9"
+  },
+  {
+    "place": "dock_berth"
+  },
+  {
+    "surface": "dock_platform"
+  },
+  {
+    "truck": "dock_submarine"
+  },
+  {
+    "truck0": "dock_submarine0"
+  },
+  {
+    "truck1": "dock_submarine1"
+  },
+  {
+    "truck2": "dock_submarine2"
+  },
+  {
+    "truck3": "dock_submarine3"
+  },
+  {
+    "truck4": "dock_submarine4"
+  },
+  {
+    "truck5": "dock_submarine5"
+  },
+  {
+    "unload": "dock_unstow"
+  },
+  {
+    "x": "dock_x"
+  },
+  {
+    "y": "dock_y"
+  },
+  {
+    "z": "dock_z"
+  }
+]

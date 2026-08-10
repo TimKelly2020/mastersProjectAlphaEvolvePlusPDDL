@@ -1,0 +1,129 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: tofu, snickers, popover, lamb, potato, melon, beef, pork, bacon, orange, ham, kale, pepper, hamburger, cantelope, flounder, grapefruit, wurst, and arugula.
+- There are pleasures: triumph, stimulation, expectation, rest, love, satisfaction, learning, aesthetics, and intoxication.
+- There are pains: laceration, depression, loneliness, hangover, prostatitis, angina, anger, grief, anxiety, sciatica, jealousy, boils, dread, and various numbered instances of these pains.
+- There are provinces: surrey, moravia, quebec, oregon, alsace, and kentucky.
+- There are planets: mercury, mars, neptune, and pluto.
+- The following harmonies exist:
+  - Triumph is in harmony with pluto.
+  - Satisfaction is in harmony with neptune.
+  - Expectation is in harmony with pluto.
+  - Aesthetics is in harmony with neptune.
+  - Rest is in harmony with mars.
+  - Love is in harmony with mars.
+  - Stimulation is in harmony with pluto.
+  - Learning is in harmony with mars.
+  - Intoxication is in harmony with neptune.
+- The following eating relationships exist:
+  - Snickers can be eaten to crave potato.
+  - Wurst can be eaten to crave grapefruit.
+  - Flounder can be eaten to crave kale.
+  - Ham can be eaten to crave pork.
+  - Arugula can be eaten to crave hamburger.
+  - Beef can be eaten to crave snickers.
+  - Beef can be eaten to crave ham.
+  - Arugula can be eaten to crave cantelope.
+  - Pepper can be eaten to crave cantelope.
+  - Orange can be eaten to crave beef.
+  - Hamburger can be eaten to crave cantelope.
+  - Hamburger can be eaten to crave wurst.
+  - Pork can be eaten to crave bacon.
+  - Kale can be eaten to crave flounder.
+  - Tofu can be eaten to crave lamb.
+  - Popover can be eaten to crave melon.
+  - Kale can be eaten to crave arugula.
+  - Ham can be eaten to crave beef.
+  - Cantelope can be eaten to crave hamburger.
+  - Arugula can be eaten to crave beef.
+  - Pork can be eaten to crave ham.
+  - Wurst can be eaten to crave hamburger.
+  - Cantelope can be eaten to crave arugula.
+  - Grapefruit can be eaten to crave pepper.
+  - Cantelope can be eaten to crave flounder.
+  - Beef can be eaten to crave orange.
+  - Orange can be eaten to crave pork.
+  - Bacon can be eaten to crave orange.
+  - Orange can be eaten to crave bacon.
+  - Potato can be eaten to crave melon.
+  - Melon can be eaten to crave potato.
+  - Flounder can be eaten to crave cantelope.
+  - Popover can be eaten to crave tofu.
+  - Lamb can be eaten to crave snickers.
+  - Pork can be eaten to crave orange.
+  - Snickers can be eaten to crave lamb.
+  - Grapefruit can be eaten to crave wurst.
+  - Pepper can be eaten to crave grapefruit.
+- The following attacks exist between provinces:
+  - Quebec attacks oregon.
+  - Moravia attacks quebec.
+  - Surrey attacks moravia.
+  - Alsace attacks kentucky.
+  - Oregon attacks alsace.
+- The following foods are located in provinces:
+  - Kale is in quebec.
+  - Ham is in alsace.
+  - Potato is in quebec.
+  - Grapefruit is in oregon.
+  - Tofu is in surrey.
+  - Orange is in quebec.
+  - Hamburger is in quebec.
+  - Snickers is in alsace.
+  - Pork is in kentucky.
+  - Beef is in moravia.
+  - Bacon is in alsace.
+  - Cantelope is in quebec.
+  - Flounder is in moravia.
+  - Arugula is in moravia.
+  - Pepper is in oregon.
+  - Melon is in alsace.
+  - Popover is in oregon.
+  - Lamb is in moravia.
+  - Wurst is in alsace.
+- The following cravings exist:
+  - Prostatitis-13 craves pepper.
+  - Expectation craves beef.
+  - Loneliness craves snickers.
+  - Satisfaction craves ham.
+  - Laceration-11 craves hamburger.
+  - Aesthetics craves flounder.
+  - Anger craves popover.
+  - Anxiety-25 craves arugula.
+  - Boils-15 craves pepper.
+  - Jealousy craves melon.
+  - Dread-31 craves cantelope.
+  - Anger-7 craves orange.
+  - Dread craves beef.
+  - Loneliness-9 craves hamburger.
+  - Hangover-6 craves ham.
+  - Grief craves lamb.
+  - Boils-32 craves cantelope.
+  - Love craves orange.
+  - Depression craves snickers.
+  - Angina-30 craves cantelope.
+  - Jealousy-16 craves kale.
+  - Anxiety craves potato.
+  - Learning craves pepper.
+  - Stimulation craves melon.
+  - Triumph craves tofu.
+  - Dread-8 craves bacon.
+  - Prostatitis-24 craves arugula.
+  - Abrasion-5 craves ham.
+  - Angina-3 craves bacon.
+  - Grief-2 craves pork.
+  - Anger-10 craves hamburger.
+  - Sciatica-4 craves bacon.
+  - Jealousy-28 craves grapefruit.
+  - Laceration-27 craves grapefruit.
+  - Hangover-29 craves grapefruit.
+  - Rest craves pork.
+  - Laceration craves snickers.
+  - Sciatica craves melon.
+- The following orbital relationships exist:
+  - Neptune orbits pluto.
+  - Mercury orbits mars.
+  - Mars orbits neptune.
+
+Your goal is to achieve the following:
+- Jealousy-16 craves tofu.

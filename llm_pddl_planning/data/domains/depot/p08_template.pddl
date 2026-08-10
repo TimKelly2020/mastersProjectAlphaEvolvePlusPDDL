@@ -1,0 +1,6 @@
+(define (problem depotprob4321)
+    (:domain Depot)
+    (:objects crate0 crate1 crate2 crate3 crate4 crate5 crate6 crate7 crate8 crate9 depot0 distributor0 distributor1 hoist0 hoist1 hoist2 pallet0 pallet1 pallet2 pallet3 pallet4 pallet5 truck0 truck1)
+    (:init )
+    (:goal (and ))
+)

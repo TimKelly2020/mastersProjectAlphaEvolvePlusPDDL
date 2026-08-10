@@ -1,0 +1,6 @@
+(define (problem storage-9)
+    (:domain Storage-Propositional)
+    (:objects container0 - container crate0 crate1 crate2 - crate depot0 - depot hoist0 hoist1 hoist2 - hoist container-0-0 container-0-1 container-0-2 depot0-1-1 depot0-1-2 depot0-1-3 depot0-2-1 depot0-2-2 depot0-2-3 - storearea loadarea - transitarea)
+    (:init )
+    (:goal (and ))
+)

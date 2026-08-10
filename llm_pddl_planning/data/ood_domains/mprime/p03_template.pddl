@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-3)
+    (:domain mystery-prime-strips)
+    (:objects angina anxiety arizona bavaria boils chocolate depression entertainment goias grief guanabara ham hangover jealousy laceration lemon love manitoba marzipan melon mutton neptune orange pea pepper popover satisfaction snickers triumph venus vulcan)
+    (:init )
+    (:goal (and ))
+)

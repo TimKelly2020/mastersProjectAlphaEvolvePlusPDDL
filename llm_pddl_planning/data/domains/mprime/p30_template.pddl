@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-30)
+    (:domain mystery-prime-strips)
+    (:objects abrasion achievement alsace anxiety arizona baguette bavaria beef boils bosnia chicken cucumber dread excitement expectation goias guanabara guava hamburger hotdog intoxication kentucky laceration manitoba mars moravia muffin mutton neptune oregon pennsylvania prostatitis quebec rice scallop sciatica surrey triumph turkey venus vulcan yogurt)
+    (:init )
+    (:goal (and ))
+)

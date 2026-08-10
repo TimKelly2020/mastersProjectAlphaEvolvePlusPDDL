@@ -1,0 +1,6 @@
+(define (problem strips-mprime-y-2)
+    (:domain mystery-prime-strips)
+    (:objects abrasion alsace anger angina boils cantelope chicken cod cucumber depression dread excitement goias grief hangover jealousy kentucky laceration loneliness mars neptune onion pepper pluto pork prostatitis satiety sciatica sweetroll turkey uranus yogurt)
+    (:init )
+    (:goal (and ))
+)

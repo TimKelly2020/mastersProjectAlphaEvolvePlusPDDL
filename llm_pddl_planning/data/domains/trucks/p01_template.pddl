@@ -1,0 +1,6 @@
+(define (problem truck-1)
+    (:domain Trucks)
+    (:objects l1 l2 l3 - location package1 package2 package3 - package t0 t1 t2 t3 t4 t5 t6 - time truck1 - truck a1 a2 - truckarea)
+    (:init )
+    (:goal (and ))
+)

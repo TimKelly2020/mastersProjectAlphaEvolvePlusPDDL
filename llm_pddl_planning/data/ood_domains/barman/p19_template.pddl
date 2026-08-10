@@ -1,0 +1,6 @@
+(define (problem prob)
+    (:domain barman)
+    (:objects cocktail1 cocktail10 cocktail11 cocktail2 cocktail3 cocktail4 cocktail5 cocktail6 cocktail7 cocktail8 cocktail9 - cocktail dispenser1 dispenser2 dispenser3 dispenser4 dispenser5 - dispenser left right - hand ingredient1 ingredient2 ingredient3 ingredient4 ingredient5 - ingredient l0 l1 l2 - level shaker1 - shaker shot1 shot10 shot11 shot12 shot13 shot14 shot15 shot2 shot3 shot4 shot5 shot6 shot7 shot8 shot9 - shot)
+    (:init )
+    (:goal (and ))
+)

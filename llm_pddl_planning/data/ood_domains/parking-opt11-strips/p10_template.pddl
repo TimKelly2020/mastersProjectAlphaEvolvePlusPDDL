@@ -1,0 +1,7 @@
+(define (problem parking)
+    (:domain parking)
+    (:objects car_00 car_01 car_02 car_03 car_04 car_05 car_06 car_07 car_08 car_09 car_10 car_11 car_12 car_13 car_14 car_15 - car curb_0 curb_1 curb_2 curb_3 curb_4 curb_5 curb_6 curb_7 curb_8 - curb)
+    (:init )
+    (:goal (and ))
+    (:metric minimize (total-cost))
+)

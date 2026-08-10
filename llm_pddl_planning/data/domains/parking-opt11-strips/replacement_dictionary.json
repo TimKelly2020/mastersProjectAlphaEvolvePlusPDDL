@@ -1,0 +1,191 @@
+[
+  {
+    "at-curb": "aviary_at-perch"
+  },
+  {
+    "at-curb-num": "aviary_at-perch-num"
+  },
+  {
+    "behind-car": "aviary_behind-tail-bird"
+  },
+  {
+    "car": "aviary_bird"
+  },
+  {
+    "car-clear": "aviary_bird-unblocked"
+  },
+  {
+    "car_00": "aviary_bird_00"
+  },
+  {
+    "car_01": "aviary_bird_01"
+  },
+  {
+    "car_02": "aviary_bird_02"
+  },
+  {
+    "car_03": "aviary_bird_03"
+  },
+  {
+    "car_04": "aviary_bird_04"
+  },
+  {
+    "car_05": "aviary_bird_05"
+  },
+  {
+    "car_06": "aviary_bird_06"
+  },
+  {
+    "car_07": "aviary_bird_07"
+  },
+  {
+    "car_08": "aviary_bird_08"
+  },
+  {
+    "car_09": "aviary_bird_09"
+  },
+  {
+    "car_10": "aviary_bird_10"
+  },
+  {
+    "car_11": "aviary_bird_11"
+  },
+  {
+    "car_12": "aviary_bird_12"
+  },
+  {
+    "car_13": "aviary_bird_13"
+  },
+  {
+    "car_14": "aviary_bird_14"
+  },
+  {
+    "car_15": "aviary_bird_15"
+  },
+  {
+    "car_16": "aviary_bird_16"
+  },
+  {
+    "car_17": "aviary_bird_17"
+  },
+  {
+    "car_18": "aviary_bird_18"
+  },
+  {
+    "car_19": "aviary_bird_19"
+  },
+  {
+    "car_20": "aviary_bird_20"
+  },
+  {
+    "car_21": "aviary_bird_21"
+  },
+  {
+    "cardest": "aviary_birddest"
+  },
+  {
+    "carsrc": "aviary_birdsrc"
+  },
+  {
+    "curb": "aviary_perch"
+  },
+  {
+    "curb-clear": "aviary_perch-unblocked"
+  },
+  {
+    "curb_0": "aviary_perch_0"
+  },
+  {
+    "curb_00": "aviary_perch_00"
+  },
+  {
+    "curb_01": "aviary_perch_01"
+  },
+  {
+    "curb_02": "aviary_perch_02"
+  },
+  {
+    "curb_03": "aviary_perch_03"
+  },
+  {
+    "curb_04": "aviary_perch_04"
+  },
+  {
+    "curb_05": "aviary_perch_05"
+  },
+  {
+    "curb_06": "aviary_perch_06"
+  },
+  {
+    "curb_07": "aviary_perch_07"
+  },
+  {
+    "curb_08": "aviary_perch_08"
+  },
+  {
+    "curb_09": "aviary_perch_09"
+  },
+  {
+    "curb_1": "aviary_perch_1"
+  },
+  {
+    "curb_10": "aviary_perch_10"
+  },
+  {
+    "curb_11": "aviary_perch_11"
+  },
+  {
+    "curb_2": "aviary_perch_2"
+  },
+  {
+    "curb_3": "aviary_perch_3"
+  },
+  {
+    "curb_4": "aviary_perch_4"
+  },
+  {
+    "curb_5": "aviary_perch_5"
+  },
+  {
+    "curb_6": "aviary_perch_6"
+  },
+  {
+    "curb_7": "aviary_perch_7"
+  },
+  {
+    "curb_8": "aviary_perch_8"
+  },
+  {
+    "curb_9": "aviary_perch_9"
+  },
+  {
+    "curbdest": "aviary_perchdest"
+  },
+  {
+    "curbsrc": "aviary_perchsrc"
+  },
+  {
+    "front-car": "aviary_front-bird"
+  },
+  {
+    "move-car-to-car": "aviary_flutter-bird-to-bird"
+  },
+  {
+    "move-car-to-curb": "aviary_flutter-bird-to-perch"
+  },
+  {
+    "move-curb-to-car": "aviary_flutter-perch-to-bird"
+  },
+  {
+    "move-curb-to-curb": "aviary_flutter-perch-to-perch"
+  },
+  {
+    "number": "aviary_number"
+  },
+  {
+    "parking": "aviary_roosting"
+  },
+  {
+    "total-cost": "aviary_total-cost"
+  }
+]

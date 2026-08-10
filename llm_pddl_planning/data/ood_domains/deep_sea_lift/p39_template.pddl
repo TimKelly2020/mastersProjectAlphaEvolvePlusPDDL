@@ -1,0 +1,6 @@
+(define (problem mixed-sub_f16-sub_p8-u0-v0-g0-a0-n0-A0-B0-N0-F0-r4)
+    (:domain deep_sea_lift)
+    (:objects sub_f0 sub_f1 sub_f10 sub_f11 sub_f12 sub_f13 sub_f14 sub_f15 sub_f2 sub_f3 sub_f4 sub_f5 sub_f6 sub_f7 sub_f8 sub_f9 sub_p0 sub_p1 sub_p2 sub_p3 sub_p4 sub_p5 sub_p6 sub_p7)
+    (:init )
+    (:goal (and ))
+)

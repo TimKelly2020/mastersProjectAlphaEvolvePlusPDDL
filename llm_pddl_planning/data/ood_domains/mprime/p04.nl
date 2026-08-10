@@ -1,0 +1,66 @@
+You are immersed in a world where provinces, planets, foods, and emotions interact in complex ways, with the objective of aligning cravings and establishing harmonious relationships.
+
+Initially:
+- There are foods: muffin, ham, scallion, shrimp, cherry, grapefruit, bacon, arugula, scallop, and wurst.
+- There are pleasures and pains: aesthetics (pleasure), hangover (pain), dread (pain), sciatica (pain), jealousy (pain), loneliness (pain), abrasion (pain), and anger (pain).
+- There are provinces: surrey, quebec, bosnia, oregon, and kentucky.
+- There is a planet mars and a planet vulcan.
+- The following foods are located in provinces:
+  - Cherry is in kentucky.
+  - Scallion is in quebec.
+  - Arugula is in kentucky.
+  - Muffin is in kentucky.
+  - Grapefruit is in surrey.
+  - Ham is in bosnia.
+  - Bacon is in quebec.
+  - Wurst is in surrey.
+  - Scallop is in oregon.
+  - Shrimp is in bosnia.
+- The following eating relationships exist:
+  - Ham can be eaten to crave muffin.
+  - Cherry can be eaten to crave shrimp.
+  - Cherry can be eaten to crave ham.
+  - Grapefruit can be eaten to crave scallop.
+  - Wurst can be eaten to crave bacon.
+  - Muffin can be eaten to crave ham.
+  - Arugula can be eaten to crave scallop.
+  - Arugula can be eaten to crave bacon.
+  - Bacon can be eaten to crave wurst.
+  - Arugula can be eaten to crave muffin.
+  - Scallion can be eaten to crave shrimp.
+  - Arugula can be eaten to crave wurst.
+  - Grapefruit can be eaten to crave wurst.
+  - Muffin can be eaten to crave cherry.
+  - Scallop can be eaten to crave arugula.
+  - Cherry can be eaten to crave arugula.
+  - Shrimp can be eaten to crave scallion.
+  - Muffin can be eaten to crave scallion.
+  - Arugula can be eaten to crave cherry.
+  - Scallop can be eaten to crave grapefruit.
+  - Bacon can be eaten to crave arugula.
+  - Ham can be eaten to crave cherry.
+  - Cherry can be eaten to crave muffin.
+  - Shrimp can be eaten to crave cherry.
+  - Wurst can be eaten to crave arugula.
+  - Muffin can be eaten to crave arugula.
+  - Scallion can be eaten to crave muffin.
+  - Wurst can be eaten to crave grapefruit.
+- The following cravings exist:
+  - Dread craves ham.
+  - Sciatica craves grapefruit.
+  - Loneliness craves arugula.
+  - Anger craves wurst.
+  - Hangover craves muffin.
+  - Abrasion craves scallop.
+  - Aesthetics craves shrimp.
+  - Jealousy craves bacon.
+- Aesthetics is in harmony with vulcan.
+- The following attacks exist between provinces:
+  - Oregon attacks kentucky.
+  - Bosnia attacks oregon.
+  - Quebec attacks bosnia.
+  - Surrey attacks quebec.
+- Mars orbits vulcan.
+
+Your goal is to achieve the following:
+- Sciatica craves wurst.

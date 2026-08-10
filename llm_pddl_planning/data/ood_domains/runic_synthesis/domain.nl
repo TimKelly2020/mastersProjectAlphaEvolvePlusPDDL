@@ -1,0 +1,13 @@
+The arc_runic-synthesis domain is a symbolic representation of a mystical process involving the synthesis and manipulation of various essences, auras, and other elements. The domain includes actions for stabilizing, transmuting, destabilizing, and rerouting these elements to achieve a desired state.
+
+The actions defined in this domain include:
+
+1. arc_stabilize: This action stabilizes a blighted constellation by attuning an aura to a different constellation. The preconditions are that the constellation is blighted, the aura seeks an essence, the essence is sought by both the blighted constellation and the aura, the aura is attuned to a second constellation, and the first constellation circles the second one. The effect is that the blighted constellation no longer seeks the essence, it now avoids the aura, the aura is no longer attuned to the second constellation, and it becomes attuned to the first constellation.
+
+2. arc_transmute: This action transmutes an essence into another by fusing it with a second essence. The preconditions are that the aura seeks the first essence, the first essence is stored at a location linked to another location, and the first essence fuses with the second essence. The effect is that the aura no longer seeks the first essence but now seeks the second essence, and the first essence is moved from the second location to the first location.
+
+3. arc_destabilize: This action destabilizes a constellation by attuning an aura to a different constellation. The preconditions are that the constellation avoids an aura, the aura seeks an essence, the essence is sought by the aura, the aura is attuned to the first constellation, and the first constellation circles the second one. The effect is that the constellation no longer avoids the aura but now seeks the essence, the aura is no longer attuned to the first constellation, and it becomes attuned to the second constellation.
+
+4. arc_reroute: This action reroutes essences between different locations. The preconditions are that the first essence is stored at a location linked to two other locations, and the second essence is stored at a location linked to another location. The effect is that the first essence is moved to the second linked location, and the second essence is moved to the linked location.
+
+These actions manipulate the relationships between essences, auras, constellations, and locations to achieve a goal state in which certain conditions are met, such as a particular essence being sought by a specific blight or aura.

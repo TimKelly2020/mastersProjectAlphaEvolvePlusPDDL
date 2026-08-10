@@ -1,0 +1,287 @@
+[ 
+  {
+    "b": "alc_b"
+  },
+  {
+    "barman": "alc_alchemist"
+  },
+  {
+    "beverage": "alc_elixir"
+  },
+  {
+    "c": "alc_c"
+  },
+  {
+    "clean": "alc_purify"
+  },
+  {
+    "clean-shaker": "alc_purify-cauldron"
+  },
+  {
+    "clean-shot": "alc_purify-vial"
+  },
+  {
+    "cocktail": "alc_potion"
+  },
+  {
+    "cocktail-part1": "alc_potion-part1"
+  },
+  {
+    "cocktail-part2": "alc_potion-part2"
+  },
+  {
+    "cocktail1": "alc_potion1"
+  },
+  {
+    "cocktail10": "alc_potion10"
+  },
+  {
+    "cocktail11": "alc_potion11"
+  },
+  {
+    "cocktail2": "alc_potion2"
+  },
+  {
+    "cocktail3": "alc_potion3"
+  },
+  {
+    "cocktail4": "alc_potion4"
+  },
+  {
+    "cocktail5": "alc_potion5"
+  },
+  {
+    "cocktail6": "alc_potion6"
+  },
+  {
+    "cocktail7": "alc_potion7"
+  },
+  {
+    "cocktail8": "alc_potion8"
+  },
+  {
+    "cocktail9": "alc_potion9"
+  },
+  {
+    "container": "alc_container"
+  },
+  {
+    "contains": "alc_imbued-with"
+  },
+  {
+    "d": "alc_d"
+  },
+  {
+    "d1": "alc_d1"
+  },
+  {
+    "d2": "alc_d2"
+  },
+  {
+    "dispenser": "alc_fountain"
+  },
+  {
+    "dispenser1": "alc_fountain1"
+  },
+  {
+    "dispenser2": "alc_fountain2"
+  },
+  {
+    "dispenser3": "alc_fountain3"
+  },
+  {
+    "dispenser4": "alc_fountain4"
+  },
+  {
+    "dispenser5": "alc_fountain5"
+  },
+  {
+    "dispenses": "alc_dispenses"
+  },
+  {
+    "empty": "alc_drain"
+  },
+  {
+    "empty-shaker": "alc_drain-cauldron"
+  },
+  {
+    "empty-shot": "alc_drain-vial"
+  },
+  {
+    "fill-shot": "alc_infuse-vial"
+  },
+  {
+    "grasp": "alc_invoke"
+  },
+  {
+    "h": "alc_h"
+  },
+  {
+    "h1": "alc_h1"
+  },
+  {
+    "h2": "alc_h2"
+  },
+  {
+    "hand": "alc_glyph"
+  },
+  {
+    "handempty": "alc_glyphdrain"
+  },
+  {
+    "holding": "alc_holding"
+  },
+  {
+    "i": "alc_i"
+  },
+  {
+    "ingredient": "alc_reagent"
+  },
+  {
+    "ingredient1": "alc_reagent1"
+  },
+  {
+    "ingredient2": "alc_reagent2"
+  },
+  {
+    "ingredient3": "alc_reagent3"
+  },
+  {
+    "ingredient4": "alc_reagent4"
+  },
+  {
+    "ingredient5": "alc_reagent5"
+  },
+  {
+    "l": "alc_l"
+  },
+  {
+    "l0": "alc_l0"
+  },
+  {
+    "l1": "alc_l1"
+  },
+  {
+    "l2": "alc_l2"
+  },
+  {
+    "leave": "alc_stow"
+  },
+  {
+    "left": "alc_left"
+  },
+  {
+    "level": "alc_level"
+  },
+  {
+    "next": "alc_next"
+  },
+  {
+    "object": "alc_object"
+  },
+  {
+    "ontable": "alc_on-altar"
+  },
+  {
+    "p": "alc_p"
+  },
+  {
+    "pour-shaker-to-shot": "alc_decant-cauldron-to-vial"
+  },
+  {
+    "pour-shot-to-clean-shaker": "alc_decant-vial-to-purify-cauldron"
+  },
+  {
+    "pour-shot-to-used-shaker": "alc_decant-vial-to-tainted-cauldron"
+  },
+  {
+    "prob": "alc_prob"
+  },
+  {
+    "refill-shot": "alc_reinfuse-vial"
+  },
+  {
+    "right": "alc_right"
+  },
+  {
+    "s": "alc_s"
+  },
+  {
+    "shake": "alc_brew"
+  },
+  {
+    "shaked": "alc_brewed"
+  },
+  {
+    "shaker": "alc_cauldron"
+  },
+  {
+    "shaker-empty-level": "alc_cauldron-drain-level"
+  },
+  {
+    "shaker-level": "alc_cauldron-level"
+  },
+  {
+    "shaker1": "alc_cauldron1"
+  },
+  {
+    "shot": "alc_vial"
+  },
+  {
+    "shot1": "alc_vial1"
+  },
+  {
+    "shot10": "alc_vial10"
+  },
+  {
+    "shot11": "alc_vial11"
+  },
+  {
+    "shot12": "alc_vial12"
+  },
+  {
+    "shot13": "alc_vial13"
+  },
+  {
+    "shot14": "alc_vial14"
+  },
+  {
+    "shot15": "alc_vial15"
+  },
+  {
+    "shot16": "alc_vial16"
+  },
+  {
+    "shot17": "alc_vial17"
+  },
+  {
+    "shot2": "alc_vial2"
+  },
+  {
+    "shot3": "alc_vial3"
+  },
+  {
+    "shot4": "alc_vial4"
+  },
+  {
+    "shot5": "alc_vial5"
+  },
+  {
+    "shot6": "alc_vial6"
+  },
+  {
+    "shot7": "alc_vial7"
+  },
+  {
+    "shot8": "alc_vial8"
+  },
+  {
+    "shot9": "alc_vial9"
+  },
+  {
+    "unshaked": "alc_unbrewed"
+  },
+  {
+    "used": "alc_tainted"
+  }
+]

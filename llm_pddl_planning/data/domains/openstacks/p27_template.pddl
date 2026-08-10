@@ -1,0 +1,6 @@
+(define (problem os-sequencedstrips-sp4-3)
+    (:domain openstacks-sequencedstrips)
+    (:objects n0 n1 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n2 n20 n21 n22 n23 n24 n25 n26 n27 n28 n29 n3 n30 n31 n32 n33 n34 n35 n36 n37 n38 n39 n4 n40 n41 n42 n43 n44 n45 n46 n47 n48 n49 n5 n50 n51 n52 n53 n54 n55 n56 n57 n58 n59 n6 n60 n61 n62 n63 n64 n65 n66 n67 n68 n69 n7 n70 n71 n72 n73 n74 n75 n8 n9 - count o1 o10 o11 o12 o13 o14 o15 o16 o17 o18 o19 o2 o20 o21 o22 o23 o24 o25 o26 o27 o28 o29 o3 o30 o31 o32 o33 o34 o35 o36 o37 o38 o39 o4 o40 o41 o42 o43 o44 o45 o46 o47 o48 o49 o5 o50 o51 o52 o53 o54 o55 o56 o57 o58 o59 o6 o60 o61 o62 o63 o64 o65 o66 o67 o68 o69 o7 o70 o71 o72 o73 o74 o75 o8 o9 - order p1 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p2 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p3 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p4 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p5 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 p6 p60 p61 p62 p63 p64 p65 p66 p67 p68 p69 p7 p70 p71 p72 p73 p74 p75 p8 p9 - product)
+    (:init )
+    (:goal (and ))
+)

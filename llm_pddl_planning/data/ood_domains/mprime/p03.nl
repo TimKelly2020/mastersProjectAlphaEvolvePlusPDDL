@@ -1,0 +1,77 @@
+You are navigating a complex world of provinces, planets, foods, and abstract concepts like pleasure and pain, aiming to satisfy cravings and establish harmony.
+
+Initially:
+- There are foods: pepper, pea, lemon, snickers, marzipan, popover, melon, orange, chocolate, ham, and mutton.
+- There are pleasures: entertainment, triumph, love, and satisfaction.
+- There are pains: laceration, anxiety, grief, depression, boils, angina, hangover, and jealousy.
+- There are provinces: goias, guanabara, bavaria, arizona, and manitoba.
+- There are planets: vulcan, venus, and neptune.
+- The following harmonies exist:
+  - Satisfaction is in harmony with neptune.
+  - Triumph is in harmony with neptune.
+  - Love is in harmony with neptune.
+  - Entertainment is in harmony with venus.
+- The following eating relationships exist:
+  - Orange can be eaten to crave mutton.
+  - Pea can be eaten to crave snickers.
+  - Popover can be eaten to crave pepper.
+  - Mutton can be eaten to crave orange.
+  - Marzipan can be eaten to crave pea.
+  - Mutton can be eaten to crave melon.
+  - Pea can be eaten to crave pepper.
+  - Pepper can be eaten to crave melon.
+  - Popover can be eaten to crave lemon.
+  - Popover can be eaten to crave marzipan.
+  - Chocolate can be eaten to crave ham.
+  - Melon can be eaten to crave ham.
+  - Marzipan can be eaten to crave snickers.
+  - Pepper can be eaten to crave popover.
+  - Lemon can be eaten to crave pea.
+  - Melon can be eaten to crave pepper.
+  - Melon can be eaten to crave mutton.
+  - Pepper can be eaten to crave pea.
+  - Chocolate can be eaten to crave orange.
+  - Marzipan can be eaten to crave popover.
+  - Orange can be eaten to crave chocolate.
+  - Snickers can be eaten to crave pea.
+  - Pea can be eaten to crave marzipan.
+  - Lemon can be eaten to crave popover.
+  - Pea can be eaten to crave lemon.
+  - Ham can be eaten to crave chocolate.
+  - Snickers can be eaten to crave marzipan.
+- The following attacks exist between provinces:
+  - Guanabara attacks bavaria.
+  - Bavaria attacks arizona.
+  - Goias attacks guanabara.
+  - Arizona attacks manitoba.
+- The following foods are located in provinces:
+  - Popover is in arizona.
+  - Ham is in manitoba.
+  - Melon is in manitoba.
+  - Pea is in bavaria.
+  - Mutton is in guanabara.
+  - Lemon is in goias.
+  - Marzipan is in bavaria.
+  - Orange is in bavaria.
+  - Chocolate is in guanabara.
+  - Pepper is in manitoba.
+  - Snickers is in bavaria.
+- The following cravings exist:
+  - Angina craves orange.
+  - Grief craves marzipan.
+  - Jealousy craves ham.
+  - Boils craves melon.
+  - Laceration craves pepper.
+  - Triumph craves popover.
+  - Love craves orange.
+  - Anxiety craves snickers.
+  - Entertainment craves pepper.
+  - Satisfaction craves mutton.
+  - Depression craves popover.
+  - Hangover craves chocolate.
+- The following orbital relationships exist:
+  - Venus orbits neptune.
+  - Vulcan orbits venus.
+
+Your goal is to achieve the following:
+- Hangover craves ham.

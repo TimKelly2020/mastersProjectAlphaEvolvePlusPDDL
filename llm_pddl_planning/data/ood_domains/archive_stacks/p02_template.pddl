@@ -1,0 +1,6 @@
+(define (problem lib_BW-rand-3)
+    (:domain archive_stacks)
+    (:objects lib_b1 lib_b2 lib_b3)
+    (:init )
+    (:goal (and ))
+)

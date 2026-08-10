@@ -1,0 +1,6 @@
+(define (problem mixed-f40-p20-u0-v0-g0-a0-n0-A0-B0-N0-F0-r2)
+    (:domain miconic)
+    (:objects f0 f1 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f2 f20 f21 f22 f23 f24 f25 f26 f27 f28 f29 f3 f30 f31 f32 f33 f34 f35 f36 f37 f38 f39 f4 f5 f6 f7 f8 f9 p0 p1 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p2 p3 p4 p5 p6 p7 p8 p9)
+    (:init )
+    (:goal (and ))
+)

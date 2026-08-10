@@ -1,0 +1,6 @@
+(define (problem roverprob5146)
+    (:domain Rover)
+    (:objects camera0 camera1 camera2 camera3 - Camera general - Lander colour high_res low_res - Mode objective0 objective1 objective2 objective3 - Objective rover0 rover1 rover2 rover3 - Rover rover0store rover1store rover2store rover3store - Store waypoint0 waypoint1 waypoint2 waypoint3 waypoint4 waypoint5 waypoint6 waypoint7 - Waypoint)
+    (:init )
+    (:goal (and ))
+)

@@ -1,0 +1,6 @@
+(define (problem med_prob-dose)
+    (:domain hospital_nutrition)
+    (:objects med_sandw1 med_sandw10 med_sandw11 med_sandw12 med_sandw2 med_sandw3 med_sandw4 med_sandw5 med_sandw6 med_sandw7 med_sandw8 med_sandw9 - med_capsule med_cart1 med_cart2 med_cart3 - med_cart med_compound1 med_compound2 med_compound3 med_compound4 med_compound5 med_compound6 med_compound7 med_compound8 med_compound9 - med_compound-portion med_patient1 med_patient2 med_patient3 med_patient4 med_patient5 med_patient6 med_patient7 med_patient8 med_patient9 - med_patient med_ward1 med_ward2 med_ward3 - med_place med_shell1 med_shell2 med_shell3 med_shell4 med_shell5 med_shell6 med_shell7 med_shell8 med_shell9 - med_shell-portion)
+    (:init )
+    (:goal (and ))
+)

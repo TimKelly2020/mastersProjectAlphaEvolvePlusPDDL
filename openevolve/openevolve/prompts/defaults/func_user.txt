@@ -1,0 +1,27 @@
+#Modification Instructions
+You are allowed to modify the PDDL domain using the following two python function interfaces:
+
+```python
+add_or_update_predicates(predicates: List[str])
+modify_action(action_name: str, new_preconditions: List[str], new_effects: List[str])
+```
+
+
+
+Only use these interfaces and nothing else. 
+
+# Current PDDL Domain Information
+-  Similarity to natural language description: {fitness_score}
+- Feature coordinates: {feature_coords}
+- Focus areas: {improvement_areas}
+
+# Feedback
+{artifacts}
+
+# Program Evolution History
+{evolution_history}
+
+# Current PDDL Domain
+```PDDL
+{current_program}
+```

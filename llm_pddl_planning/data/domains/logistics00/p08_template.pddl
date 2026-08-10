@@ -1,0 +1,6 @@
+(define (problem logistics-6-1)
+    (:domain logistics)
+    (:objects apn1 apt1 apt2 cit1 cit2 obj11 obj12 obj13 obj21 obj22 obj23 pos1 pos2 tru1 tru2)
+    (:init )
+    (:goal (and ))
+)

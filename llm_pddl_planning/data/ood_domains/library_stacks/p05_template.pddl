@@ -1,0 +1,6 @@
+(define (problem lib_BLOCKS-5-1)
+    (:domain library_stacks)
+    (:objects lib_A lib_B lib_C lib_D lib_E)
+    (:init )
+    (:goal (and ))
+)

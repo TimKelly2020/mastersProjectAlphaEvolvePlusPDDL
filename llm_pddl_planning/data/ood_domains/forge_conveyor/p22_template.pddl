@@ -1,0 +1,7 @@
+(define (problem forge_forge-line3d-54)
+    (:domain forge_conveyor)
+    (:objects forge_seg-in-1a forge_seg-in-1b forge_seg-out-1a forge_seg-out-1b - forge_anvil-lane forge_ingot-in-1a forge_ingot-in-1b forge_ingot-out-1a forge_ingot-out-1b - forge_ingot)
+    (:init )
+    (:goal (and ))
+    (:metric minimize (forge_total-cost))
+)

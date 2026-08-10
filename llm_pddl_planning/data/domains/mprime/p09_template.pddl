@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-9)
+    (:domain mystery-prime-strips)
+    (:objects abrasion anger angina anxiety apple arizona bavaria boils bosnia curiosity dread earth entertainment excitement flounder grief guava hamburger hangover haroset hotdog intoxication jealousy kentucky laceration loneliness manitoba prostatitis saturn sciatica uranus venus wurst)
+    (:init )
+    (:goal (and ))
+)

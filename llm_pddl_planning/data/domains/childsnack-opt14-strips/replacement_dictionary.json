@@ -1,0 +1,509 @@
+[
+  {
+    "a": "med_a"
+  },
+  {
+    "account": "med_account"
+  },
+  {
+    "actions": "med_actions"
+  },
+  {
+    "allergic": "med_sensitive"
+  },
+  {
+    "allergic_gluten": "med_sensitive_allergen"
+  },
+  {
+    "also": "med_also"
+  },
+  {
+    "another": "med_another"
+  },
+  {
+    "are": "med_are"
+  },
+  {
+    "at_kitchen_bread": "med_at_pharmacy_shell"
+  },
+  {
+    "at_kitchen_content": "med_at_pharmacy_compound"
+  },
+  {
+    "at_kitchen_sandwich": "med_at_pharmacy_capsule"
+  },
+  {
+    "Author": "med_Author"
+  },
+  {
+    "b": "med_b"
+  },
+  {
+    "bread-portion": "med_shell-portion"
+  },
+  {
+    "bread1": "med_shell1"
+  },
+  {
+    "bread10": "med_shell10"
+  },
+  {
+    "bread11": "med_shell11"
+  },
+  {
+    "bread12": "med_shell12"
+  },
+  {
+    "bread13": "med_shell13"
+  },
+  {
+    "bread14": "med_shell14"
+  },
+  {
+    "bread15": "med_shell15"
+  },
+  {
+    "bread2": "med_shell2"
+  },
+  {
+    "bread3": "med_shell3"
+  },
+  {
+    "bread4": "med_shell4"
+  },
+  {
+    "bread5": "med_shell5"
+  },
+  {
+    "bread6": "med_shell6"
+  },
+  {
+    "bread7": "med_shell7"
+  },
+  {
+    "bread8": "med_shell8"
+  },
+  {
+    "bread9": "med_shell9"
+  },
+  {
+    "c": "med_c"
+  },
+  {
+    "child": "med_patient"
+  },
+  {
+    "child-snack": "med_patient-dose"
+  },
+  {
+    "child1": "med_patient1"
+  },
+  {
+    "child10": "med_patient10"
+  },
+  {
+    "child11": "med_patient11"
+  },
+  {
+    "child12": "med_patient12"
+  },
+  {
+    "child13": "med_patient13"
+  },
+  {
+    "child14": "med_patient14"
+  },
+  {
+    "child15": "med_patient15"
+  },
+  {
+    "child2": "med_patient2"
+  },
+  {
+    "child3": "med_patient3"
+  },
+  {
+    "child4": "med_patient4"
+  },
+  {
+    "child5": "med_patient5"
+  },
+  {
+    "child6": "med_patient6"
+  },
+  {
+    "child7": "med_patient7"
+  },
+  {
+    "child8": "med_patient8"
+  },
+  {
+    "child9": "med_patient9"
+  },
+  {
+    "children": "med_patientren"
+  },
+  {
+    "consist": "med_consist"
+  },
+  {
+    "constant": "med_constant"
+  },
+  {
+    "content-portion": "med_compound-portion"
+  },
+  {
+    "content1": "med_compound1"
+  },
+  {
+    "content10": "med_compound10"
+  },
+  {
+    "content11": "med_compound11"
+  },
+  {
+    "content12": "med_compound12"
+  },
+  {
+    "content13": "med_compound13"
+  },
+  {
+    "content14": "med_compound14"
+  },
+  {
+    "content15": "med_compound15"
+  },
+  {
+    "content2": "med_compound2"
+  },
+  {
+    "content3": "med_compound3"
+  },
+  {
+    "content4": "med_compound4"
+  },
+  {
+    "content5": "med_compound5"
+  },
+  {
+    "content6": "med_compound6"
+  },
+  {
+    "content7": "med_compound7"
+  },
+  {
+    "content8": "med_compound8"
+  },
+  {
+    "content9": "med_compound9"
+  },
+  {
+    "de": "med_de"
+  },
+  {
+    "factor": "med_factor"
+  },
+  {
+    "first": "med_first"
+  },
+  {
+    "for": "med_for"
+  },
+  {
+    "from": "med_from"
+  },
+  {
+    "Fuentetaja": "med_Fuentetaja"
+  },
+  {
+    "gluten": "med_allergen"
+  },
+  {
+    "gluten-free": "med_allergen-free"
+  },
+  {
+    "Goals": "med_Goals"
+  },
+  {
+    "group": "med_group"
+  },
+  {
+    "having": "med_having"
+  },
+  {
+    "how": "med_how"
+  },
+  {
+    "in": "med_in"
+  },
+  {
+    "ingredients": "med_ingredients"
+  },
+  {
+    "initial": "med_initial"
+  },
+  {
+    "into": "med_into"
+  },
+  {
+    "is": "med_is"
+  },
+  {
+    "kids": "med_kids"
+  },
+  {
+    "kitchen": "med_pharmacy"
+  },
+  {
+    "la": "med_la"
+  },
+  {
+    "make": "med_compound"
+  },
+  {
+    "make_sandwich": "med_compound_capsule"
+  },
+  {
+    "make_sandwich_no_gluten": "med_compound_capsule_no_allergen"
+  },
+  {
+    "makes": "med_compounds"
+  },
+  {
+    "making": "med_making"
+  },
+  {
+    "move": "med_roll"
+  },
+  {
+    "move_tray": "med_roll_cart"
+  },
+  {
+    "no_gluten_bread": "med_no_allergen_shell"
+  },
+  {
+    "no_gluten_content": "med_no_allergen_compound"
+  },
+  {
+    "no_gluten_sandwich": "med_no_allergen_capsule"
+  },
+  {
+    "not_allergic_gluten": "med_not_sensitive_allergen"
+  },
+  {
+    "notexist": "med_notexist"
+  },
+  {
+    "of": "med_of"
+  },
+  {
+    "on": "med_on"
+  },
+  {
+    "one": "med_one"
+  },
+  {
+    "ontray": "med_oncart"
+  },
+  {
+    "p": "med_p"
+  },
+  {
+    "p1": "med_p1"
+  },
+  {
+    "p2": "med_p2"
+  },
+  {
+    "place": "med_place"
+  },
+  {
+    "planning": "med_planning"
+  },
+  {
+    "prob-snack": "med_prob-dose"
+  },
+  {
+    "Problems": "med_Problems"
+  },
+  {
+    "put": "med_put"
+  },
+  {
+    "put_on_tray": "med_put_on_cart"
+  },
+  {
+    "random": "med_random"
+  },
+  {
+    "Raquel": "med_Raquel"
+  },
+  {
+    "Rosa": "med_Rosa"
+  },
+  {
+    "s": "med_s"
+  },
+  {
+    "sandw1": "med_sandw1"
+  },
+  {
+    "sandw10": "med_sandw10"
+  },
+  {
+    "sandw11": "med_sandw11"
+  },
+  {
+    "sandw12": "med_sandw12"
+  },
+  {
+    "sandw13": "med_sandw13"
+  },
+  {
+    "sandw14": "med_sandw14"
+  },
+  {
+    "sandw15": "med_sandw15"
+  },
+  {
+    "sandw16": "med_sandw16"
+  },
+  {
+    "sandw17": "med_sandw17"
+  },
+  {
+    "sandw18": "med_sandw18"
+  },
+  {
+    "sandw19": "med_sandw19"
+  },
+  {
+    "sandw2": "med_sandw2"
+  },
+  {
+    "sandw20": "med_sandw20"
+  },
+  {
+    "sandw3": "med_sandw3"
+  },
+  {
+    "sandw4": "med_sandw4"
+  },
+  {
+    "sandw5": "med_sandw5"
+  },
+  {
+    "sandw6": "med_sandw6"
+  },
+  {
+    "sandw7": "med_sandw7"
+  },
+  {
+    "sandw8": "med_sandw8"
+  },
+  {
+    "sandw9": "med_sandw9"
+  },
+  {
+    "sandwich": "med_capsule"
+  },
+  {
+    "sandwiches": "med_capsulees"
+  },
+  {
+    "second": "med_second"
+  },
+  {
+    "seed": "med_seed"
+  },
+  {
+    "serve": "med_administer"
+  },
+  {
+    "serve_sandwich": "med_administer_capsule"
+  },
+  {
+    "serve_sandwich_no_gluten": "med_administer_capsule_no_allergen"
+  },
+  {
+    "served": "med_administerd"
+  },
+  {
+    "some": "med_some"
+  },
+  {
+    "state": "med_state"
+  },
+  {
+    "t": "med_t"
+  },
+  {
+    "table1": "med_ward1"
+  },
+  {
+    "table2": "med_ward2"
+  },
+  {
+    "table3": "med_ward3"
+  },
+  {
+    "taking": "med_taking"
+  },
+  {
+    "task": "med_task"
+  },
+  {
+    "that": "med_that"
+  },
+  {
+    "The": "med_The"
+  },
+  {
+    "the": "med_the"
+  },
+  {
+    "their": "med_their"
+  },
+  {
+    "There": "med_There"
+  },
+  {
+    "they": "med_they"
+  },
+  {
+    "This": "med_This"
+  },
+  {
+    "this": "med_this"
+  },
+  {
+    "to": "med_to"
+  },
+  {
+    "Tom": "med_Tom"
+  },
+  {
+    "tray": "med_cart"
+  },
+  {
+    "tray1": "med_cart1"
+  },
+  {
+    "tray2": "med_cart2"
+  },
+  {
+    "tray3": "med_cart3"
+  },
+  {
+    "two": "med_two"
+  },
+  {
+    "waiting": "med_queued"
+  },
+  {
+    "which": "med_which"
+  },
+  {
+    "with": "med_with"
+  }
+]

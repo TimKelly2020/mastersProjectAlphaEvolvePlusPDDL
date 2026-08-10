@@ -1,0 +1,713 @@
+[
+  {
+    "assume": "arcade_assume"
+  },
+  {
+    "c1": "arcade_c1"
+  },
+  {
+    "c10": "arcade_c10"
+  },
+  {
+    "c11": "arcade_c11"
+  },
+  {
+    "c12": "arcade_c12"
+  },
+  {
+    "c13": "arcade_c13"
+  },
+  {
+    "c14": "arcade_c14"
+  },
+  {
+    "c15": "arcade_c15"
+  },
+  {
+    "c16": "arcade_c16"
+  },
+  {
+    "c17": "arcade_c17"
+  },
+  {
+    "c18": "arcade_c18"
+  },
+  {
+    "c19": "arcade_c19"
+  },
+  {
+    "c2": "arcade_c2"
+  },
+  {
+    "c20": "arcade_c20"
+  },
+  {
+    "c21": "arcade_c21"
+  },
+  {
+    "c22": "arcade_c22"
+  },
+  {
+    "c23": "arcade_c23"
+  },
+  {
+    "c24": "arcade_c24"
+  },
+  {
+    "c25": "arcade_c25"
+  },
+  {
+    "c26": "arcade_c26"
+  },
+  {
+    "c27": "arcade_c27"
+  },
+  {
+    "c28": "arcade_c28"
+  },
+  {
+    "c29": "arcade_c29"
+  },
+  {
+    "c3": "arcade_c3"
+  },
+  {
+    "c30": "arcade_c30"
+  },
+  {
+    "c31": "arcade_c31"
+  },
+  {
+    "c32": "arcade_c32"
+  },
+  {
+    "c33": "arcade_c33"
+  },
+  {
+    "c34": "arcade_c34"
+  },
+  {
+    "c4": "arcade_c4"
+  },
+  {
+    "c5": "arcade_c5"
+  },
+  {
+    "c6": "arcade_c6"
+  },
+  {
+    "c7": "arcade_c7"
+  },
+  {
+    "c8": "arcade_c8"
+  },
+  {
+    "c9": "arcade_c9"
+  },
+  {
+    "cheese": "arcade_amber-snack"
+  },
+  {
+    "chips": "arcade_tokens"
+  },
+  {
+    "counter-at-other-than-two-hours": "arcade_timer-at-other-than-two-hours"
+  },
+  {
+    "counter-at-two-hours": "arcade_timer-at-two-hours"
+  },
+  {
+    "counter-at-zero": "arcade_timer-at-zero"
+  },
+  {
+    "crackers": "arcade_rune-crisps"
+  },
+  {
+    "d1": "arcade_d1"
+  },
+  {
+    "d10": "arcade_d10"
+  },
+  {
+    "d11": "arcade_d11"
+  },
+  {
+    "d12": "arcade_d12"
+  },
+  {
+    "d13": "arcade_d13"
+  },
+  {
+    "d14": "arcade_d14"
+  },
+  {
+    "d15": "arcade_d15"
+  },
+  {
+    "d16": "arcade_d16"
+  },
+  {
+    "d17": "arcade_d17"
+  },
+  {
+    "d18": "arcade_d18"
+  },
+  {
+    "d19": "arcade_d19"
+  },
+  {
+    "d2": "arcade_d2"
+  },
+  {
+    "d20": "arcade_d20"
+  },
+  {
+    "d21": "arcade_d21"
+  },
+  {
+    "d22": "arcade_d22"
+  },
+  {
+    "d23": "arcade_d23"
+  },
+  {
+    "d24": "arcade_d24"
+  },
+  {
+    "d25": "arcade_d25"
+  },
+  {
+    "d26": "arcade_d26"
+  },
+  {
+    "d27": "arcade_d27"
+  },
+  {
+    "d28": "arcade_d28"
+  },
+  {
+    "d29": "arcade_d29"
+  },
+  {
+    "d3": "arcade_d3"
+  },
+  {
+    "d30": "arcade_d30"
+  },
+  {
+    "d31": "arcade_d31"
+  },
+  {
+    "d32": "arcade_d32"
+  },
+  {
+    "d33": "arcade_d33"
+  },
+  {
+    "d34": "arcade_d34"
+  },
+  {
+    "d4": "arcade_d4"
+  },
+  {
+    "d5": "arcade_d5"
+  },
+  {
+    "d6": "arcade_d6"
+  },
+  {
+    "d7": "arcade_d7"
+  },
+  {
+    "d8": "arcade_d8"
+  },
+  {
+    "d9": "arcade_d9"
+  },
+  {
+    "dip": "arcade_boost"
+  },
+  {
+    "food": "arcade_food"
+  },
+  {
+    "for": "arcade_for"
+  },
+  {
+    "Get": "arcade_Get"
+  },
+  {
+    "get-cheese": "arcade_collect-amber-snack"
+  },
+  {
+    "get-chips": "arcade_collect-tokens"
+  },
+  {
+    "get-crackers": "arcade_collect-rune-crisps"
+  },
+  {
+    "get-dip": "arcade_collect-boost"
+  },
+  {
+    "get-pop": "arcade_collect-soda-orb"
+  },
+  {
+    "have-cheese": "arcade_have-amber-snack"
+  },
+  {
+    "have-chips": "arcade_have-tokens"
+  },
+  {
+    "have-crackers": "arcade_have-rune-crisps"
+  },
+  {
+    "have-dip": "arcade_have-boost"
+  },
+  {
+    "have-pop": "arcade_have-soda-orb"
+  },
+  {
+    "hours": "arcade_hours"
+  },
+  {
+    "is": "arcade_is"
+  },
+  {
+    "k1": "arcade_k1"
+  },
+  {
+    "k10": "arcade_k10"
+  },
+  {
+    "k11": "arcade_k11"
+  },
+  {
+    "k12": "arcade_k12"
+  },
+  {
+    "k13": "arcade_k13"
+  },
+  {
+    "k14": "arcade_k14"
+  },
+  {
+    "k15": "arcade_k15"
+  },
+  {
+    "k16": "arcade_k16"
+  },
+  {
+    "k17": "arcade_k17"
+  },
+  {
+    "k18": "arcade_k18"
+  },
+  {
+    "k19": "arcade_k19"
+  },
+  {
+    "k2": "arcade_k2"
+  },
+  {
+    "k20": "arcade_k20"
+  },
+  {
+    "k21": "arcade_k21"
+  },
+  {
+    "k22": "arcade_k22"
+  },
+  {
+    "k23": "arcade_k23"
+  },
+  {
+    "k24": "arcade_k24"
+  },
+  {
+    "k25": "arcade_k25"
+  },
+  {
+    "k26": "arcade_k26"
+  },
+  {
+    "k27": "arcade_k27"
+  },
+  {
+    "k28": "arcade_k28"
+  },
+  {
+    "k29": "arcade_k29"
+  },
+  {
+    "k3": "arcade_k3"
+  },
+  {
+    "k30": "arcade_k30"
+  },
+  {
+    "k31": "arcade_k31"
+  },
+  {
+    "k32": "arcade_k32"
+  },
+  {
+    "k33": "arcade_k33"
+  },
+  {
+    "k34": "arcade_k34"
+  },
+  {
+    "k4": "arcade_k4"
+  },
+  {
+    "k5": "arcade_k5"
+  },
+  {
+    "k6": "arcade_k6"
+  },
+  {
+    "k7": "arcade_k7"
+  },
+  {
+    "k8": "arcade_k8"
+  },
+  {
+    "k9": "arcade_k9"
+  },
+  {
+    "Let": "arcade_Let"
+  },
+  {
+    "long": "arcade_long"
+  },
+  {
+    "movie": "arcade_quest"
+  },
+  {
+    "movie-rewound": "arcade_quest-reset"
+  },
+  {
+    "movie-strips": "arcade_quest-strips"
+  },
+  {
+    "p1": "arcade_p1"
+  },
+  {
+    "p10": "arcade_p10"
+  },
+  {
+    "p11": "arcade_p11"
+  },
+  {
+    "p12": "arcade_p12"
+  },
+  {
+    "p13": "arcade_p13"
+  },
+  {
+    "p14": "arcade_p14"
+  },
+  {
+    "p15": "arcade_p15"
+  },
+  {
+    "p16": "arcade_p16"
+  },
+  {
+    "p17": "arcade_p17"
+  },
+  {
+    "p18": "arcade_p18"
+  },
+  {
+    "p19": "arcade_p19"
+  },
+  {
+    "p2": "arcade_p2"
+  },
+  {
+    "p20": "arcade_p20"
+  },
+  {
+    "p21": "arcade_p21"
+  },
+  {
+    "p22": "arcade_p22"
+  },
+  {
+    "p23": "arcade_p23"
+  },
+  {
+    "p24": "arcade_p24"
+  },
+  {
+    "p25": "arcade_p25"
+  },
+  {
+    "p26": "arcade_p26"
+  },
+  {
+    "p27": "arcade_p27"
+  },
+  {
+    "p28": "arcade_p28"
+  },
+  {
+    "p29": "arcade_p29"
+  },
+  {
+    "p3": "arcade_p3"
+  },
+  {
+    "p30": "arcade_p30"
+  },
+  {
+    "p31": "arcade_p31"
+  },
+  {
+    "p32": "arcade_p32"
+  },
+  {
+    "p33": "arcade_p33"
+  },
+  {
+    "p34": "arcade_p34"
+  },
+  {
+    "p4": "arcade_p4"
+  },
+  {
+    "p5": "arcade_p5"
+  },
+  {
+    "p6": "arcade_p6"
+  },
+  {
+    "p7": "arcade_p7"
+  },
+  {
+    "p8": "arcade_p8"
+  },
+  {
+    "p9": "arcade_p9"
+  },
+  {
+    "pop": "arcade_soda-orb"
+  },
+  {
+    "reset-counter": "arcade_reset-timer"
+  },
+  {
+    "rewind-movie": "arcade_reset-run-quest"
+  },
+  {
+    "rewind-movie-2": "arcade_reset-run-quest-2"
+  },
+  {
+    "s": "arcade_s"
+  },
+  {
+    "snacks": "arcade_snacks"
+  },
+  {
+    "strips-movie-x-1": "arcade_strips-quest-x-1"
+  },
+  {
+    "strips-movie-x-10": "arcade_strips-quest-x-10"
+  },
+  {
+    "strips-movie-x-11": "arcade_strips-quest-x-11"
+  },
+  {
+    "strips-movie-x-12": "arcade_strips-quest-x-12"
+  },
+  {
+    "strips-movie-x-13": "arcade_strips-quest-x-13"
+  },
+  {
+    "strips-movie-x-14": "arcade_strips-quest-x-14"
+  },
+  {
+    "strips-movie-x-15": "arcade_strips-quest-x-15"
+  },
+  {
+    "strips-movie-x-16": "arcade_strips-quest-x-16"
+  },
+  {
+    "strips-movie-x-17": "arcade_strips-quest-x-17"
+  },
+  {
+    "strips-movie-x-18": "arcade_strips-quest-x-18"
+  },
+  {
+    "strips-movie-x-19": "arcade_strips-quest-x-19"
+  },
+  {
+    "strips-movie-x-2": "arcade_strips-quest-x-2"
+  },
+  {
+    "strips-movie-x-20": "arcade_strips-quest-x-20"
+  },
+  {
+    "strips-movie-x-21": "arcade_strips-quest-x-21"
+  },
+  {
+    "strips-movie-x-22": "arcade_strips-quest-x-22"
+  },
+  {
+    "strips-movie-x-23": "arcade_strips-quest-x-23"
+  },
+  {
+    "strips-movie-x-24": "arcade_strips-quest-x-24"
+  },
+  {
+    "strips-movie-x-25": "arcade_strips-quest-x-25"
+  },
+  {
+    "strips-movie-x-26": "arcade_strips-quest-x-26"
+  },
+  {
+    "strips-movie-x-27": "arcade_strips-quest-x-27"
+  },
+  {
+    "strips-movie-x-28": "arcade_strips-quest-x-28"
+  },
+  {
+    "strips-movie-x-29": "arcade_strips-quest-x-29"
+  },
+  {
+    "strips-movie-x-3": "arcade_strips-quest-x-3"
+  },
+  {
+    "strips-movie-x-30": "arcade_strips-quest-x-30"
+  },
+  {
+    "strips-movie-x-4": "arcade_strips-quest-x-4"
+  },
+  {
+    "strips-movie-x-5": "arcade_strips-quest-x-5"
+  },
+  {
+    "strips-movie-x-6": "arcade_strips-quest-x-6"
+  },
+  {
+    "strips-movie-x-7": "arcade_strips-quest-x-7"
+  },
+  {
+    "strips-movie-x-8": "arcade_strips-quest-x-8"
+  },
+  {
+    "strips-movie-x-9": "arcade_strips-quest-x-9"
+  },
+  {
+    "that": "arcade_that"
+  },
+  {
+    "the": "arcade_the"
+  },
+  {
+    "x": "arcade_x"
+  },
+  {
+    "z1": "arcade_z1"
+  },
+  {
+    "z10": "arcade_z10"
+  },
+  {
+    "z11": "arcade_z11"
+  },
+  {
+    "z12": "arcade_z12"
+  },
+  {
+    "z13": "arcade_z13"
+  },
+  {
+    "z14": "arcade_z14"
+  },
+  {
+    "z15": "arcade_z15"
+  },
+  {
+    "z16": "arcade_z16"
+  },
+  {
+    "z17": "arcade_z17"
+  },
+  {
+    "z18": "arcade_z18"
+  },
+  {
+    "z19": "arcade_z19"
+  },
+  {
+    "z2": "arcade_z2"
+  },
+  {
+    "z20": "arcade_z20"
+  },
+  {
+    "z21": "arcade_z21"
+  },
+  {
+    "z22": "arcade_z22"
+  },
+  {
+    "z23": "arcade_z23"
+  },
+  {
+    "z24": "arcade_z24"
+  },
+  {
+    "z25": "arcade_z25"
+  },
+  {
+    "z26": "arcade_z26"
+  },
+  {
+    "z27": "arcade_z27"
+  },
+  {
+    "z28": "arcade_z28"
+  },
+  {
+    "z29": "arcade_z29"
+  },
+  {
+    "z3": "arcade_z3"
+  },
+  {
+    "z30": "arcade_z30"
+  },
+  {
+    "z31": "arcade_z31"
+  },
+  {
+    "z32": "arcade_z32"
+  },
+  {
+    "z33": "arcade_z33"
+  },
+  {
+    "z34": "arcade_z34"
+  },
+  {
+    "z4": "arcade_z4"
+  },
+  {
+    "z5": "arcade_z5"
+  },
+  {
+    "z6": "arcade_z6"
+  },
+  {
+    "z7": "arcade_z7"
+  },
+  {
+    "z8": "arcade_z8"
+  },
+  {
+    "z9": "arcade_z9"
+  }
+]

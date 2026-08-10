@@ -1,0 +1,57 @@
+You are managing a system where cars (representing samples) are moved and analyzed on different segments of a track. The system is designed to analyze cars either in pairs or groups of four, rotate them between segments, and track the total cost associated with these actions.
+
+Initially:
+- The total cost is 0.
+- There are cycles of 2 segments each, with one having analysis capabilities:
+  - seg-in-1 and seg-out-1 form a 2-segment cycle with analysis capability.
+  - seg-in-1 and seg-out-2 form a 2-segment cycle.
+  - seg-in-1 and seg-out-3 form a 2-segment cycle.
+  - seg-in-1 and seg-out-4 form a 2-segment cycle.
+  - seg-in-1 and seg-out-5 form a 2-segment cycle.
+  - seg-in-2 and seg-out-1 form a 2-segment cycle.
+  - seg-in-2 and seg-out-2 form a 2-segment cycle.
+  - seg-in-2 and seg-out-3 form a 2-segment cycle.
+  - seg-in-2 and seg-out-4 form a 2-segment cycle.
+  - seg-in-2 and seg-out-5 form a 2-segment cycle.
+  - seg-in-3 and seg-out-1 form a 2-segment cycle.
+  - seg-in-3 and seg-out-2 form a 2-segment cycle.
+  - seg-in-3 and seg-out-3 form a 2-segment cycle.
+  - seg-in-3 and seg-out-4 form a 2-segment cycle.
+  - seg-in-3 and seg-out-5 form a 2-segment cycle.
+  - seg-in-4 and seg-out-1 form a 2-segment cycle.
+  - seg-in-4 and seg-out-2 form a 2-segment cycle.
+  - seg-in-4 and seg-out-3 form a 2-segment cycle.
+  - seg-in-4 and seg-out-4 form a 2-segment cycle.
+  - seg-in-4 and seg-out-5 form a 2-segment cycle.
+  - seg-in-5 and seg-out-1 form a 2-segment cycle.
+  - seg-in-5 and seg-out-2 form a 2-segment cycle.
+  - seg-in-5 and seg-out-3 form a 2-segment cycle.
+  - seg-in-5 and seg-out-4 form a 2-segment cycle.
+  - seg-in-5 and seg-out-5 form a 2-segment cycle.
+- Cars are positioned on segments as follows:
+  - car-in-1 is on seg-in-1.
+  - car-in-2 is on seg-in-2.
+  - car-in-3 is on seg-in-3.
+  - car-in-4 is on seg-in-4.
+  - car-in-5 is on seg-in-5.
+  - car-out-1 is on seg-out-1.
+  - car-out-2 is on seg-out-2.
+  - car-out-3 is on seg-out-3.
+  - car-out-4 is on seg-out-4.
+  - car-out-5 is on seg-out-5.
+
+Your goal is to:
+- Have all cars analyzed.
+- Ensure that each car is positioned on its original segment:
+  - car-in-1 on seg-in-1.
+  - car-in-2 on seg-in-2.
+  - car-in-3 on seg-in-3.
+  - car-in-4 on seg-in-4.
+  - car-in-5 on seg-in-5.
+  - car-out-1 on seg-out-1.
+  - car-out-2 on seg-out-2.
+  - car-out-3 on seg-out-3.
+  - car-out-4 on seg-out-4.
+  - car-out-5 on seg-out-5.
+
+The total cost should be minimized throughout the process.

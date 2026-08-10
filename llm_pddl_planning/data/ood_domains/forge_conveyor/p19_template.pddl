@@ -1,0 +1,7 @@
+(define (problem forge_forge-line3d-44)
+    (:domain forge_conveyor)
+    (:objects forge_seg-in-1 forge_seg-in-2 forge_seg-in-3 forge_seg-in-4 forge_seg-in-5 forge_seg-in-6 forge_seg-in-7 forge_seg-in-8 forge_seg-in-9 forge_seg-out-1 forge_seg-out-2 forge_seg-out-3 forge_seg-out-4 forge_seg-out-5 forge_seg-out-6 forge_seg-out-7 forge_seg-out-8 forge_seg-out-9 - forge_anvil-lane forge_ingot-in-1 forge_ingot-in-2 forge_ingot-in-3 forge_ingot-in-4 forge_ingot-in-5 forge_ingot-in-6 forge_ingot-in-7 forge_ingot-in-8 forge_ingot-in-9 forge_ingot-out-1 forge_ingot-out-2 forge_ingot-out-3 forge_ingot-out-4 forge_ingot-out-5 forge_ingot-out-6 forge_ingot-out-7 forge_ingot-out-8 forge_ingot-out-9 - forge_ingot)
+    (:init )
+    (:goal (and ))
+    (:metric minimize (forge_total-cost))
+)

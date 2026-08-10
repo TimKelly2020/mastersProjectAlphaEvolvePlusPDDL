@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-29)
+    (:domain mystery-prime-strips)
+    (:objects abrasion achievement alsace anger angina anxiety arizona bavaria boils broccoli earth excitement grief hangover jealousy kentucky laceration manitoba melon moravia neptune oregon papaya pear pennsylvania pluto popover pork prostatitis quebec scallop sciatica shrimp uranus)
+    (:init )
+    (:goal (and ))
+)

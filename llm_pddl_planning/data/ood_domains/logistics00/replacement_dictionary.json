@@ -1,0 +1,254 @@
+[
+  {
+    "airplane": "myth_gryphon"
+  },
+  {
+    "airport": "myth_aerie"
+  },
+  {
+    "apn1": "myth_apn1"
+  },
+  {
+    "apn2": "myth_apn2"
+  },
+  {
+    "apt1": "myth_apt1"
+  },
+  {
+    "apt2": "myth_apt2"
+  },
+  {
+    "apt3": "myth_apt3"
+  },
+  {
+    "apt4": "myth_apt4"
+  },
+  {
+    "apt5": "myth_apt5"
+  },
+  {
+    "cit1": "myth_cit1"
+  },
+  {
+    "cit2": "myth_cit2"
+  },
+  {
+    "cit3": "myth_cit3"
+  },
+  {
+    "cit4": "myth_cit4"
+  },
+  {
+    "cit5": "myth_cit5"
+  },
+  {
+    "city": "myth_kcarried-ingdom"
+  },
+  {
+    "drive-truck": "myth_prowl-wyrm"
+  },
+  {
+    "fly-airplane": "myth_soar-gryphon"
+  },
+  {
+    "in": "myth_carried-in"
+  },
+  {
+    "in-city": "myth_withcarried-in-kcarried-ingdom"
+  },
+  {
+    "load-airplane": "myth_bcarried-ind-gryphon"
+  },
+  {
+    "load-truck": "myth_bcarried-ind-wyrm"
+  },
+  {
+    "loc": "myth_loc"
+  },
+  {
+    "loc-from": "myth_loc-from"
+  },
+  {
+    "loc-to": "myth_loc-to"
+  },
+  {
+    "location": "myth_sanctum"
+  },
+  {
+    "logistics": "myth_logistics"
+  },
+  {
+    "logistics-10-0": "myth_logistics-10-0"
+  },
+  {
+    "logistics-10-1": "myth_logistics-10-1"
+  },
+  {
+    "logistics-11-0": "myth_logistics-11-0"
+  },
+  {
+    "logistics-11-1": "myth_logistics-11-1"
+  },
+  {
+    "logistics-12-0": "myth_logistics-12-0"
+  },
+  {
+    "logistics-12-1": "myth_logistics-12-1"
+  },
+  {
+    "logistics-13-0": "myth_logistics-13-0"
+  },
+  {
+    "logistics-13-1": "myth_logistics-13-1"
+  },
+  {
+    "logistics-14-0": "myth_logistics-14-0"
+  },
+  {
+    "logistics-14-1": "myth_logistics-14-1"
+  },
+  {
+    "logistics-15-0": "myth_logistics-15-0"
+  },
+  {
+    "logistics-15-1": "myth_logistics-15-1"
+  },
+  {
+    "logistics-4-0": "myth_logistics-4-0"
+  },
+  {
+    "logistics-4-1": "myth_logistics-4-1"
+  },
+  {
+    "logistics-4-2": "myth_logistics-4-2"
+  },
+  {
+    "logistics-5-0": "myth_logistics-5-0"
+  },
+  {
+    "logistics-5-1": "myth_logistics-5-1"
+  },
+  {
+    "logistics-5-2": "myth_logistics-5-2"
+  },
+  {
+    "logistics-6-0": "myth_logistics-6-0"
+  },
+  {
+    "logistics-6-1": "myth_logistics-6-1"
+  },
+  {
+    "logistics-6-2": "myth_logistics-6-2"
+  },
+  {
+    "logistics-6-9": "myth_logistics-6-9"
+  },
+  {
+    "logistics-7-0": "myth_logistics-7-0"
+  },
+  {
+    "logistics-7-1": "myth_logistics-7-1"
+  },
+  {
+    "logistics-8-0": "myth_logistics-8-0"
+  },
+  {
+    "logistics-8-1": "myth_logistics-8-1"
+  },
+  {
+    "logistics-9-0": "myth_logistics-9-0"
+  },
+  {
+    "logistics-9-1": "myth_logistics-9-1"
+  },
+  {
+    "obj": "myth_obj"
+  },
+  {
+    "obj11": "myth_obj11"
+  },
+  {
+    "obj12": "myth_obj12"
+  },
+  {
+    "obj13": "myth_obj13"
+  },
+  {
+    "obj21": "myth_obj21"
+  },
+  {
+    "obj22": "myth_obj22"
+  },
+  {
+    "obj23": "myth_obj23"
+  },
+  {
+    "obj31": "myth_obj31"
+  },
+  {
+    "obj32": "myth_obj32"
+  },
+  {
+    "obj33": "myth_obj33"
+  },
+  {
+    "obj41": "myth_obj41"
+  },
+  {
+    "obj42": "myth_obj42"
+  },
+  {
+    "obj43": "myth_obj43"
+  },
+  {
+    "obj51": "myth_obj51"
+  },
+  {
+    "obj52": "myth_obj52"
+  },
+  {
+    "obj53": "myth_obj53"
+  },
+  {
+    "package": "myth_relic"
+  },
+  {
+    "pos1": "myth_pos1"
+  },
+  {
+    "pos2": "myth_pos2"
+  },
+  {
+    "pos3": "myth_pos3"
+  },
+  {
+    "pos4": "myth_pos4"
+  },
+  {
+    "pos5": "myth_pos5"
+  },
+  {
+    "tru1": "myth_tru1"
+  },
+  {
+    "tru2": "myth_tru2"
+  },
+  {
+    "tru3": "myth_tru3"
+  },
+  {
+    "tru4": "myth_tru4"
+  },
+  {
+    "tru5": "myth_tru5"
+  },
+  {
+    "truck": "myth_wyrm"
+  },
+  {
+    "unload-airplane": "myth_unbcarried-ind-gryphon"
+  },
+  {
+    "unload-truck": "myth_unbcarried-ind-wyrm"
+  }
+]

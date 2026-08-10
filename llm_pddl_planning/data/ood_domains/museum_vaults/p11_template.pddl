@@ -1,0 +1,6 @@
+(define (problem museum_museum-11)
+    (:domain museum_vaults)
+    (:objects museum_container0 - museum_container museum_loadhall - museum_corridorhall museum_curator-raise0 museum_curator-raise1 - museum_curator-raise museum_gallery0 - museum_gallery museum_relic0 museum_relic1 museum_relic2 museum_relic3 - museum_relic museum_container-0-0 museum_container-0-1 museum_container-0-2 museum_container-0-3 museum_gallery0-1-1 museum_gallery0-1-2 museum_gallery0-1-3 museum_gallery0-1-4 museum_gallery0-2-1 museum_gallery0-2-2 museum_gallery0-2-3 museum_gallery0-2-4 - museum_vaulthall)
+    (:init )
+    (:goal (and ))
+)

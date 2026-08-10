@@ -1,0 +1,6 @@
+(define (problem convoy_Hiking-4-5)
+    (:domain evacuation_convoy)
+    (:objects convoy_checkpoint0 convoy_checkpoint1 convoy_checkpoint2 convoy_checkpoint3 convoy_checkpoint4 - convoy_checkpoint convoy_girl0 convoy_girl1 convoy_girl2 convoy_girl3 convoy_guy0 convoy_guy1 convoy_guy2 convoy_guy3 - convoy_evacuee convoy_pair0 convoy_pair1 convoy_pair2 convoy_pair3 - convoy_pair convoy_shelter0 convoy_shelter1 convoy_shelter2 convoy_shelter3 - convoy_shelter convoy_shuttle0 convoy_shuttle1 convoy_shuttle2 convoy_shuttle3 convoy_shuttle4 - convoy_shuttle)
+    (:init )
+    (:goal (and ))
+)

@@ -1,0 +1,6 @@
+(define (problem reef_tentacle-1-5-3)
+    (:domain octopus_reefs_prepared)
+    (:objects reef_pearl1 reef_pearl2 reef_pearl3 - reef_obj reef_octopus1 - reef_octopus reef_reef1 reef_reef2 reef_reef3 reef_reef4 reef_reef5 - reef_reef reef_ltentacle1 reef_rtentacle1 - reef_tentacle)
+    (:init )
+    (:goal (and ))
+)

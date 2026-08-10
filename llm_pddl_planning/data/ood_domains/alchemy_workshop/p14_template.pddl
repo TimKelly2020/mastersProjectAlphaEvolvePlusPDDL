@@ -1,0 +1,6 @@
+(define (problem alc_prob)
+    (:domain alchemy_workshop)
+    (:objects alc_cauldron1 - alc_cauldron alc_fountain1 alc_fountain2 alc_fountain3 alc_fountain4 - alc_fountain alc_left alc_right - alc_glyph alc_l0 alc_l1 alc_l2 - alc_level alc_potion1 alc_potion10 alc_potion11 alc_potion2 alc_potion3 alc_potion4 alc_potion5 alc_potion6 alc_potion7 alc_potion8 alc_potion9 - alc_potion alc_reagent1 alc_reagent2 alc_reagent3 alc_reagent4 - alc_reagent alc_vial1 alc_vial10 alc_vial11 alc_vial12 alc_vial13 alc_vial14 alc_vial2 alc_vial3 alc_vial4 alc_vial5 alc_vial6 alc_vial7 alc_vial8 alc_vial9 - alc_vial)
+    (:init )
+    (:goal (and ))
+)

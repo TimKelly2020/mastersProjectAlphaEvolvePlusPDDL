@@ -1,0 +1,6 @@
+(define (problem strips-arcade_quest-arcade_x-18)
+    (:domain arcade_questnight)
+    (:objects arcade_c1 arcade_c10 arcade_c11 arcade_c12 arcade_c13 arcade_c14 arcade_c15 arcade_c16 arcade_c17 arcade_c18 arcade_c19 arcade_c2 arcade_c20 arcade_c21 arcade_c22 arcade_c3 arcade_c4 arcade_c5 arcade_c6 arcade_c7 arcade_c8 arcade_c9 arcade_d1 arcade_d10 arcade_d11 arcade_d12 arcade_d13 arcade_d14 arcade_d15 arcade_d16 arcade_d17 arcade_d18 arcade_d19 arcade_d2 arcade_d20 arcade_d21 arcade_d22 arcade_d3 arcade_d4 arcade_d5 arcade_d6 arcade_d7 arcade_d8 arcade_d9 arcade_k1 arcade_k10 arcade_k11 arcade_k12 arcade_k13 arcade_k14 arcade_k15 arcade_k16 arcade_k17 arcade_k18 arcade_k19 arcade_k2 arcade_k20 arcade_k21 arcade_k22 arcade_k3 arcade_k4 arcade_k5 arcade_k6 arcade_k7 arcade_k8 arcade_k9 arcade_p1 arcade_p10 arcade_p11 arcade_p12 arcade_p13 arcade_p14 arcade_p15 arcade_p16 arcade_p17 arcade_p18 arcade_p19 arcade_p2 arcade_p20 arcade_p21 arcade_p22 arcade_p3 arcade_p4 arcade_p5 arcade_p6 arcade_p7 arcade_p8 arcade_p9 arcade_z1 arcade_z10 arcade_z11 arcade_z12 arcade_z13 arcade_z14 arcade_z15 arcade_z16 arcade_z17 arcade_z18 arcade_z19 arcade_z2 arcade_z20 arcade_z21 arcade_z22 arcade_z3 arcade_z4 arcade_z5 arcade_z6 arcade_z7 arcade_z8 arcade_z9)
+    (:init )
+    (:goal (and ))
+)

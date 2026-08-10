@@ -1,0 +1,65 @@
+You are engaged in the mystical process of runic synthesis, involving the manipulation of essences, auras, and constellations within various districts.
+
+Initially:
+- There are essences: apple, flounder, haroset, hamburger, wurst, hotdog, and guava.
+- There are auras: entertainment, intoxication, curiosity, excitement, dread, sciatica, abrasion, prostatitis, loneliness, anger, hangover, anxiety, laceration, boils, jealousy, angina, and grief.
+- There are blights: dread, sciatica, abrasion, prostatitis, loneliness, anger, hangover, anxiety, laceration, boils, jealousy, angina, and grief.
+- There are districts: bosnia, bavaria, arizona, manitoba, and kentucky.
+- There are constellations: earth, uranus, saturn, and venus.
+- The following fusions between essences are possible:
+  - apple fuses with guava
+  - guava fuses with apple
+  - hamburger fuses with haroset
+  - flounder fuses with hamburger
+  - hamburger fuses with flounder
+  - haroset fuses with guava
+  - hotdog fuses with wurst
+  - guava fuses with haroset
+  - hotdog fuses with apple
+  - wurst fuses with flounder
+  - flounder fuses with wurst
+  - wurst fuses with hotdog
+  - haroset fuses with hamburger
+- The following essences are stored at specific districts:
+  - hotdog at bavaria
+  - wurst at bavaria
+  - hamburger at bosnia
+  - haroset at arizona
+  - flounder at arizona
+  - guava at kentucky
+  - apple at arizona
+- The following auras are attuned to constellations:
+  - intoxication to uranus
+  - excitement to uranus
+  - entertainment to venus
+  - curiosity to uranus
+- The following auras seek specific essences:
+  - hangover seeks haroset
+  - loneliness seeks haroset
+  - laceration seeks wurst
+  - anxiety seeks wurst
+  - anger seeks haroset
+  - curiosity seeks hotdog
+  - dread seeks flounder
+  - angina seeks guava
+  - excitement seeks guava
+  - jealousy seeks guava
+  - sciatica seeks flounder
+  - grief seeks guava
+  - boils seeks guava
+  - entertainment seeks flounder
+  - prostatitis seeks haroset
+  - abrasion seeks haroset
+- The following districts are linked to each other:
+  - bavaria to arizona
+  - bosnia to bavaria
+  - arizona to manitoba
+  - manitoba to kentucky
+- The following constellations circle each other:
+  - earth circles uranus
+  - uranus circles saturn
+  - saturn circles venus
+
+Your goal is to achieve the following state:
+- The blight sciatica seeks the essence hamburger.
+- The blight jealousy seeks the essence wurst.

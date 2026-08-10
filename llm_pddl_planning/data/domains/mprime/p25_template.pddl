@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-25)
+    (:domain mystery-prime-strips)
+    (:objects angina bavaria bosnia chicken depression earth expectation jupiter kentucky moravia neptune pennsylvania pistachio rest surrey tuna uranus wurst)
+    (:init )
+    (:goal (and ))
+)

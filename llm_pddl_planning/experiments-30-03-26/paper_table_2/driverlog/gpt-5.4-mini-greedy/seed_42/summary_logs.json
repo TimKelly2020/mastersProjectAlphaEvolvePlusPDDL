@@ -1,0 +1,91 @@
+{
+  "aux": {
+    "problem_candidates_aux": [
+      {
+        "best_conv_id": "230e2689-70bf-49ae-b878-e52abb5b7b8d",
+        "best_rating": 0.064,
+        "best_generated_domain_pddl": "(define (domain driverlog)\n    (:requirements :strips)\n    (:predicates (at ?obj ?loc)  (driving ?driver ?truck)  (empty ?truck)  (in ?obj ?truck)  (link ?from ?to)  (path ?from ?to))\n    (:action BOARD-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (at ?driver ?loc) (at ?truck ?loc) (empty ?truck))\n        :effect (and (driving ?driver ?truck) (not (empty ?truck)))\n    )\n     (:action DISEMBARK-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (driving ?driver ?truck) (at ?truck ?loc))\n        :effect (and (at ?driver ?loc) (empty ?truck) (not (driving ?driver ?truck)))\n    )\n     (:action DRIVE-TRUCK\n        :parameters (?truck ?loc-from ?loc-to ?driver)\n        :precondition (and (at ?truck ?loc-from) (driving ?driver ?truck) (link ?loc-from ?loc-to))\n        :effect (and (at ?truck ?loc-to) (not (at ?truck ?loc-from)))\n    )\n     (:action LOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (at ?obj ?loc) (at ?truck ?loc))\n        :effect (and (in ?obj ?truck) (not (at ?obj ?loc)))\n    )\n     (:action UNLOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (in ?obj ?truck) (at ?truck ?loc))\n        :effect (and (at ?obj ?loc) (not (in ?obj ?truck)))\n    )\n     (:action WALK\n        :parameters (?driver ?loc-from ?loc-to)\n        :precondition (and (at ?driver ?loc-from) (path ?loc-from ?loc-to))\n        :effect (and (at ?driver ?loc-to) (not (at ?driver ?loc-from)))\n    )\n)",
+        "turns_taken": 5,
+        "gen_problem_pddl": "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n    (empty truck1)\n    (empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    ;; Paths / roads\n    (path s1 s0)\n    (path s0 s1)\n    (path s1 s2)\n    (path s2 s1)\n\n    ;; Direct links between all locations\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)"
+      },
+      {
+        "best_conv_id": "94fc5092-1b94-4420-aa71-7bbdea574d69",
+        "best_rating": 0.084,
+        "best_generated_domain_pddl": "(define (domain driverlog)\n    (:requirements :strips)\n    (:predicates (at ?obj ?loc)  (driving ?driver ?truck)  (in ?obj ?truck)  (link ?from ?to)  (path ?from ?to)  (truck-empty ?truck))\n    (:action BOARD-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (at ?driver ?loc) (at ?truck ?loc) (truck-empty ?truck))\n        :effect (and (driving ?driver ?truck) (not (truck-empty ?truck)))\n    )\n     (:action DISEMBARK-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (driving ?driver ?truck) (at ?truck ?loc))\n        :effect (and (at ?driver ?loc) (truck-empty ?truck) (not (driving ?driver ?truck)))\n    )\n     (:action DRIVE-TRUCK\n        :parameters (?truck ?loc-from ?loc-to ?driver)\n        :precondition (and (at ?truck ?loc-from) (driving ?driver ?truck) (link ?loc-from ?loc-to))\n        :effect (and (at ?truck ?loc-to) (not (at ?truck ?loc-from)))\n    )\n     (:action LOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (at ?obj ?loc) (at ?truck ?loc))\n        :effect (and (in ?obj ?truck) (not (at ?obj ?loc)))\n    )\n     (:action UNLOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (in ?obj ?truck) (at ?truck ?loc))\n        :effect (and (at ?obj ?loc) (not (in ?obj ?truck)))\n    )\n     (:action WALK\n        :parameters (?driver ?loc-from ?loc-to)\n        :precondition (and (at ?driver ?loc-from) (path ?loc-from ?loc-to))\n        :effect (and (at ?driver ?loc-to) (not (at ?driver ?loc-from)))\n    )\n)",
+        "turns_taken": 5,
+        "gen_problem_pddl": "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    (path s1 s0)\n    (path s0 s1)\n    (path s1 s2)\n    (path s2 s1)\n\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)"
+      },
+      {
+        "best_conv_id": "d2dee944-3170-45be-9d07-bf5c11f255bb",
+        "best_rating": 0.03636363636363636,
+        "best_generated_domain_pddl": "(define (domain driverlog)\n    (:requirements :strips)\n    (:predicates (at ?obj ?loc)  (driving ?driver ?truck)  (empty ?truck)  (in ?obj ?truck)  (link ?from ?to)  (path ?p ?from ?to))\n    (:action BOARD-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (at ?driver ?loc) (at ?truck ?loc) (empty ?truck))\n        :effect (and (driving ?driver ?truck) (not (empty ?truck)))\n    )\n     (:action DISEMBARK-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (driving ?driver ?truck) (at ?truck ?loc))\n        :effect (and (at ?driver ?loc) (empty ?truck) (not (driving ?driver ?truck)))\n    )\n     (:action DRIVE-TRUCK\n        :parameters (?truck ?loc-from ?loc-to ?driver)\n        :precondition (and (at ?truck ?loc-from) (driving ?driver ?truck) (link ?loc-from ?loc-to))\n        :effect (and (at ?truck ?loc-to) (not (at ?truck ?loc-from)))\n    )\n     (:action LOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (at ?obj ?loc) (at ?truck ?loc))\n        :effect (and (in ?obj ?truck) (not (at ?obj ?loc)))\n    )\n     (:action UNLOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (in ?obj ?truck) (at ?truck ?loc))\n        :effect (and (at ?obj ?loc) (not (in ?obj ?truck)))\n    )\n     (:action WALK\n        :parameters (?driver ?loc-from ?loc-to)\n        :precondition (and (at ?driver ?loc-from) (path ?p ?loc-from ?loc-to))\n        :effect (and (at ?driver ?loc-to) (not (at ?driver ?loc-from)))\n    )\n)",
+        "turns_taken": 5,
+        "gen_problem_pddl": "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    (empty truck1)\n    (empty truck2)\n\n    ;; Bidirectional paths between s1 and s0, and s1 and s2\n    (path p1-0 s1 s0)\n    (path p1-0 s0 s1)\n    (path p1-2 s1 s2)\n    (path p1-2 s2 s1)\n\n    ;; Direct links between all locations\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)"
+      }
+    ],
+    "best_candidate_idx": 1
+  },
+  "cfg": {
+    "context_domain_name": "blocksworld",
+    "data_path": "./llm_pddl_planning/data",
+    "debug": false,
+    "env_args": {
+      "fd_py_path": "./llm_pddl_planning/src/downward-release-22.06.1/fast-downward.py",
+      "fd_search_time_limit": 300,
+      "val_bin_path": "./llm_pddl_planning/val-src/build/linux64/Release/bin/Validate"
+    },
+    "exp_flags": {},
+    "exp_path": "./llm_pddl_planning/experiments",
+    "gpt_args": {
+      "api_key": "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",
+      "model_name": "gpt-5.4-mini"
+    },
+    "log_prefix": "paper_table_2/driverlog/gpt-5.4-mini-greedy",
+    "max_tasks": 5,
+    "planning_strategy_args": {
+      "best_of_n": 3,
+      "turns": 5
+    },
+    "problem_translation_args": {
+      "active": true,
+      "add_domain_proposal": false,
+      "logprob_candidates": 0,
+      "logprob_selection": false,
+      "n_candidates": 3,
+      "one_domain_per_candidate": true
+    },
+    "run_id": "e642e062",
+    "search_args": {
+      "search_procedure": "greedy",
+      "time_limit_seconds": 1800
+    },
+    "seed": 42,
+    "target_domain_name": "driverlog",
+    "wandb_args": {
+      "entity": "your-wandb-team",
+      "project": "your-wandb-project"
+    }
+  },
+  "summary_metrics": {
+    "correct_tasks_score": 0.0,
+    "rw_score": 0.015609756097560976,
+    "rw_t_to_gen_frac": 0.32,
+    "rw_gen_to_t_frac": 0.008,
+    "used_prompt_tokens": 68719,
+    "used_completion_tokens": 18339,
+    "cost_dollars": -1
+  },
+  "gen_problem_list": [
+    "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    (path s1 s0)\n    (path s0 s1)\n    (path s1 s2)\n    (path s2 s1)\n\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)",
+    "(define (problem DLOG-2-2-3)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p0-1 p0-2 p1-0 p2-1\n    package1 package2 package3\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s0)\n    (at driver2 s0)\n\n    (at truck1 s0)\n    (at truck2 s1)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s2)\n    (at package2 s1)\n    (at package3 s1)\n\n    (path s0 s1)\n    (path s1 s0)\n    (path s0 s2)\n    (path s2 s0)\n    (path s1 s2)\n    (path s2 s1)\n\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s1 s2)\n    (link s2 s1)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at driver2 s1)\n      (at truck1 s2)\n      (at truck2 s0)\n      (at package1 s0)\n      (at package2 s2)\n      (at package3 s0)\n    )\n  )\n)",
+    "(define (problem DLOG-2-2-4)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p0-1 p2-0 p2-1\n    package1 package2 package3 package4\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s1)\n    (at driver2 s0)\n\n    (at truck1 s1)\n    (at truck2 s2)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n    (at package3 s1)\n    (at package4 s1)\n\n    (path s0 s1)\n    (path s1 s0)\n    (path s2 s0)\n    (path s0 s2)\n    (path s2 s1)\n    (path s1 s2)\n\n    (link s1 s0)\n    (link s1 s2)\n    (link s2 s0)\n    (link s0 s2)\n    (link s0 s1)\n    (link s2 s1)\n  )\n  (:goal\n    (and\n      (at driver2 s2)\n      (at truck1 s1)\n      (at truck2 s2)\n      (at package1 s1)\n      (at package2 s1)\n      (at package3 s2)\n    )\n  )\n)",
+    "(define (problem DLOG-3-2-4)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2 driver3\n    p0-1 p1-0 p1-2 p2-1\n    package1 package2 package3 package4\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s1)\n    (at driver2 s1)\n    (at driver3 s0)\n\n    (at truck1 s1)\n    (at truck2 s0)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s2)\n    (at package2 s2)\n    (at package3 s0)\n    (at package4 s1)\n\n    (path s0 p0-1)\n    (path p0-1 s0)\n    (path s1 p0-1)\n    (path p0-1 s1)\n    (path s1 p1-2)\n    (path p1-2 s1)\n    (path s2 p1-2)\n    (path p1-2 s2)\n\n    (link s0 s2)\n    (link s2 s0)\n    (link s1 s0)\n    (link s0 s1)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at driver2 s0)\n      (at driver3 s1)\n      (at truck1 s1)\n      (at truck2 s2)\n      (at package1 s1)\n      (at package2 s2)\n      (at package3 s2)\n      (at package4 s0)\n    )\n  )\n)",
+    "(define (problem DLOG-3-2-5)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2 driver3\n    p0-1 p0-2 p1-2\n    package1 package2 package3 package4 package5\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s1)\n    (at driver2 s0)\n    (at driver3 s0)\n\n    (at truck1 s1)\n    (at truck2 s1)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n    (at package3 s2)\n    (at package4 s2)\n    (at package5 s1)\n\n    (path s0 s1)\n    (path s1 s0)\n    (path s0 s2)\n    (path s2 s0)\n    (path s1 s2)\n    (path s2 s1)\n\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s1 s2)\n    (link s2 s1)\n  )\n  (:goal\n    (and\n      (at driver2 s2)\n      (at truck1 s2)\n      (at truck2 s2)\n      (at package1 s1)\n      (at package2 s1)\n      (at package3 s1)\n      (at package4 s0)\n      (at package5 s1)\n    )\n  )\n)"
+  ],
+  "task_0_problem_translation_candidates": [
+    "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n    (empty truck1)\n    (empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    ;; Paths / roads\n    (path s1 s0)\n    (path s0 s1)\n    (path s1 s2)\n    (path s2 s1)\n\n    ;; Direct links between all locations\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)",
+    "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n    (truck-empty truck1)\n    (truck-empty truck2)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    (path s1 s0)\n    (path s0 s1)\n    (path s1 s2)\n    (path s2 s1)\n\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)",
+    "(define (problem DLOG-2-2-2)\n  (:domain driverlog)\n  (:objects\n    driver1 driver2\n    p1-0 p1-2\n    package1 package2\n    s0 s1 s2\n    truck1 truck2\n  )\n  (:init\n    (at driver1 s2)\n    (at driver2 s2)\n\n    (at truck1 s0)\n    (at truck2 s0)\n\n    (at package1 s0)\n    (at package2 s0)\n\n    (empty truck1)\n    (empty truck2)\n\n    ;; Bidirectional paths between s1 and s0, and s1 and s2\n    (path p1-0 s1 s0)\n    (path p1-0 s0 s1)\n    (path p1-2 s1 s2)\n    (path p1-2 s2 s1)\n\n    ;; Direct links between all locations\n    (link s0 s1)\n    (link s1 s0)\n    (link s0 s2)\n    (link s2 s0)\n    (link s2 s1)\n    (link s1 s2)\n  )\n  (:goal\n    (and\n      (at driver1 s1)\n      (at truck1 s1)\n      (at package1 s0)\n      (at package2 s0)\n    )\n  )\n)"
+  ],
+  "best_gen_domain_pddl": "(define (domain driverlog)\n    (:requirements :strips)\n    (:predicates (at ?obj ?loc)  (driving ?driver ?truck)  (in ?obj ?truck)  (link ?from ?to)  (path ?from ?to)  (truck-empty ?truck))\n    (:action BOARD-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (at ?driver ?loc) (at ?truck ?loc) (truck-empty ?truck))\n        :effect (and (driving ?driver ?truck) (not (truck-empty ?truck)))\n    )\n     (:action DISEMBARK-TRUCK\n        :parameters (?driver ?truck ?loc)\n        :precondition (and (driving ?driver ?truck) (at ?truck ?loc))\n        :effect (and (at ?driver ?loc) (truck-empty ?truck) (not (driving ?driver ?truck)))\n    )\n     (:action DRIVE-TRUCK\n        :parameters (?truck ?loc-from ?loc-to ?driver)\n        :precondition (and (at ?truck ?loc-from) (driving ?driver ?truck) (link ?loc-from ?loc-to))\n        :effect (and (at ?truck ?loc-to) (not (at ?truck ?loc-from)))\n    )\n     (:action LOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (at ?obj ?loc) (at ?truck ?loc))\n        :effect (and (in ?obj ?truck) (not (at ?obj ?loc)))\n    )\n     (:action UNLOAD-TRUCK\n        :parameters (?obj ?truck ?loc)\n        :precondition (and (in ?obj ?truck) (at ?truck ?loc))\n        :effect (and (at ?obj ?loc) (not (in ?obj ?truck)))\n    )\n     (:action WALK\n        :parameters (?driver ?loc-from ?loc-to)\n        :precondition (and (at ?driver ?loc-from) (path ?loc-from ?loc-to))\n        :effect (and (at ?driver ?loc-to) (not (at ?driver ?loc-from)))\n    )\n)"
+}

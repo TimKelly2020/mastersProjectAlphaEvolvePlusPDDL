@@ -1,0 +1,6 @@
+(define (problem stage_os-sequencedstrips-shawinstances-4)
+    (:domain concert_production)
+    (:objects stage_p1 stage_p10 stage_p11 stage_p12 stage_p13 stage_p14 stage_p15 stage_p16 stage_p17 stage_p18 stage_p19 stage_p2 stage_p20 stage_p3 stage_p4 stage_p5 stage_p6 stage_p7 stage_p8 stage_p9 - stage_act stage_n0 stage_n1 stage_n10 stage_n11 stage_n12 stage_n13 stage_n14 stage_n15 stage_n16 stage_n17 stage_n18 stage_n19 stage_n2 stage_n20 stage_n3 stage_n4 stage_n5 stage_n6 stage_n7 stage_n8 stage_n9 - stage_count stage_o1 stage_o10 stage_o11 stage_o12 stage_o13 stage_o14 stage_o15 stage_o16 stage_o17 stage_o18 stage_o19 stage_o2 stage_o20 stage_o3 stage_o4 stage_o5 stage_o6 stage_o7 stage_o8 stage_o9 - stage_setlist)
+    (:init )
+    (:goal (and ))
+)

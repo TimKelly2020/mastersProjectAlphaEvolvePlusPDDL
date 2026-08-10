@@ -1,0 +1,6 @@
+(define (problem strips-mprime-x-15)
+    (:domain mystery-prime-strips)
+    (:objects aesthetics alsace anger angina anxiety arizona bacon bavaria boils bosnia broccoli cantelope chicken cod cucumber curiosity depression dread earth empathy entertainment expectation goias grief ham hangover haroset jealousy laceration lamb learning lemon lobster loneliness lubricity manitoba mars moravia neptune okra onion oregon pea pennsylvania pepper pistachio prostatitis quebec satiety satisfaction sciatica stimulation surrey turkey understanding uranus)
+    (:init )
+    (:goal (and ))
+)

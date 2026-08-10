@@ -1,0 +1,6 @@
+(define (problem abyss_submarineprob1423)
+    (:domain abyssal_expedition)
+    (:objects abyss_sonar0 abyss_sonar1 abyss_sonar2 abyss_sonar3 - abyss_Camera abyss_general - abyss_Lander abyss_colour abyss_high_res abyss_low_res - abyss_Mode abyss_anomaly0 abyss_anomaly1 abyss_anomaly2 - abyss_Objective abyss_submarine0 abyss_submarine1 abyss_submarine2 abyss_submarine3 - abyss_Rover abyss_submarine0cargo-bay abyss_submarine1cargo-bay abyss_submarine2cargo-bay abyss_submarine3cargo-bay - abyss_Store abyss_trench0 abyss_trench1 abyss_trench2 abyss_trench3 abyss_trench4 abyss_trench5 - abyss_Waypoint)
+    (:init )
+    (:goal (and ))
+)

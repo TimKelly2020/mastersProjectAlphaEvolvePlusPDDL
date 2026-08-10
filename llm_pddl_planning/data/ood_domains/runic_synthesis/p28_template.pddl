@@ -1,0 +1,6 @@
+(define (problem arc_strips-mprime-arc_x-28)
+    (:domain runic_synthesis)
+    (:objects arc_alsace arc_anger arc_angina arc_anxiety arc_boils arc_bosnia arc_broccoli arc_earth arc_goias arc_grief arc_hangover arc_intoxication arc_kentucky arc_lamb arc_loneliness arc_moravia arc_muffin arc_neptune arc_oregon arc_pennsylvania arc_quebec arc_shrimp arc_vulcan arc_wurst)
+    (:init )
+    (:goal (and ))
+)

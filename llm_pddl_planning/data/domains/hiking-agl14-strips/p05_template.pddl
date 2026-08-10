@@ -1,0 +1,6 @@
+(define (problem Hiking-3-4)
+    (:domain hiking)
+    (:objects car0 car1 car2 car3 - car couple0 couple1 couple2 - couple girl0 girl1 girl2 guy0 guy1 guy2 - person place0 place1 place2 place3 place4 place5 place6 - place tent0 tent1 tent2 - tent)
+    (:init )
+    (:goal (and ))
+)

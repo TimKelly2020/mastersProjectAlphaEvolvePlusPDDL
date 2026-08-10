@@ -1,0 +1,296 @@
+[
+  {
+    "available-color": "garden_available-species"
+  },
+  {
+    "black": "garden_black"
+  },
+  {
+    "by": "garden_by"
+  },
+  {
+    "c": "garden_c"
+  },
+  {
+    "c2": "garden_c2"
+  },
+  {
+    "change-color": "garden_switch-seed"
+  },
+  {
+    "clear": "garden_fallow"
+  },
+  {
+    "color": "garden_species"
+  },
+  {
+    "colors": "garden_speciess"
+  },
+  {
+    "Created": "garden_Created"
+  },
+  {
+    "de": "garden_de"
+  },
+  {
+    "down": "garden_south"
+  },
+  {
+    "floor": "garden_floor"
+  },
+  {
+    "floor-tile": "garden_floor-plot"
+  },
+  {
+    "for": "garden_for"
+  },
+  {
+    "free-color": "garden_free-species"
+  },
+  {
+    "la": "garden_la"
+  },
+  {
+    "left": "garden_west"
+  },
+  {
+    "movements": "garden_stridements"
+  },
+  {
+    "object": "garden_object"
+  },
+  {
+    "p01-432": "garden_p01-432"
+  },
+  {
+    "p02-432": "garden_p02-432"
+  },
+  {
+    "p03-432": "garden_p03-432"
+  },
+  {
+    "p04-442": "garden_p04-442"
+  },
+  {
+    "p05-442": "garden_p05-442"
+  },
+  {
+    "p06-442": "garden_p06-442"
+  },
+  {
+    "p07-532": "garden_p07-532"
+  },
+  {
+    "p08-532": "garden_p08-532"
+  },
+  {
+    "p09-532": "garden_p09-532"
+  },
+  {
+    "p10-542": "garden_p10-542"
+  },
+  {
+    "p11-542": "garden_p11-542"
+  },
+  {
+    "p12-542": "garden_p12-542"
+  },
+  {
+    "p13-552": "garden_p13-552"
+  },
+  {
+    "p14-552": "garden_p14-552"
+  },
+  {
+    "p15-552": "garden_p15-552"
+  },
+  {
+    "p16-552": "garden_p16-552"
+  },
+  {
+    "p17-552": "garden_p17-552"
+  },
+  {
+    "p18-552": "garden_p18-552"
+  },
+  {
+    "p19-652": "garden_p19-652"
+  },
+  {
+    "p20-652": "garden_p20-652"
+  },
+  {
+    "paint-down": "garden_seed-south"
+  },
+  {
+    "paint-up": "garden_seed-north"
+  },
+  {
+    "painted": "garden_planted"
+  },
+  {
+    "painting": "garden_seeding"
+  },
+  {
+    "r": "garden_r"
+  },
+  {
+    "right": "garden_east"
+  },
+  {
+    "Robot": "garden_Robot"
+  },
+  {
+    "robot": "garden_gardener"
+  },
+  {
+    "robot-at": "garden_gardener-at"
+  },
+  {
+    "robot-has": "garden_gardener-has"
+  },
+  {
+    "robot1": "garden_gardener1"
+  },
+  {
+    "robot2": "garden_gardener2"
+  },
+  {
+    "Rosa": "garden_Rosa"
+  },
+  {
+    "tile": "garden_plot"
+  },
+  {
+    "tile_0-1": "garden_plot_0-1"
+  },
+  {
+    "tile_0-2": "garden_plot_0-2"
+  },
+  {
+    "tile_0-3": "garden_plot_0-3"
+  },
+  {
+    "tile_0-4": "garden_plot_0-4"
+  },
+  {
+    "tile_0-5": "garden_plot_0-5"
+  },
+  {
+    "tile_1-1": "garden_plot_1-1"
+  },
+  {
+    "tile_1-2": "garden_plot_1-2"
+  },
+  {
+    "tile_1-3": "garden_plot_1-3"
+  },
+  {
+    "tile_1-4": "garden_plot_1-4"
+  },
+  {
+    "tile_1-5": "garden_plot_1-5"
+  },
+  {
+    "tile_2-1": "garden_plot_2-1"
+  },
+  {
+    "tile_2-2": "garden_plot_2-2"
+  },
+  {
+    "tile_2-3": "garden_plot_2-3"
+  },
+  {
+    "tile_2-4": "garden_plot_2-4"
+  },
+  {
+    "tile_2-5": "garden_plot_2-5"
+  },
+  {
+    "tile_3-1": "garden_plot_3-1"
+  },
+  {
+    "tile_3-2": "garden_plot_3-2"
+  },
+  {
+    "tile_3-3": "garden_plot_3-3"
+  },
+  {
+    "tile_3-4": "garden_plot_3-4"
+  },
+  {
+    "tile_3-5": "garden_plot_3-5"
+  },
+  {
+    "tile_4-1": "garden_plot_4-1"
+  },
+  {
+    "tile_4-2": "garden_plot_4-2"
+  },
+  {
+    "tile_4-3": "garden_plot_4-3"
+  },
+  {
+    "tile_4-4": "garden_plot_4-4"
+  },
+  {
+    "tile_4-5": "garden_plot_4-5"
+  },
+  {
+    "tile_5-1": "garden_plot_5-1"
+  },
+  {
+    "tile_5-2": "garden_plot_5-2"
+  },
+  {
+    "tile_5-3": "garden_plot_5-3"
+  },
+  {
+    "tile_5-4": "garden_plot_5-4"
+  },
+  {
+    "tile_5-5": "garden_plot_5-5"
+  },
+  {
+    "tile_6-1": "garden_plot_6-1"
+  },
+  {
+    "tile_6-2": "garden_plot_6-2"
+  },
+  {
+    "tile_6-3": "garden_plot_6-3"
+  },
+  {
+    "tile_6-4": "garden_plot_6-4"
+  },
+  {
+    "tile_6-5": "garden_plot_6-5"
+  },
+  {
+    "tiles": "garden_plots"
+  },
+  {
+    "Tomas": "garden_Tomas"
+  },
+  {
+    "total-cost": "garden_total-cost"
+  },
+  {
+    "two": "garden_two"
+  },
+  {
+    "up": "garden_north"
+  },
+  {
+    "white": "garden_white"
+  },
+  {
+    "with": "garden_with"
+  },
+  {
+    "x": "garden_x"
+  },
+  {
+    "y": "garden_y"
+  }
+]

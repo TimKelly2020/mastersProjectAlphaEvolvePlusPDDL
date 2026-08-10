@@ -1,0 +1,56 @@
+You are coordinating a logistics operation involving drivers, trucks, and packages. Drivers can walk or drive trucks between locations, and load or unload packages into trucks.
+
+Initially:
+- There are 5 drivers (driver1 to driver5), 5 trucks (truck1 to truck5), and 10 packages (package1 to package10).
+- There are 15 standard locations (s0 to s14) and 34 paths between locations (p0-1 to p14-9).
+- Each driver is at a specific location:
+  - driver1 is at s14
+  - driver2 is at s1
+  - driver3 is at s0
+  - driver4 is at s10
+  - driver5 is at s12
+- Each truck is at a specific location and is empty:
+  - truck1 is at s7
+  - truck2 is at s1
+  - truck3 is at s2
+  - truck4 is at s13
+  - truck5 is at s3
+- Each package is at a specific location:
+  - package1 is at s0
+  - package2 is at s14
+  - package3 is at s4
+  - package4 is at s3
+  - package5 is at s11
+  - package6 is at s7
+  - package7 is at s12
+  - package8 is at s8
+  - package9 is at s2
+  - package10 is at s7
+- Paths and links connect locations, allowing drivers to walk and trucks to be driven between them. For example:
+  - There is a path from s0 to p0-1 and from p0-1 to s0.
+  - There is a link from s0 to s1 and from s1 to s0.
+  - (All other paths and links are similarly defined between locations.)
+
+Your goal is to achieve the following configuration:
+- Drivers must be at specific locations:
+  - driver1 at s12
+  - driver2 at s11
+  - driver3 at s11
+  - driver4 at s12
+  - driver5 at s11
+- Trucks must be at specific locations:
+  - truck1 at s5
+  - truck2 at s6
+  - truck3 at s8
+  - truck4 at s12
+  - truck5 at s14
+- Packages must be at specific locations:
+  - package1 at s13
+  - package2 at s0
+  - package4 at s11
+  - package5 at s9
+  - package6 at s2
+  - package7 at s3
+  - package8 at s6
+  - package9 at s4
+  - package10 at s8

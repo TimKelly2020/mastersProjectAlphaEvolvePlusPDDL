@@ -1,0 +1,6 @@
+(define (problem cour_DLOG-2-3-6)
+    (:domain mounted_couriers)
+    (:objects cour_beast1 cour_beast2 cour_beast3 cour_p0-3 cour_p1-0 cour_p1-5 cour_p2-3 cour_p2-6 cour_p3-4 cour_p4-0 cour_p4-1 cour_p4-2 cour_p5-0 cour_p6-3 cour_rider1 cour_rider2 cour_s0 cour_s1 cour_s2 cour_s3 cour_s4 cour_s5 cour_s6 cour_scroll1 cour_scroll2 cour_scroll3 cour_scroll4 cour_scroll5 cour_scroll6)
+    (:init )
+    (:goal (and ))
+)

@@ -1,0 +1,6 @@
+(define (problem mixed-f8-p4-u0-v0-g0-a0-n0-A0-B0-N0-F0-r4)
+    (:domain miconic)
+    (:objects f0 f1 f2 f3 f4 f5 f6 f7 p0 p1 p2 p3)
+    (:init )
+    (:goal (and ))
+)

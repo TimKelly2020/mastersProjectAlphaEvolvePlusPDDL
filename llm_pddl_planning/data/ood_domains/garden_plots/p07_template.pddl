@@ -1,0 +1,7 @@
+(define (problem garden_p07-532)
+    (:domain garden_plots)
+    (:objects garden_gardener1 garden_gardener2 - garden_gardener garden_plot_0-1 garden_plot_0-2 garden_plot_0-3 garden_plot_1-1 garden_plot_1-2 garden_plot_1-3 garden_plot_2-1 garden_plot_2-2 garden_plot_2-3 garden_plot_3-1 garden_plot_3-2 garden_plot_3-3 garden_plot_4-1 garden_plot_4-2 garden_plot_4-3 garden_plot_5-1 garden_plot_5-2 garden_plot_5-3 - garden_plot garden_black garden_white - garden_species)
+    (:init )
+    (:goal (and ))
+    (:metric minimize (garden_total-cost))
+)

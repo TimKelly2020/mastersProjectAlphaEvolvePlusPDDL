@@ -1,0 +1,86 @@
+(define (problem wyrm_ZTRAVEL-3-8)
+(:domain dragon_transit)
+(:objects
+	wyrm_plane1
+	wyrm_plane2
+	wyrm_plane3
+	wyrm_rider1
+	wyrm_rider2
+	wyrm_rider3
+	wyrm_rider4
+	wyrm_rider5
+	wyrm_rider6
+	wyrm_rider7
+	wyrm_rider8
+	wyrm_citadel0
+	wyrm_citadel1
+	wyrm_citadel2
+	wyrm_citadel3
+	wyrm_citadel4
+	wyrm_citadel5
+	wyrm_fl0
+	wyrm_fl1
+	wyrm_fl2
+	wyrm_fl3
+	wyrm_fl4
+	wyrm_fl5
+	wyrm_fl6
+	)
+(:init
+	(at wyrm_plane1 wyrm_citadel2)
+	(wyrm_dragon wyrm_plane1)
+	(wyrm_mana-level wyrm_plane1 wyrm_fl3)
+	(at wyrm_plane2 wyrm_citadel3)
+	(wyrm_dragon wyrm_plane2)
+	(wyrm_mana-level wyrm_plane2 wyrm_fl6)
+	(at wyrm_plane3 wyrm_citadel5)
+	(wyrm_dragon wyrm_plane3)
+	(wyrm_mana-level wyrm_plane3 wyrm_fl2)
+	(at wyrm_rider1 wyrm_citadel4)
+	(wyrm_rider wyrm_rider1)
+	(at wyrm_rider2 wyrm_citadel4)
+	(wyrm_rider wyrm_rider2)
+	(at wyrm_rider3 wyrm_citadel0)
+	(wyrm_rider wyrm_rider3)
+	(at wyrm_rider4 wyrm_citadel4)
+	(wyrm_rider wyrm_rider4)
+	(at wyrm_rider5 wyrm_citadel1)
+	(wyrm_rider wyrm_rider5)
+	(at wyrm_rider6 wyrm_citadel2)
+	(wyrm_rider wyrm_rider6)
+	(at wyrm_rider7 wyrm_citadel5)
+	(wyrm_rider wyrm_rider7)
+	(at wyrm_rider8 wyrm_citadel5)
+	(wyrm_rider wyrm_rider8)
+	(wyrm_citadel wyrm_citadel0)
+	(wyrm_citadel wyrm_citadel1)
+	(wyrm_citadel wyrm_citadel2)
+	(wyrm_citadel wyrm_citadel3)
+	(wyrm_citadel wyrm_citadel4)
+	(wyrm_citadel wyrm_citadel5)
+	(wyrm_next-rune wyrm_fl0 wyrm_fl1)
+	(wyrm_next-rune wyrm_fl1 wyrm_fl2)
+	(wyrm_next-rune wyrm_fl2 wyrm_fl3)
+	(wyrm_next-rune wyrm_fl3 wyrm_fl4)
+	(wyrm_next-rune wyrm_fl4 wyrm_fl5)
+	(wyrm_next-rune wyrm_fl5 wyrm_fl6)
+	(wyrm_flevel wyrm_fl0)
+	(wyrm_flevel wyrm_fl1)
+	(wyrm_flevel wyrm_fl2)
+	(wyrm_flevel wyrm_fl3)
+	(wyrm_flevel wyrm_fl4)
+	(wyrm_flevel wyrm_fl5)
+	(wyrm_flevel wyrm_fl6)
+)
+(:goal (and
+	(at wyrm_rider1 wyrm_citadel2)
+	(at wyrm_rider2 wyrm_citadel1)
+	(at wyrm_rider3 wyrm_citadel1)
+	(at wyrm_rider4 wyrm_citadel4)
+	(at wyrm_rider5 wyrm_citadel4)
+	(at wyrm_rider6 wyrm_citadel1)
+	(at wyrm_rider7 wyrm_citadel3)
+	(at wyrm_rider8 wyrm_citadel4)
+	))
+
+)

@@ -1,0 +1,11 @@
+(define (domain agent_canonical)
+  (:requirements :typing)
+  (:types coord - object angle - object countable - object agent - object)
+  (:constants)
+  (:predicates)
+  (:action insert
+    :parameters (?a ?a_sup - agent ?x1 ?y1 ?z1 ?p1 ?p2 ?p3 ?end_pos1 - coord)
+    :precondition ()
+    :effect ()
+  )
+)

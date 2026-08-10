@@ -1,0 +1,6 @@
+(define (problem wyrm_ZTRAVEL-2-4)
+    (:domain dragon_transit)
+    (:objects wyrm_citadel0 wyrm_citadel1 wyrm_citadel2 wyrm_fl0 wyrm_fl1 wyrm_fl2 wyrm_fl3 wyrm_fl4 wyrm_fl5 wyrm_fl6 wyrm_plane1 wyrm_plane2 wyrm_rider1 wyrm_rider2 wyrm_rider3 wyrm_rider4)
+    (:init )
+    (:goal (and ))
+)

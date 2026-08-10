@@ -1,0 +1,743 @@
+[
+  {
+    "at_lander": "abyss_at_mothership"
+  },
+  {
+    "at_rock_sample": "abyss_at_coral_specimen"
+  },
+  {
+    "at_soil_sample": "abyss_at_sediment_specimen"
+  },
+  {
+    "available": "abyss_available"
+  },
+  {
+    "c": "abyss_c"
+  },
+  {
+    "calibrate": "abyss_tune"
+  },
+  {
+    "calibrated": "abyss_tuned"
+  },
+  {
+    "calibration_target": "abyss_calibration_target"
+  },
+  {
+    "Camera": "abyss_Camera"
+  },
+  {
+    "camera": "abyss_sonar"
+  },
+  {
+    "camera0": "abyss_sonar0"
+  },
+  {
+    "camera1": "abyss_sonar1"
+  },
+  {
+    "camera10": "abyss_sonar10"
+  },
+  {
+    "camera11": "abyss_sonar11"
+  },
+  {
+    "camera12": "abyss_sonar12"
+  },
+  {
+    "camera13": "abyss_sonar13"
+  },
+  {
+    "camera14": "abyss_sonar14"
+  },
+  {
+    "camera15": "abyss_sonar15"
+  },
+  {
+    "camera16": "abyss_sonar16"
+  },
+  {
+    "camera17": "abyss_sonar17"
+  },
+  {
+    "camera2": "abyss_sonar2"
+  },
+  {
+    "camera3": "abyss_sonar3"
+  },
+  {
+    "camera4": "abyss_sonar4"
+  },
+  {
+    "camera5": "abyss_sonar5"
+  },
+  {
+    "camera6": "abyss_sonar6"
+  },
+  {
+    "camera7": "abyss_sonar7"
+  },
+  {
+    "camera8": "abyss_sonar8"
+  },
+  {
+    "camera9": "abyss_sonar9"
+  },
+  {
+    "can_traverse": "abyss_can_traverse"
+  },
+  {
+    "channel_free": "abyss_channel_free"
+  },
+  {
+    "colour": "abyss_colour"
+  },
+  {
+    "communicate_image_data": "abyss_uplink_scan_data"
+  },
+  {
+    "communicate_rock_data": "abyss_uplink_coral_data"
+  },
+  {
+    "communicate_soil_data": "abyss_uplink_sediment_data"
+  },
+  {
+    "communicated_image_data": "abyss_uplinkd_scan_data"
+  },
+  {
+    "communicated_rock_data": "abyss_uplinkd_coral_data"
+  },
+  {
+    "communicated_soil_data": "abyss_uplinkd_sediment_data"
+  },
+  {
+    "drop": "abyss_drop"
+  },
+  {
+    "empty": "abyss_empty"
+  },
+  {
+    "equipped_for_imaging": "abyss_equipped_for_imaging"
+  },
+  {
+    "equipped_for_rock_analysis": "abyss_equipped_for_coral_analysis"
+  },
+  {
+    "equipped_for_soil_analysis": "abyss_equipped_for_sediment_analysis"
+  },
+  {
+    "full": "abyss_full"
+  },
+  {
+    "general": "abyss_general"
+  },
+  {
+    "have_image": "abyss_have_scan"
+  },
+  {
+    "have_rock_analysis": "abyss_have_coral_analysis"
+  },
+  {
+    "have_soil_analysis": "abyss_have_sediment_analysis"
+  },
+  {
+    "high_res": "abyss_high_res"
+  },
+  {
+    "i": "abyss_i"
+  },
+  {
+    "l": "abyss_l"
+  },
+  {
+    "Lander": "abyss_Lander"
+  },
+  {
+    "lander": "abyss_mothership"
+  },
+  {
+    "low_res": "abyss_low_res"
+  },
+  {
+    "m": "abyss_m"
+  },
+  {
+    "Mode": "abyss_Mode"
+  },
+  {
+    "mode": "abyss_mode"
+  },
+  {
+    "navigate": "abyss_dive"
+  },
+  {
+    "o": "abyss_o"
+  },
+  {
+    "Objective": "abyss_Objective"
+  },
+  {
+    "objective": "abyss_anomaly"
+  },
+  {
+    "objective0": "abyss_anomaly0"
+  },
+  {
+    "objective1": "abyss_anomaly1"
+  },
+  {
+    "objective10": "abyss_anomaly10"
+  },
+  {
+    "objective11": "abyss_anomaly11"
+  },
+  {
+    "objective12": "abyss_anomaly12"
+  },
+  {
+    "objective13": "abyss_anomaly13"
+  },
+  {
+    "objective2": "abyss_anomaly2"
+  },
+  {
+    "objective3": "abyss_anomaly3"
+  },
+  {
+    "objective4": "abyss_anomaly4"
+  },
+  {
+    "objective5": "abyss_anomaly5"
+  },
+  {
+    "objective6": "abyss_anomaly6"
+  },
+  {
+    "objective7": "abyss_anomaly7"
+  },
+  {
+    "objective8": "abyss_anomaly8"
+  },
+  {
+    "objective9": "abyss_anomaly9"
+  },
+  {
+    "on_board": "abyss_on_board"
+  },
+  {
+    "p": "abyss_p"
+  },
+  {
+    "r": "abyss_r"
+  },
+  {
+    "Rover": "abyss_Rover"
+  },
+  {
+    "rover": "abyss_submarine"
+  },
+  {
+    "rover0": "abyss_submarine0"
+  },
+  {
+    "rover0store": "abyss_submarine0cargo-bay"
+  },
+  {
+    "rover1": "abyss_submarine1"
+  },
+  {
+    "rover10": "abyss_submarine10"
+  },
+  {
+    "rover10store": "abyss_submarine10cargo-bay"
+  },
+  {
+    "rover11": "abyss_submarine11"
+  },
+  {
+    "rover11store": "abyss_submarine11cargo-bay"
+  },
+  {
+    "rover12": "abyss_submarine12"
+  },
+  {
+    "rover12store": "abyss_submarine12cargo-bay"
+  },
+  {
+    "rover13": "abyss_submarine13"
+  },
+  {
+    "rover13store": "abyss_submarine13cargo-bay"
+  },
+  {
+    "rover1store": "abyss_submarine1cargo-bay"
+  },
+  {
+    "rover2": "abyss_submarine2"
+  },
+  {
+    "rover2store": "abyss_submarine2cargo-bay"
+  },
+  {
+    "rover3": "abyss_submarine3"
+  },
+  {
+    "rover3store": "abyss_submarine3cargo-bay"
+  },
+  {
+    "rover4": "abyss_submarine4"
+  },
+  {
+    "rover4store": "abyss_submarine4cargo-bay"
+  },
+  {
+    "rover5": "abyss_submarine5"
+  },
+  {
+    "rover5store": "abyss_submarine5cargo-bay"
+  },
+  {
+    "rover6": "abyss_submarine6"
+  },
+  {
+    "rover6store": "abyss_submarine6cargo-bay"
+  },
+  {
+    "rover7": "abyss_submarine7"
+  },
+  {
+    "rover7store": "abyss_submarine7cargo-bay"
+  },
+  {
+    "rover8": "abyss_submarine8"
+  },
+  {
+    "rover8store": "abyss_submarine8cargo-bay"
+  },
+  {
+    "rover9": "abyss_submarine9"
+  },
+  {
+    "rover9store": "abyss_submarine9cargo-bay"
+  },
+  {
+    "roverprob1234": "abyss_submarineprob1234"
+  },
+  {
+    "roverprob1243": "abyss_submarineprob1243"
+  },
+  {
+    "roverprob1423": "abyss_submarineprob1423"
+  },
+  {
+    "roverprob1425": "abyss_submarineprob1425"
+  },
+  {
+    "roverprob2006": "abyss_submarineprob2006"
+  },
+  {
+    "roverprob2312": "abyss_submarineprob2312"
+  },
+  {
+    "roverprob2413": "abyss_submarineprob2413"
+  },
+  {
+    "roverprob2435": "abyss_submarineprob2435"
+  },
+  {
+    "roverprob3549": "abyss_submarineprob3549"
+  },
+  {
+    "roverprob3652": "abyss_submarineprob3652"
+  },
+  {
+    "roverprob3726": "abyss_submarineprob3726"
+  },
+  {
+    "roverprob3965": "abyss_submarineprob3965"
+  },
+  {
+    "roverprob4123": "abyss_submarineprob4123"
+  },
+  {
+    "roverprob4132": "abyss_submarineprob4132"
+  },
+  {
+    "roverprob4135": "abyss_submarineprob4135"
+  },
+  {
+    "roverprob4213": "abyss_submarineprob4213"
+  },
+  {
+    "roverprob4621": "abyss_submarineprob4621"
+  },
+  {
+    "roverprob5142": "abyss_submarineprob5142"
+  },
+  {
+    "roverprob5146": "abyss_submarineprob5146"
+  },
+  {
+    "roverprob5621": "abyss_submarineprob5621"
+  },
+  {
+    "roverprob5624": "abyss_submarineprob5624"
+  },
+  {
+    "roverprob6152": "abyss_submarineprob6152"
+  },
+  {
+    "roverprob6232": "abyss_submarineprob6232"
+  },
+  {
+    "roverprob7126": "abyss_submarineprob7126"
+  },
+  {
+    "roverprob7182": "abyss_submarineprob7182"
+  },
+  {
+    "roverprob7652": "abyss_submarineprob7652"
+  },
+  {
+    "roverprob8271": "abyss_submarineprob8271"
+  },
+  {
+    "roverprob8327": "abyss_submarineprob8327"
+  },
+  {
+    "s": "abyss_s"
+  },
+  {
+    "sample_rock": "abyss_specimen_coral"
+  },
+  {
+    "sample_soil": "abyss_specimen_sediment"
+  },
+  {
+    "Store": "abyss_Store"
+  },
+  {
+    "store": "abyss_cargo-bay"
+  },
+  {
+    "store_of": "abyss_cargo-bay_of"
+  },
+  {
+    "supports": "abyss_supports"
+  },
+  {
+    "t": "abyss_t"
+  },
+  {
+    "take_image": "abyss_scan-anomaly"
+  },
+  {
+    "visible": "abyss_visible"
+  },
+  {
+    "visible_from": "abyss_visible_from"
+  },
+  {
+    "w": "abyss_w"
+  },
+  {
+    "Waypoint": "abyss_Waypoint"
+  },
+  {
+    "waypoint": "abyss_trench"
+  },
+  {
+    "waypoint0": "abyss_trench0"
+  },
+  {
+    "waypoint1": "abyss_trench1"
+  },
+  {
+    "waypoint10": "abyss_trench10"
+  },
+  {
+    "waypoint11": "abyss_trench11"
+  },
+  {
+    "waypoint12": "abyss_trench12"
+  },
+  {
+    "waypoint13": "abyss_trench13"
+  },
+  {
+    "waypoint14": "abyss_trench14"
+  },
+  {
+    "waypoint15": "abyss_trench15"
+  },
+  {
+    "waypoint16": "abyss_trench16"
+  },
+  {
+    "waypoint17": "abyss_trench17"
+  },
+  {
+    "waypoint18": "abyss_trench18"
+  },
+  {
+    "waypoint19": "abyss_trench19"
+  },
+  {
+    "waypoint2": "abyss_trench2"
+  },
+  {
+    "waypoint20": "abyss_trench20"
+  },
+  {
+    "waypoint21": "abyss_trench21"
+  },
+  {
+    "waypoint22": "abyss_trench22"
+  },
+  {
+    "waypoint23": "abyss_trench23"
+  },
+  {
+    "waypoint24": "abyss_trench24"
+  },
+  {
+    "waypoint25": "abyss_trench25"
+  },
+  {
+    "waypoint26": "abyss_trench26"
+  },
+  {
+    "waypoint27": "abyss_trench27"
+  },
+  {
+    "waypoint28": "abyss_trench28"
+  },
+  {
+    "waypoint29": "abyss_trench29"
+  },
+  {
+    "waypoint3": "abyss_trench3"
+  },
+  {
+    "waypoint30": "abyss_trench30"
+  },
+  {
+    "waypoint31": "abyss_trench31"
+  },
+  {
+    "waypoint32": "abyss_trench32"
+  },
+  {
+    "waypoint33": "abyss_trench33"
+  },
+  {
+    "waypoint34": "abyss_trench34"
+  },
+  {
+    "waypoint35": "abyss_trench35"
+  },
+  {
+    "waypoint36": "abyss_trench36"
+  },
+  {
+    "waypoint37": "abyss_trench37"
+  },
+  {
+    "waypoint38": "abyss_trench38"
+  },
+  {
+    "waypoint39": "abyss_trench39"
+  },
+  {
+    "waypoint4": "abyss_trench4"
+  },
+  {
+    "waypoint40": "abyss_trench40"
+  },
+  {
+    "waypoint41": "abyss_trench41"
+  },
+  {
+    "waypoint42": "abyss_trench42"
+  },
+  {
+    "waypoint43": "abyss_trench43"
+  },
+  {
+    "waypoint44": "abyss_trench44"
+  },
+  {
+    "waypoint45": "abyss_trench45"
+  },
+  {
+    "waypoint46": "abyss_trench46"
+  },
+  {
+    "waypoint47": "abyss_trench47"
+  },
+  {
+    "waypoint48": "abyss_trench48"
+  },
+  {
+    "waypoint49": "abyss_trench49"
+  },
+  {
+    "waypoint5": "abyss_trench5"
+  },
+  {
+    "waypoint50": "abyss_trench50"
+  },
+  {
+    "waypoint51": "abyss_trench51"
+  },
+  {
+    "waypoint52": "abyss_trench52"
+  },
+  {
+    "waypoint53": "abyss_trench53"
+  },
+  {
+    "waypoint54": "abyss_trench54"
+  },
+  {
+    "waypoint55": "abyss_trench55"
+  },
+  {
+    "waypoint56": "abyss_trench56"
+  },
+  {
+    "waypoint57": "abyss_trench57"
+  },
+  {
+    "waypoint58": "abyss_trench58"
+  },
+  {
+    "waypoint59": "abyss_trench59"
+  },
+  {
+    "waypoint6": "abyss_trench6"
+  },
+  {
+    "waypoint60": "abyss_trench60"
+  },
+  {
+    "waypoint61": "abyss_trench61"
+  },
+  {
+    "waypoint62": "abyss_trench62"
+  },
+  {
+    "waypoint63": "abyss_trench63"
+  },
+  {
+    "waypoint64": "abyss_trench64"
+  },
+  {
+    "waypoint65": "abyss_trench65"
+  },
+  {
+    "waypoint66": "abyss_trench66"
+  },
+  {
+    "waypoint67": "abyss_trench67"
+  },
+  {
+    "waypoint68": "abyss_trench68"
+  },
+  {
+    "waypoint69": "abyss_trench69"
+  },
+  {
+    "waypoint7": "abyss_trench7"
+  },
+  {
+    "waypoint70": "abyss_trench70"
+  },
+  {
+    "waypoint71": "abyss_trench71"
+  },
+  {
+    "waypoint72": "abyss_trench72"
+  },
+  {
+    "waypoint73": "abyss_trench73"
+  },
+  {
+    "waypoint74": "abyss_trench74"
+  },
+  {
+    "waypoint75": "abyss_trench75"
+  },
+  {
+    "waypoint76": "abyss_trench76"
+  },
+  {
+    "waypoint77": "abyss_trench77"
+  },
+  {
+    "waypoint78": "abyss_trench78"
+  },
+  {
+    "waypoint79": "abyss_trench79"
+  },
+  {
+    "waypoint8": "abyss_trench8"
+  },
+  {
+    "waypoint80": "abyss_trench80"
+  },
+  {
+    "waypoint81": "abyss_trench81"
+  },
+  {
+    "waypoint82": "abyss_trench82"
+  },
+  {
+    "waypoint83": "abyss_trench83"
+  },
+  {
+    "waypoint84": "abyss_trench84"
+  },
+  {
+    "waypoint85": "abyss_trench85"
+  },
+  {
+    "waypoint86": "abyss_trench86"
+  },
+  {
+    "waypoint87": "abyss_trench87"
+  },
+  {
+    "waypoint88": "abyss_trench88"
+  },
+  {
+    "waypoint89": "abyss_trench89"
+  },
+  {
+    "waypoint9": "abyss_trench9"
+  },
+  {
+    "waypoint90": "abyss_trench90"
+  },
+  {
+    "waypoint91": "abyss_trench91"
+  },
+  {
+    "waypoint92": "abyss_trench92"
+  },
+  {
+    "waypoint93": "abyss_trench93"
+  },
+  {
+    "waypoint94": "abyss_trench94"
+  },
+  {
+    "x": "abyss_x"
+  },
+  {
+    "y": "abyss_y"
+  },
+  {
+    "z": "abyss_z"
+  }
+]
