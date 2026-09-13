@@ -14,11 +14,18 @@ FD_PY_PATH="./llm_pddl_planning/src/downward-release-22.06.1/fast-downward.py"
 # Use the Linux build of VAL that we just compiled
 VAL_BIN_PATH="./llm_pddl_planning/val-src/build/linux64/Release/bin/Validate"
 OPENAI_API_KEY="${OPENAI_API_KEY:-}"
-OPENAI_BASE_URL="${OPENAI_BASE_URL:-}"
+OPENAI_BASE_URL="${OPENAI_BASE_URL:-${OPENAI_API_BASE:-https://api.deepseek.com}}"
 OPENAI_TIMEOUT_SECONDS="${OPENAI_TIMEOUT_SECONDS:-500}"
 OPENAI_MAX_RETRIES="${OPENAI_MAX_RETRIES:-0}"
 WANDB_ENTITY="your-wandb-team"
 WANDB_PROJECT="your-wandb-project"
+
+if [[ -z "${OPENAI_API_KEY}" ]]; then
+  echo "Missing OPENAI_API_KEY. Export your DeepSeek key first, for example:"
+  echo "  export OPENAI_API_KEY='your_key_here'"
+  echo "  export OPENAI_BASE_URL='https://api.deepseek.com'"
+  exit 1
+fi
 
 # Ensure the openevolve package is importable
 export PYTHONPATH="${PYTHONPATH}:$(pwd)/openevolve"
@@ -27,7 +34,7 @@ export PYTHONPATH="${PYTHONPATH}:$(pwd)/openevolve"
 WANDB_MODE="disabled"
 export WANDB_MODE 
 
-MODEL_NAME="${MODEL_NAME:-gpt-4.1-mini-2025-04-14}"
+MODEL_NAME="${MODEL_NAME:-deepseek-v4-pro}"
 TIME_LIMIT_SECONDS=3600 # 60 minutes
 
 if [[ -z "${PYTHON_BIN:-}" ]]; then

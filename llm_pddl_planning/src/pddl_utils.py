@@ -277,14 +277,32 @@ class PDDLObj:
 
     def _extract_formula_predicate_names(self, formula):
         predicate_names = set()
+
+        # Equality comparisons are valid PDDL atoms but not user-defined predicates.
+        if formula is None:
+            return predicate_names
+
+        # pddl.logic.predicates.EqualTo (and similar logic predicates) are not domain
+        # predicates; they express builtin comparisons like (= ?x ?y), so they should
+        # not be treated as undeclared user symbols.
+        if (
+            type(formula).__module__.startswith("pddl.logic.predicates")
+            and not isinstance(formula, Predicate)
+        ):
+            return predicate_names
+
         if isinstance(formula, Predicate):
             return {formula.name}
+
         if hasattr(formula, 'operands'):
-            for operand in formula.operands:
+            operands = getattr(formula, 'operands', ())
+            for operand in operands:
                 predicate_names.update(self._extract_formula_predicate_names(operand))
             return predicate_names
+
         if hasattr(formula, 'argument'):
             return self._extract_formula_predicate_names(formula.argument)
+
         logging.warning(f"Could not extract predicate names from formula {formula}.")
         return predicate_names
 
@@ -342,6 +360,34 @@ def get_problem_object_template_mismatches(problem_pddl: str, problem_template_p
     }
 
 
+def _extract_domain_predicate_names(domain_pddl: str) -> set[str]:
+    cleaned = _strip_pddl_comments(domain_pddl)
+    start = cleaned.lower().find('(:predicates')
+    if start < 0:
+        return set()
+
+    depth = 0
+    section_end = None
+    for idx in range(start, len(cleaned)):
+        ch = cleaned[idx]
+        if ch == '(':
+            if depth == 0:
+                section_start = idx
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth == 0:
+                section_end = idx
+                break
+
+    if section_end is None or section_start is None:
+        return set()
+
+    section = cleaned[section_start:section_end + 1]
+    names = re.findall(r"\(\s*([A-Za-z_][A-Za-z0-9_-]*)", section)
+    return {name.lower() for name in names}
+
+
 def get_problem_undeclared_symbol_references(problem_pddl: str, domain_pddl: Optional[str] = None) -> list[str]:
     declared_symbols = set(get_problem_object_names(problem_pddl))
     declared_symbols.update(_extract_typed_section_names(problem_pddl, ':constants'))
@@ -358,7 +404,7 @@ def get_problem_undeclared_symbol_references(problem_pddl: str, domain_pddl: Opt
                 if hasattr(predicate, 'name')
             }
         except Exception:
-            predicate_names = set()
+            predicate_names = _extract_domain_predicate_names(domain_pddl)
 
     symbol_names: set[str] = set()
 
@@ -455,7 +501,7 @@ def _is_known_disjunctive_goal_parser_limitation(exc: Exception) -> bool:
     if exc.__class__.__name__ != 'UnexpectedToken':
         return False
     msg = str(exc).lower()
-    return "domain__name', 'or'" in msg
+    return "domain__name', 'or'" in msg or ("'or'" in msg and "goal" in msg)
 
 
 def _basic_problem_pddl_sanity(problem_pddl: str) -> bool:

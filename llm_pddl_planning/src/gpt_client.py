@@ -31,7 +31,7 @@ def configure_request_timeout_from_env() -> None:
             raise ValueError(f"OPENAI_TIMEOUT_SECONDS must be a float, got {timeout_seconds!r}") from exc
 
         openai_constants.DEFAULT_TIMEOUT = httpx.Timeout(connect=5.0, read=value, write=value, pool=value)
-        openai_base_client.DEFAULT_TIMEOUT = openai_constants.DEFAULT_TIMEOUT
+        openai_base_client.DEFAULT_TIMEOUT = openai_constants.DEFAULT_TIMEOUT  # type: ignore[attr-defined]
 
     max_retries = os.environ.get("OPENAI_MAX_RETRIES")
     if max_retries is not None:
@@ -41,7 +41,7 @@ def configure_request_timeout_from_env() -> None:
             raise ValueError(f"OPENAI_MAX_RETRIES must be an int, got {max_retries!r}") from exc
 
         openai_constants.DEFAULT_MAX_RETRIES = value
-        openai_base_client.DEFAULT_MAX_RETRIES = value
+        openai_base_client.DEFAULT_MAX_RETRIES = value  # type: ignore[attr-defined]
 
 
 configure_request_timeout_from_env()
@@ -71,6 +71,18 @@ class GPTClient:
         'gemma-4-12b-qat',
         'gemma-4-26b-a4b-qat',
     ]
+
+    def _get_effective_base_url(self, config_base_url: Optional[str] = None) -> Optional[str]:
+        raw_base_url = (
+            config_base_url
+            or os.environ.get("OPENAI_BASE_URL")
+            or os.environ.get("OPENAI_API_BASE")
+        )
+        if raw_base_url:
+            return raw_base_url.strip() or None
+        if self.config.model_name in self.DEEPSEEK_MODELS:
+            return "https://api.deepseek.com"
+        return None
     GEMINI_MODELS = [
         'gemini-pro',
         'gemini-1.5-pro',
@@ -78,6 +90,10 @@ class GPTClient:
         'gemini-2.5-flash-preview-09-2025',
         'gemini-3-flash-preview'
     ]
+    DEEPSEEK_MODELS = [
+        'deepseek-v4-pro',
+    ]
+    OPENAI_COMPATIBLE_MODELS = OPENAI_MODELS + DEEPSEEK_MODELS
     PRICE_PER_M = {
         'gpt-3.5-turbo-1106': 1.0,
         'gpt-3.5-turbo-0125': 0.5,
@@ -93,6 +109,7 @@ class GPTClient:
         'gpt-4.1-mini-2025-04-14': 1.6,
         'gemma-4-12b-qat': 0,
         'gemma-4-26b-a4b-qat': 0,
+        'deepseek-v4-pro': 2.27,
     }
     MAX_CALLS = 400
     LOGPROBS_UNSUPPORTED_MODELS = {
@@ -104,9 +121,9 @@ class GPTClient:
 
     def __init__(self, config: GPTConfig) -> None:
         self.config = config
-        base_url = config.base_url or os.environ.get("OPENAI_BASE_URL")
+        base_url = self._get_effective_base_url(config.base_url)
         api_key = config.api_key or os.environ.get("OPENAI_API_KEY")
-        if config.model_name in self.OPENAI_MODELS or base_url:
+        if config.model_name in self.OPENAI_COMPATIBLE_MODELS or base_url:
             timeout_value = float(os.environ.get("OPENAI_TIMEOUT_SECONDS", str(config.timeout)))
             max_retries = int(os.environ.get("OPENAI_MAX_RETRIES", "0" if base_url else str(openai_constants.DEFAULT_MAX_RETRIES)))
             self.client = OpenAI(
@@ -149,11 +166,44 @@ class GPTClient:
 
     def _complete_client_chat(self, messages, temperature, n, max_tokens):
         aux = {}
-        base_url = self.config.base_url or os.environ.get("OPENAI_BASE_URL")
-        is_openai_compatible = self.config.model_name in self.OPENAI_MODELS or bool(base_url)
+        base_url = self._get_effective_base_url(self.config.base_url)
+        is_openai_compatible = self.config.model_name in self.OPENAI_COMPATIBLE_MODELS or bool(base_url)
         if is_openai_compatible:
-            supports_logprobs = self.config.model_name in self.OPENAI_MODELS and self._supports_logprobs(self.config.model_name)
+            supports_logprobs = self.config.model_name in self.OPENAI_COMPATIBLE_MODELS and self._supports_logprobs(self.config.model_name)
             request_temperature = self._normalize_temperature(self.config.model_name, temperature)
+            if self.config.model_name in self.DEEPSEEK_MODELS and n != 1:
+                logging.warning(
+                    "Model %s only supports n=1; issuing %s sequential single-completion requests.",
+                    self.config.model_name,
+                    n,
+                )
+                completion_results = []
+                for _ in range(n):
+                    single_kwargs = {
+                        'model': self.config.model_name,
+                        'messages': messages,
+                        'temperature': request_temperature,
+                        'n': 1,
+                    }
+
+                    completion_results.append(self.openai_completion_with_backoff(**single_kwargs))
+
+                logprob_means: list[Optional[float]] = [None] * n
+                response_messages = []
+                used_input_tokens = 0
+                used_output_tokens = 0
+                for i, completion in enumerate(completion_results):
+                    logprob_obj = completion.choices[0].logprobs if supports_logprobs else None
+                    logprob_list = logprob_obj.content if logprob_obj is not None else None
+                    if logprob_list:
+                        logprob_vals = [lp.logprob for lp in logprob_list]
+                        logprob_means[i] = sum(logprob_vals) / len(logprob_vals)
+                    response_messages.append(completion.choices[0].message.content)
+                    used_input_tokens += completion.usage.prompt_tokens
+                    used_output_tokens += completion.usage.completion_tokens
+                aux['logprob_means'] = logprob_means
+                return response_messages, (used_input_tokens, used_output_tokens), aux
+
             completion_kwargs = {
                 'model': self.config.model_name,
                 'messages': messages,
@@ -197,7 +247,7 @@ class GPTClient:
                 else:
                     raise
 
-            logprob_means = [None] * n
+            logprob_means: list[Optional[float]] = [None] * n
             if supports_logprobs:
                 for i in range(n):
                     logprob_obj = completions.choices[i].logprobs
@@ -263,8 +313,8 @@ class GPTClient:
                 json.dump(chat, f)
 
     def is_openai_model(self):
-        base_url = self.config.base_url or os.environ.get("OPENAI_BASE_URL")
-        return self.config.model_name in self.OPENAI_MODELS or bool(base_url)
+        base_url = self._get_effective_base_url(self.config.base_url)
+        return self.config.model_name in self.OPENAI_COMPATIBLE_MODELS or bool(base_url)
 
     @property
     def used_tokens(self):

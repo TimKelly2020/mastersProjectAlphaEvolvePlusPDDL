@@ -12,7 +12,7 @@ random_seed: 42                       # Random seed for reproducibility (null = 
 # Evolution settings
 diff_based_evolution: true            # Use diff-based evolution (true) or full rewrites (false)
 func_based_evolution: false
-max_code_length: 10000                # Maximum allowed code length in characters
+max_code_length: 20000                # Maximum allowed code length in characters
 
 # Early stopping settings
 early_stopping_patience: null     # Stop after N iterations without improvement (null = disabled)
@@ -24,32 +24,32 @@ llm:
   # Models for evolution
   models:
     # List of available models with their weights
-    - name: "gpt-5-mini-2025-08-07"
+    - name: "deepseek-v4-pro"
       weight: 0.8
-    - name: "gpt-5-mini-2025-08-07"
+    - name: "deepseek-v4-pro"
       weight: 0.2
 
   # Models for LLM feedback
   evaluator_models:
     # List of available models with their weights
-    - name: "gpt-5-mini-2025-08-07"
+    - name: "deepseek-v4-pro"
       weight: 0.8
-    - name: "gpt-5-mini-2025-08-07"
+    - name: "deepseek-v4-pro"
       weight: 0.2
 
   # API configuration
-  api_base: "https://api.openai.com/v1/"  # Base URL for API (change for non-OpenAI models)
-  api_key: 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                   # API key (defaults to OPENAI_API_KEY env variable)
+  api_base: "https://api.deepseek.com"  # OpenAI-compatible DeepSeek endpoint
+  api_key: ${OPENAI_API_KEY}  # API key (defaults to OPENAI_API_KEY env variable)
   # or use ${VAR} syntax to specify which environment variable to read from:
   # api_key: ${GEMINI_API_KEY}        # Reads API key from $GEMINI_API_KEY
 
   # Generation parameters
   temperature: 0.7                    # Temperature for generation (higher = more creative)
   top_p: 0.95                         # Top-p sampling parameter
-  max_tokens: 10000            # Maximum tokens to generate
+  max_tokens: 20000            # Maximum tokens to generate
 
   # Request parameters
-  timeout: 60                         # Timeout for API requests in seconds
+  timeout: 600                         # Timeout for API requests in seconds
   retries: 3                          # Number of retries for failed requests
   retry_delay: 5                      # Delay between retries in seconds
 

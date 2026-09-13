@@ -32,34 +32,59 @@ def _validate_problem_translation_candidate(
     object_mismatches = get_problem_object_template_mismatches(problem_pddl, target_problem_template_pddl)
     if object_mismatches['missing_objects'] or object_mismatches['extra_objects']:
         error_parts.append(
-            "Problem objects do not match the template exactly. "
-            f"Missing objects: {object_mismatches['missing_objects']}. "
-            f"Extra objects: {object_mismatches['extra_objects']}."
+            "Object mismatch: "
+            f"missing={object_mismatches['missing_objects']}; extra={object_mismatches['extra_objects']}"
         )
 
     collisions = get_problem_object_domain_constant_collisions(problem_pddl, target_domain_pddl)
     if collisions:
         error_parts.append(
-            "Problem declares domain constants as objects: "
-            + ", ".join(collisions)
+            "Domain constant misuse: " + ", ".join(collisions)
         )
 
     undeclared_references = get_problem_undeclared_symbol_references(problem_pddl, domain_pddl=target_domain_pddl)
     if undeclared_references:
         error_parts.append(
-            "Problem uses undeclared symbols in :init or :goal: "
-            + ", ".join(undeclared_references)
-            + ". These symbols must appear in the template :objects or the domain constants."
+            "Undeclared symbols: " + ", ".join(undeclared_references)
         )
 
     try:
         validate_problem_pddl(problem_pddl, domain_pddl=target_domain_pddl)
     except Exception as exc:
+        if _is_known_disjunctive_goal_parser_limitation(exc):
+            if _basic_problem_pddl_sanity(problem_pddl):
+                return None if not error_parts else "\n".join(error_parts)
         error_parts.append(f"Problem PDDL failed validation: {exc}")
 
     if error_parts:
         return "\n".join(error_parts)
     return None
+
+
+def _is_known_disjunctive_goal_parser_limitation(exc: Exception) -> bool:
+    if exc.__class__.__name__ != 'UnexpectedToken':
+        return False
+    msg = str(exc).lower()
+    return "domain__name', 'or'" in msg or ("'or'" in msg and "goal" in msg)
+
+
+def _basic_problem_pddl_sanity(problem_pddl: str) -> bool:
+    text = problem_pddl.strip()
+    lower = text.lower()
+    if not lower.startswith('(define'):
+        return False
+    required_sections = ('(:domain', '(:init', '(:goal')
+    if any(section not in lower for section in required_sections):
+        return False
+    depth = 0
+    for ch in text:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
 
 
 def _repair_problem_translation_candidate(

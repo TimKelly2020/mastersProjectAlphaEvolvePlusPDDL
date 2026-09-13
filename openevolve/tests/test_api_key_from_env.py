@@ -6,7 +6,7 @@ import os
 import tempfile
 import unittest
 
-from openevolve.config import Config, LLMModelConfig, _resolve_env_var
+from openevolve.config import Config, LLMModelConfig, _resolve_env_var, load_config
 
 
 class TestEnvVarSubstitution(unittest.TestCase):
@@ -187,6 +187,36 @@ llm:
         self.assertEqual(config.llm.api_key, "llm-level-direct-key")
         self.assertEqual(config.llm.models[0].api_key, self.test_api_key)
         self.assertEqual(config.llm.models[1].api_key, "model-direct-key")
+
+    def test_load_config_prefers_deepseek_base_url_alias(self):
+        """OpenEvolve should honor OPENAI_BASE_URL and default to DeepSeek-compatible settings."""
+        old_api_key = os.environ.get("OPENAI_API_KEY")
+        old_api_base = os.environ.get("OPENAI_API_BASE")
+        old_alias_base = os.environ.get("OPENAI_BASE_URL")
+
+        os.environ["OPENAI_API_KEY"] = "deepseek-test-key"
+        os.environ.pop("OPENAI_API_BASE", None)
+        os.environ["OPENAI_BASE_URL"] = "https://api.deepseek.com"
+
+        try:
+            config = load_config()
+            self.assertEqual(config.llm.api_key, "deepseek-test-key")
+            self.assertEqual(config.llm.api_base, "https://api.deepseek.com")
+        finally:
+            if old_api_key is None:
+                os.environ.pop("OPENAI_API_KEY", None)
+            else:
+                os.environ["OPENAI_API_KEY"] = old_api_key
+
+            if old_api_base is None:
+                os.environ.pop("OPENAI_API_BASE", None)
+            else:
+                os.environ["OPENAI_API_BASE"] = old_api_base
+
+            if old_alias_base is None:
+                os.environ.pop("OPENAI_BASE_URL", None)
+            else:
+                os.environ["OPENAI_BASE_URL"] = old_alias_base
 
 
 if __name__ == "__main__":

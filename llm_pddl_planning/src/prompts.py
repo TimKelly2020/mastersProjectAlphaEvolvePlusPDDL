@@ -299,6 +299,62 @@ PROBLEM_TRANSLATION_BLOCKS_WORLD_OUTPUT = """Problem PDDL:
 )
 ```
 """
+PROBLEM_TRANSLATION_CONSTANTS_OBJECTS_INPUT = """Domain Description:
+```markdown
+The robot moves through a grid with a fixed coordinate system. The world contains a few movable agents and several fixed constants that describe the map and aperture. The domain constants c0 and outA are fixed parts of the environment and are never problem objects. The problem objects are the movable agents and the varying coordinates mentioned in the instance.
+```
+
+Domain PDDL:
+```pddl
+(define (domain robot-grid)
+  (:requirements :typing)
+  (:types agent coord angle)
+  (:constants c0 outC - coord outA - angle)
+  (:predicates
+    (at_robot ?a - agent ?x ?y ?z - coord ?ang - angle)
+    (dyn_at ?x ?y ?z - coord)
+    (supported ?x ?y ?z - coord)
+  )
+)
+```
+
+Problem Description:
+```markdown
+Agent a0 starts at the fixed coordinate c0 and is facing outA. There are also movable agents a1 and a2. The only problem objects are a0, a1, a2, c1, and c2. The fixed coordinates c0 and outA are domain constants and must remain outside (:objects).
+```
+
+Problem PDDL Template:
+```pddl
+(define (problem robot_grid_demo)
+    (:domain robot-grid)
+    (:objects a0 a1 a2 - agent c1 c2 - coord)
+    (:init )
+    (:goal (and ))
+)
+```
+"""
+PROBLEM_TRANSLATION_CONSTANTS_OBJECTS_OUTPUT = """Problem PDDL:
+```pddl
+(define (problem robot_grid_demo)
+  (:domain robot-grid)
+  (:objects a0 a1 a2 - agent c1 c2 - coord)
+  (:init
+    ; c0 and outA are domain constants, not problem objects.
+    (at_robot a0 c0 c1 c0 outA)
+    (dyn_at c1 c1 c0)
+    (supported c1 c1 c0)
+  )
+  (:goal
+    (and
+      (or
+        (dyn_at c1 c1 c0)
+        (dyn_at c1 c2 c0)
+      )
+    )
+  )
+)
+```
+"""
 PROBLEM_TRANSLATION_USER_INPUT_TEMPLATE = """Domain Description:
 {target_domain_nl}
 {maybe_target_domain_pddl}
@@ -309,10 +365,15 @@ Problem Description:
 Problem PDDL Template:
 {target_problem_template_pddl}
 
+Example of the required distinction:
+- Problem objects are the entities that appear in (:objects), such as a0, a1, c1, c2.
+- Domain constants are fixed world symbols declared in the domain header, such as c0 or outA, and they are not repeated in (:objects).
+- A valid problem may use (at_robot a0 c0 c1 c0 outA) while still keeping (:objects) limited to a0, a1, c1, c2.
+
 Critical Validity Constraints:
 - Preserve the object declarations in the template exactly as written. Do not add, remove, or rename objects.
 - Do not invent or drop coordinate objects.
-- Never redeclare any domain constants in (:objects).
+- Never redeclare any domain constant in (:objects).
 - Symbols declared in the domain (:constants) must be used directly in (:init) and (:goal), not listed under (:objects).
 - Do not use any symbol in (:init) or (:goal) unless it appears in the template (:objects) or the domain constants.
 """
@@ -336,9 +397,14 @@ Problem Description:
 Problem PDDL Template:
 {target_problem_template_pddl}
 
+Domain constants:
+{domain_constants_hint}
+
 Critical Repair Rules:
 - Preserve the object declarations in the template exactly as written. Do not add, remove, or rename objects.
 - Do not invent or drop coordinate objects.
+- Never redeclare any domain constant in (:objects).
+- Symbols declared in the domain (:constants) must be used directly in (:init) and (:goal), not listed under (:objects).
 - Do not use any symbol in (:init) or (:goal) unless it appears in the template (:objects) or the domain constants.
 - Return only corrected PDDL, with no explanation.
 """
@@ -359,6 +425,8 @@ def get_problem_translation_messages(
          'content': 'Given a natural language description of a planning problem in PDDL format, your task is to generate a complete PDDL problem instance that is equivalent to its natural language description and is thorough and complete.'},
         {'role': 'assistant',
          'content': 'Sure, please provide the natural language description of the planning problem, and I will help you generate the corresponding PDDL problem instance.'},
+        {'role': 'user', 'content': PROBLEM_TRANSLATION_CONSTANTS_OBJECTS_INPUT},
+        {'role': 'assistant', 'content': PROBLEM_TRANSLATION_CONSTANTS_OBJECTS_OUTPUT},
         {'role': 'user', 'content': PROBLEM_TRANSLATION_BLOCKS_WORLD_INPUT.format(
             blocks_world_domain_nl_wrapped=BLOCKS_WORLD_DOMAIN_NL_WRAPPED,
             maybe_context_domain_pddl=maybe_context_domain_pddl

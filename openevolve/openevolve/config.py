@@ -93,7 +93,7 @@ class LLMConfig(LLMModelConfig):
     """Configuration for LLM models"""
 
     # API configuration
-    api_base: str = "https://api.openai.com/v1"
+    api_base: str = "https://api.deepseek.com"
 
     # Generation parameters
     system_message: Optional[str] = "system_message"
@@ -502,9 +502,14 @@ def load_config(config_path: Optional[Union[str, Path]] = None) -> Config:
     else:
         config = Config()
 
-        # Use environment variables if available
+        # Use environment variables if available. OpenAI-compatible providers such as
+        # DeepSeek commonly expose either OPENAI_BASE_URL or OPENAI_API_BASE.
         api_key = os.environ.get("OPENAI_API_KEY")
-        api_base = os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1")
+        api_base = (
+            os.environ.get("OPENAI_BASE_URL")
+            or os.environ.get("OPENAI_API_BASE")
+            or "https://api.deepseek.com"
+        )
 
         config.llm.update_model_params({"api_key": api_key, "api_base": api_base})
 

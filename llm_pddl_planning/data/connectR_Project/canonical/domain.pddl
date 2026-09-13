@@ -1,5 +1,5 @@
 (define (domain agent_canonical)
-	 (:requirements :typing)
+	 (:requirements :typing :equality :disjunctive-preconditions)
 	 (:types coord - object angle - object countable - object agent - object)
 	 (:constants ang0 ang90 ang450 outA - angle 
  c0 outC - coord)
