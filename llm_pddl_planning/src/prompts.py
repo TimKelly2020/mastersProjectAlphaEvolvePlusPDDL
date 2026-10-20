@@ -21,6 +21,8 @@ add_or_update_constants(constants: List[str])
 modify_action(action_name: str, new_preconditions: List[str], new_effects: List[str])
 ```
 
+PDDL predicate arguments must be written as separate tokens inside the atom, for example `(dyn_at ?x ?y ?z)`. Never wrap the arguments in another pair of parentheses, such as `(dyn_at (?x ?y ?z))`. When building atoms with Python helpers, return the argument string without parentheses (for example, `f"{{x}} {{y}} {{z}}"`) and let the predicate formatter add the atom parentheses.
+
 An example of above functions applied to an example PDDL domain template is as follows:
 
 {context_shot_example}
@@ -57,6 +59,8 @@ add_or_update_predicates(predicates: List[str])
 add_or_update_constants(constants: List[str])
 modify_action(action_name: str, new_preconditions: List[str], new_effects: List[str])
 ```
+
+PDDL predicate arguments must be written as separate tokens inside the atom, for example `(dyn_at ?x ?y ?z)`. Never wrap the arguments in another pair of parentheses, such as `(dyn_at (?x ?y ?z))`. When building atoms with Python helpers, return the argument string without parentheses (for example, `f"{{x}} {{y}} {{z}}"`) and let the predicate formatter add the atom parentheses.
 
 The start ```python and end ``` marks are critical to detecting the content as code and parsing it correctly, so you must always use them when providing code. 
 All python code you generate must be wrapped in ONE ```python...``` block as above.
@@ -223,6 +227,8 @@ add_or_update_predicates(predicates: List[str])
 add_or_update_constants(constants: List[str])
 modify_action(action_name: str, new_preconditions: List[str], new_effects: List[str])
 ```
+
+PDDL predicate arguments must be written as separate tokens inside the atom, for example `(dyn_at ?x ?y ?z)`. Never wrap the arguments in another pair of parentheses, such as `(dyn_at (?x ?y ?z))`. When building atoms with Python helpers, return the argument string without parentheses (for example, `f"{{x}} {{y}} {{z}}"`) and let the predicate formatter add the atom parentheses.
 
 An example of above functions is as follows:
 

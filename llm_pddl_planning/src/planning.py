@@ -52,21 +52,28 @@ modify_action(action_name: str, new_preconditions: List[str], new_effects: List[
 """
 
 # Async operation defaults
-DEFAULT_ASYNC_TIMEOUT_S = 600.0  # 10 minutes
+DEFAULT_ASYNC_TIMEOUT_S = 1800.0  # 30 minutes
 DEFAULT_ASYNC_RETRIES = 2
 
 
 async def run_with_timeout_and_retry(
-    coro,
+    coro_or_factory,
     operation_name: str,
     timeout_s: float = DEFAULT_ASYNC_TIMEOUT_S,
     retries: int = DEFAULT_ASYNC_RETRIES
 ):
-    """Run an async operation with timeout and retry logic."""
+    """Run an async operation with timeout and retry logic.
+
+    Accepts either a coroutine or a zero-argument callable returning a fresh
+    coroutine. A factory is required when retries > 1, because a coroutine
+    that has already been awaited (e.g. cancelled by a timeout) cannot be
+    awaited again (RuntimeError: cannot reuse already awaited coroutine).
+    """
     last_error: Exception = Exception(f"Unexpected: no error in retries for {operation_name}")
     
     for attempt in range(1, retries + 1):
         try:
+            coro = coro_or_factory() if callable(coro_or_factory) else coro_or_factory
             return await asyncio.wait_for(coro, timeout=timeout_s)
         except asyncio.TimeoutError as e:
             last_error = e
@@ -224,13 +231,13 @@ def greedy_search(
     """Synchronous wrapper for greedy_search_async."""
     best_rating, best_generated_pddl, best_conv_id, steps_taken = asyncio.run(
         run_with_timeout_and_retry(
-            greedy_search_async(
+            lambda: greedy_search_async(
                 turns, time_limit_seconds, start_time, conv_id, user_input,
                 gpt_client, planning_evaluator, pddl_obj, planning_strategy,
                 best_rating, target_domain_template_pddl
             ),
             operation_name="greedy_search",
-            timeout_s=time_limit_seconds if time_limit_seconds is not None else 300,
+            timeout_s=time_limit_seconds if time_limit_seconds is not None else 900,
             retries=1
         )
     )              
@@ -253,7 +260,20 @@ def make_evolve_config(
     config_data['prompt']['target_domain_template_pddl'] = target_domain_template_pddl
     config_data['func_based_evolution'] = True
     config_data['diff_based_evolution'] = False
+    config_data['log_level'] = 'WARNING'
     config_data['max_iterations'] = turns * best_of_n
+    # Fewer parallel evaluations: each evaluation spawns FD planner subprocesses
+    # plus up to 10 random-walk workers, so 4 in parallel multiplies CPU/memory
+    # pressure when candidates are pathological.
+    config_data['evaluator']['parallel_evaluations'] = 2
+    # The inner evaluation (rate_domain) has its own timeout/retry budget
+    # (DEFAULT_ASYNC_TIMEOUT_S per attempt, DEFAULT_ASYNC_RETRIES attempts).
+    # Give the OpenEvolve evaluator a timeout that exceeds that budget, so it
+    # does not abandon the evaluation while the inner logic is still running
+    # (the sync evaluator runs in a worker thread and cannot be cancelled).
+    config_data['evaluator']['timeout'] = int(
+        DEFAULT_ASYNC_TIMEOUT_S * DEFAULT_ASYNC_RETRIES + 60
+    )
     config_data['llm']['models'] = [
         {"name": gpt_client.config.model_name, "weight": 1.0}
     ]
@@ -301,7 +321,7 @@ def evolution_search(
         try:
             planning_evaluation = asyncio.run(
                 run_with_timeout_and_retry(
-                    planning_evaluator.rate_domain(pddl_obj),
+                    lambda: planning_evaluator.rate_domain(pddl_obj),
                     operation_name="evolution_evaluator",
                     timeout_s=DEFAULT_ASYNC_TIMEOUT_S
                 )
@@ -496,7 +516,7 @@ async def evaluate_all_tasks_random_walk_async(
         )
         try:
             _, t_to_gen_frac, gen_to_t_frac = await run_with_timeout_and_retry(
-                task_evaluator.evaluate_generated_domain_with_random_walks(target_gen_domain_pddl),
+                lambda: task_evaluator.evaluate_generated_domain_with_random_walks(target_gen_domain_pddl),
                 operation_name=f"evaluate_all_tasks_random_walk_task_{idx}",
                 timeout_s=DEFAULT_ASYNC_TIMEOUT_S * 2  # Longer timeout for full evaluation
             )

@@ -41,7 +41,7 @@ _CONFIG = config_flags.DEFINE_config_dict(
         ),
         env_args=dict(
             fd_py_path='/path/to/downward/fast-downward.py',
-            fd_search_time_limit=300,
+            fd_search_time_limit=180,
             val_bin_path='/path/to/VAL/build/linux64/Release/bin/Validate',
         ),
         planning_strategy_args=dict(
@@ -75,15 +75,35 @@ _CONFIG = config_flags.DEFINE_config_dict(
 
 
 def run(cfg):
-    logging.getLogger().handlers.clear()
-    coloredlogs.install(level="INFO")
+    run_exp_dir = os.path.join(cfg.exp_path, f"{cfg.log_prefix}/seed_{cfg.seed}")
+    os.makedirs(run_exp_dir, exist_ok=True)
+
+    # Initialize root logger
+    root_logger = logging.getLogger()
+    root_logger.handlers.clear()
+    root_logger.setLevel(logging.INFO)
+
+    # Record full run in the experiment folder (INFO and above)
+    log_path = os.path.join(run_exp_dir, "run.log")
+    file_handler = logging.FileHandler(log_path, mode='a')
+    file_handler.setLevel(logging.INFO)
+    file_formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+    file_handler.setFormatter(file_formatter)
+    root_logger.addHandler(file_handler)
+
+    # Set console stream handler to WARNING to keep the terminal focused
+    coloredlogs.install(level="WARNING", logger=root_logger)
+
+    # Stop HTTP request logging flood from third-party libraries
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
+    logging.getLogger("openai").setLevel(logging.WARNING)
+
     logging.info(f"Running with config: {cfg.to_dict()}")
     logging.info(f"Domain: {cfg.target_domain_name}, Seed: {cfg.seed}")
     assert cfg.context_domain_name == 'blocksworld', "Context domain must be blocksworld"
     assert cfg.context_domain_name != cfg.target_domain_name, "Context and target domains must be different."
     _seed_all(cfg.seed)
-    run_exp_dir = os.path.join(cfg.exp_path, f"{cfg.log_prefix}/seed_{cfg.seed}")
-    os.makedirs(run_exp_dir, exist_ok=True)
     summary_log_path = os.path.join(run_exp_dir, "summary_logs.json")
     if os.path.exists(summary_log_path):
         logging.warning(
@@ -94,7 +114,7 @@ def run(cfg):
 
     gpt_client = GPTClient(GPTConfig(**cfg.gpt_args))
     context_domain = Domain(os.path.join(cfg.data_path, 'domains'), cfg.context_domain_name)
-    target_data_root = os.path.join(cfg.data_path, 'connectR_Project') if cfg.target_domain_name == 'canonical' else os.path.join(cfg.data_path, 'ood_domains')
+    target_data_root = os.path.join(cfg.data_path, 'connectR_Project') if cfg.target_domain_name == 'canonical_countable' else os.path.join(cfg.data_path, 'ood_domains')
     target_domain = Domain(target_data_root, cfg.target_domain_name)
     pddl_env = PDDLEnv(**cfg.env_args)
     planning_strategy = PlanningStrategy(**cfg.planning_strategy_args)
@@ -205,8 +225,13 @@ def main(_):
 def get_file_logger(log_path):
     logger = logging.getLogger()
     logger.setLevel(logging.INFO)
-    fh = logging.FileHandler(log_path)
+    target_path = os.path.abspath(log_path)
+    for handler in logger.handlers:
+        if isinstance(handler, logging.FileHandler) and getattr(handler, 'baseFilename', None) == target_path:
+            return logger
+    fh = logging.FileHandler(log_path, mode='a')
     fh.setLevel(logging.INFO)
+    fh.setFormatter(logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s"))
     logger.addHandler(fh)
     return logger 
 

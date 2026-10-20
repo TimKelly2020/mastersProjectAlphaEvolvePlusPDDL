@@ -207,6 +207,7 @@ class OpenEvolve:
 
         # Add console handler
         console_handler = logging.StreamHandler()
+        console_handler.setLevel(getattr(logging, self.config.log_level))
         console_handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
         root_logger.addHandler(console_handler)
 

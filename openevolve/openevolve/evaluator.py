@@ -262,7 +262,7 @@ class Evaluator:
                         "error_type": "timeout",
                     }
 
-                return {"error": 0.0, "timeout": True}
+                return {"combined_score": 0.0, "error": 0.0, "timeout": True}
 
             except Exception as e:
                 last_exception = e

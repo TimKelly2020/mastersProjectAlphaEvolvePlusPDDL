@@ -21,6 +21,10 @@ from openevolve.llm.base import LLMInterface
 logger = logging.getLogger(__name__)
 
 
+class LLMResponseTruncatedError(Exception):
+    """Raised when the API truncates the response (finish_reason == 'length')."""
+
+
 def _iso_now() -> str:
     return datetime.now(tz=timezone.utc).isoformat()
 
@@ -199,6 +203,9 @@ class OpenAILLM(LLMInterface):
                 else:
                     logger.error(f"All {retries + 1} attempts failed with timeout")
                     raise
+            except LLMResponseTruncatedError:
+                # Retrying the same request will just truncate again; fail fast
+                raise
             except Exception as e:
                 if attempt < retries:
                     logger.warning(
@@ -223,7 +230,27 @@ class OpenAILLM(LLMInterface):
         logger = logging.getLogger(__name__)
         logger.debug(f"API parameters: {params}")
         logger.debug(f"API response: {response.choices[0].message.content}")
-        return response.choices[0].message.content
+
+        choice = response.choices[0]
+        finish_reason = getattr(choice, "finish_reason", None)
+        content = choice.message.content or ""
+        if finish_reason == "length":
+            usage = getattr(response, "usage", None)
+            completion_tokens = getattr(usage, "completion_tokens", "unknown")
+            requested = params.get("max_tokens", params.get("max_completion_tokens"))
+            logger.warning(
+                f"LLM response truncated by output token limit "
+                f"(finish_reason='length', max_tokens={requested}, "
+                f"completion_tokens={completion_tokens}, returned {len(content)} chars). "
+                f"Increase max_tokens or prompt the model for more compact code "
+                f"(e.g. helper functions and loops instead of repeated blocks)."
+            )
+            raise LLMResponseTruncatedError(
+                f"LLM response truncated by output token limit after {len(content)} chars "
+                f"(finish_reason='length'). The generated program is incomplete and "
+                f"will not parse; ask the model for a more compact solution."
+            )
+        return content
 
     async def _manual_wait_for_answer(
         self, params: Dict[str, Any], timeout: Optional[Union[int, float]]

@@ -54,7 +54,7 @@ class GPTConfig:
     max_tokens: int = 10000
     frequency_penalty: float = 0.0
     presence_penalty: float = 0.0
-    timeout: int = 60
+    timeout: int = 180
     base_url: str = ''
 
 

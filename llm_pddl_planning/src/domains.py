@@ -9,7 +9,7 @@ import os
 import numpy as np
 
 from pddl_utils import get_problem_pddl_empty_goal, extract_atom_arguments
-from utils import postprocess, safe_function_execute
+from utils import postprocess, safe_function_execute, get_function_from_code
 import subprocess
 from utils import get_random_temp_file_name, read_and_remove_file, as_file
 import logging
@@ -118,30 +118,59 @@ class PDDLEnv:
         self.val_bin_path = val_bin_path
         self.fd_alias = fd_alias
 
+    def _planner_timeout_message(self, seconds: int, stuck_in_translation: bool) -> str:
+        phase = (
+            "during the translation/grounding phase, before search even began. This means the grounding of your "
+            "domain explodes combinatorially"
+            if stuck_in_translation
+            else "during the search phase. This usually means the domain creates an extremely large or intractable search space"
+        )
+        return (
+            f"The planner timed out after {seconds} seconds on your generated domain, {phase} - "
+            "for example predicates or actions with many object parameters that ground into a huge number of "
+            "facts/actions, or goals that are unreachable given the action preconditions and effects. "
+            "Simplify the domain: reduce the number of parameters per predicate/action, avoid unconstrained "
+            "object-typed parameters, and make sure the goal is actually reachable with the actions you defined."
+        )
+
     def search_plan(self, domain_pddl: str, problem_pddl: str):
         domain_pddl_path = as_file(domain_pddl)
         problem_pddl_path = as_file(problem_pddl)
         temp_plan_path = get_random_temp_file_name()
         temp_sas_path = get_random_temp_file_name()
-        output = subprocess.run(
-            [
-                "python3",
-                self.fd_py_path,
-                "--alias",
-                self.fd_alias,
-                "--search-time-limit",
-                f"{self.fd_search_time_limit}",
-                "--plan-file",
-                temp_plan_path,
-                "--sas-file",
-                temp_sas_path,
-                domain_pddl_path,
-                problem_pddl_path
-            ],
-            capture_output=True,
-            text=True,
-            universal_newlines=True,
-        )
+        # Hard wall-clock cap on the whole FD pipeline. The built-in
+        # --search-time-limit only covers the search component; a pathological
+        # generated domain can hang in the translator indefinitely, so enforce
+        # a process-level timeout as well (translation gets up to 2x the search
+        # budget, which is generous for any sane domain).
+        subprocess_timeout = 3 * self.fd_search_time_limit
+        try:
+            output = subprocess.run(
+                [
+                    "python3",
+                    self.fd_py_path,
+                    "--alias",
+                    self.fd_alias,
+                    "--search-time-limit",
+                    f"{self.fd_search_time_limit}",
+                    "--overall-memory-limit",
+                    "6G",
+                    "--plan-file",
+                    temp_plan_path,
+                    "--sas-file",
+                    temp_sas_path,
+                    domain_pddl_path,
+                    problem_pddl_path
+                ],
+                capture_output=True,
+                text=True,
+                universal_newlines=True,
+                timeout=subprocess_timeout,
+            )
+        except subprocess.TimeoutExpired:
+            read_and_remove_file(domain_pddl_path)
+            read_and_remove_file(problem_pddl_path)
+            return None, True, self._planner_timeout_message(subprocess_timeout, stuck_in_translation=True)
 
         search_output = output.stdout
         search_error = output.stderr
@@ -153,7 +182,7 @@ class PDDLEnv:
         elif "Search stopped without finding a solution." in search_output:
             return None, True, "Generated PDDL domain is valid, but plan search stopped without finding a solution."
         elif "Time limit has been reached." in search_output:
-            return None, True, "Generated PDDL domain is valid, but search Time limit has been reached."
+            return None, True, self._planner_timeout_message(self.fd_search_time_limit, stuck_in_translation=False)
         else:
             return None, False, search_error
 
@@ -179,20 +208,33 @@ class PDDLEnv:
         return is_valid, val_message
 
     def get_random_walk_plan(
-            self, domain_pddl: str, problem_pddl: str, predicate_descriptor_fn, max_steps: int
+            self, domain_pddl: str, problem_pddl: str, predicate_descriptor_py, max_steps: int
     ):
         seed = np.random.randint(2 ** 32 - 1)
-        while True:
-            func_result = safe_function_execute(
-                self._get_random_walk_plan, domain_pddl, problem_pddl, predicate_descriptor_fn, max_steps, seed
-            )
+        last_error = None
+        for _ in range(3):
+            try:
+                func_result = safe_function_execute(
+                    self._get_random_walk_plan, domain_pddl, problem_pddl, predicate_descriptor_py, max_steps, seed
+                )
+            except Exception as e:
+                last_error = e
+                func_result = None
             if func_result is not None:
                 plan, state_descs = func_result
                 return plan, state_descs
+        raise TimeoutError(
+            f"get_random_walk_plan failed after 3 attempts. Last error: {last_error}"
+        )
 
     def _get_random_walk_plan(
-            self, domain_pddl: str, problem_pddl: str, predicate_descriptor_fn, max_steps: int, seed
+            self, domain_pddl: str, problem_pddl: str, predicate_descriptor_py, max_steps: int, seed
     ):
+        # Rebuild the exec'd descriptor function inside this spawned process.
+        predicate_descriptor_fn = (
+            get_function_from_code(predicate_descriptor_py, 'describe_predicate')
+            if predicate_descriptor_py is not None else None
+        )
         rng = np.random.default_rng(seed)
         problem_pddl = get_problem_pddl_empty_goal(problem_pddl)
         lib = fast_downward.load_lib()
@@ -218,18 +260,31 @@ class PDDLEnv:
 
     def get_plan_execution_feedback(
             self, domain_pddl: str, problem_pddl: str, plan: List[str], state_descs,
-            predicate_descriptor_fn
+            predicate_descriptor_py
     ):
-        while True:
-            feedback = safe_function_execute(
-                self._get_plan_execution_feedback, domain_pddl, problem_pddl, plan, state_descs, predicate_descriptor_fn
-            )
+        last_error = None
+        for _ in range(3):
+            try:
+                feedback = safe_function_execute(
+                    self._get_plan_execution_feedback, domain_pddl, problem_pddl, plan, state_descs, predicate_descriptor_py
+                )
+            except Exception as e:
+                last_error = e
+                feedback = None
             if feedback is not None:
                 return feedback
+        raise TimeoutError(
+            f"get_plan_execution_feedback failed after 3 attempts. Last error: {last_error}"
+        )
 
     def _get_plan_execution_feedback(
-            self, domain_pddl: str, problem_pddl: str, plan: List[str], state_descs: List[str], predicate_descriptor_fn
+            self, domain_pddl: str, problem_pddl: str, plan: List[str], state_descs: List[str], predicate_descriptor_py
     ):
+        # Rebuild the exec'd descriptor function inside this spawned process.
+        predicate_descriptor_fn = (
+            get_function_from_code(predicate_descriptor_py, 'describe_predicate')
+            if predicate_descriptor_py is not None else None
+        )
         assert state_descs is not None or predicate_descriptor_fn is not None, "Either state_descs or predicate_descriptor_fn must be provided."
         problem_pddl = get_problem_pddl_empty_goal(problem_pddl)
         lib = fast_downward.load_lib()

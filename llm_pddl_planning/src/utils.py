@@ -81,25 +81,51 @@ def extract_code(text, lang):
     return extract_raw_code(text, lang=lang)
 
 
-def safe_function_execute(func, *args):
-    def _exec_func(q, f, *ar):
-        res = f(*ar)
-        q.put(res)
+def _exec_func(q, f, mem_limit_bytes, *ar):
+    """Module-level worker entry point (must be importable for 'spawn'/'forkserver')."""
+    if mem_limit_bytes is not None:
+        # Cap the worker's address space so a pathological translation (e.g. an
+        # LLM-generated domain whose grounding explodes) raises MemoryError
+        # instead of consuming all RAM and taking down the whole VM.
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (mem_limit_bytes, mem_limit_bytes))
+    res = f(*ar)
+    q.put(res)
 
-    # execute func, return the result. In case of exception, return None
-    # create a new process for it
-    queue = multiprocessing.Queue()
-    process = multiprocessing.Process(target=_exec_func, args=(queue, func, *args))
+
+def safe_function_execute(func, *args, timeout=270, mem_limit_gb=2):
+    # Use "forkserver": this process is multi-threaded (asyncio event loop +
+    # worker threads), and fork() copies only the calling thread, so a forked
+    # child can deadlock on locks inherited from other threads (glibc malloc
+    # arena, import lock, logging). "spawn" is safe but pays full interpreter
+    # startup (~3-10s) per call, which made the 100-walk evaluation exceed its
+    # time budget. The fork server is started once as a clean single-threaded
+    # process, and each worker is forked from it: no inherited locks, near-fork
+    # speed. Note: forkserver requires func and args to be picklable.
+    ctx = multiprocessing.get_context("forkserver")
+    queue = ctx.Queue()
+    mem_limit_bytes = int(mem_limit_gb * (1024 ** 3)) if mem_limit_gb is not None else None
+    process = ctx.Process(target=_exec_func, args=(queue, func, mem_limit_bytes, *args))
     process.start()
-    # Wait for the process to finish
-    process.join()
 
-    # Retrieve the result from the queue
+    # Read from the queue BEFORE joining. If the child's result is larger than
+    # the OS pipe buffer, the child cannot exit until the parent reads, so a
+    # join()-first pattern can deadlock. The timeout also guarantees we never
+    # wait forever for a hung child.
     try:
-        result = queue.get(timeout=1.0)
-    except Exception as e:
-        logging.warning(f"Exception while executing the function {func}.")
+        result = queue.get(timeout=timeout)
+    except Exception:
+        logging.warning(
+            f"Function {getattr(func, '__name__', func)} did not return within {timeout}s; killing worker process."
+        )
         result = None
+        if process.is_alive():
+            process.kill()
+    # Reap the child; kill if it somehow survived.
+    process.join(timeout=5)
+    if process.is_alive():
+        process.kill()
+        process.join()
     return result
 
 

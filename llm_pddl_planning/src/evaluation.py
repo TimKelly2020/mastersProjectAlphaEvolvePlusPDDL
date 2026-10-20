@@ -17,7 +17,7 @@ from tqdm import tqdm
 from domains import PDDLEnv
 import error_messages
 from pddl_utils import PDDLObj, get_problem_object_domain_constant_collisions
-from utils import extract_code, get_function_from_code, harmonic_mean, careful_extract
+from utils import extract_code, harmonic_mean, careful_extract
 
 
 class PlanRatings:
@@ -51,13 +51,17 @@ class PlanningEvaluator:
         self.target_problem_pddl = target_problem_pddl
         self.target_gen_problem_pddl = target_gen_problem_pddl
         self.exp_flags = exp_flags
-        self.predicate_descriptor_fn = get_function_from_code(predicate_descriptor_py, 'describe_predicate')
-        self.random_walk_batch_size = self._get_int_flag('random_walk_batch_size', 10)
-        self.random_walk_task_timeout_s = self._get_float_flag('random_walk_task_timeout_s', 120.0)
-        self.random_walk_batch_timeout_s = self._get_float_flag('random_walk_batch_timeout_s', 600.0)
+        # Keep the descriptor source code (not the exec'd function) so it stays
+        # picklable and can be rebuilt inside spawned worker processes.
+        self.predicate_descriptor_py = predicate_descriptor_py
+        self.random_walk_batch_size = self._get_int_flag('random_walk_batch_size', 5)
+        self.random_walk_task_timeout_s = self._get_float_flag('random_walk_task_timeout_s', 270.0)
+        self.random_walk_batch_timeout_s = self._get_float_flag('random_walk_batch_timeout_s', 1800.0)
         self.random_walk_heartbeat_s = self._get_float_flag('random_walk_heartbeat_s', 30.0)
         self.random_walk_debug = self._get_bool_flag('random_walk_debug', False)
-        self.random_walk_task_retries = self._get_int_flag('random_walk_task_retries', 2)
+        # A walk that times out once indicates a pathological domain that will not
+        # recover on retry, so a single attempt is enough.
+        self.random_walk_task_retries = self._get_int_flag('random_walk_task_retries', 1)
 
     def _get_int_flag(self, key: str, default: int) -> int:
         value: Any = self.exp_flags.get(key, default)
@@ -85,14 +89,19 @@ class PlanningEvaluator:
         if self.random_walk_debug:
             logging.info(msg)
 
-    async def _run_to_thread_with_timeout(self, fn, *args, walk_idx: int, step_name: str, **kwargs):
-        """Run a blocking function with per-attempt timeout and retry logic."""
+    async def _run_to_thread_with_timeout(self, fn, *args, walk_idx: int, step_name: str, worker_timeout_s=None, **kwargs):
+        """Run a blocking function with per-attempt timeout and retry logic.
+
+        worker_timeout_s overrides self.random_walk_task_timeout_s for this call
+        (used to make feedback extraction on pathological domains fail faster).
+        """
+        timeout_s = worker_timeout_s if worker_timeout_s is not None else self.random_walk_task_timeout_s
         last_error: Exception = Exception(f"Unexpected: no error in retries for walk {walk_idx}")
         for attempt in range(1, self.random_walk_task_retries + 1):
             try:
                 return await asyncio.wait_for(
                     asyncio.to_thread(fn, *args, **kwargs),
-                    timeout=self.random_walk_task_timeout_s,
+                    timeout=timeout_s,
                 )
             except asyncio.TimeoutError as e:
                 last_error = e
@@ -102,7 +111,7 @@ class PlanningEvaluator:
                     step_name,
                     attempt,
                     self.random_walk_task_retries,
-                    self.random_walk_task_timeout_s,
+                    timeout_s,
                 )
                 # Small delay before retry to avoid immediate re-timeout
                 if attempt < self.random_walk_task_retries:
@@ -220,7 +229,22 @@ class PlanningEvaluator:
         aux['all_plans'].append(self.env.plan_to_str(gen_plan))
         if gen_plan is None:
             if is_domain_valid and rw_feedback:
-                return False, await self._get_random_walk_feedback(domain_gen_pddl), aux
+                # Feedback extraction on a domain the planner could not solve is
+                # prone to hanging (pathological grounding), so run it with shorter
+                # worker timeouts and bail out after a single failed batch, falling
+                # back to the planner's message if we can't extract a counterexample.
+                try:
+                    return False, await self._get_random_walk_feedback(
+                        domain_gen_pddl,
+                        worker_timeout_s=180.0,
+                        max_consecutive_batch_failures=1,
+                    ), aux
+                except Exception as feedback_error:
+                    logging.warning(
+                        "Random-walk feedback extraction failed (%s); falling back to planner error message.",
+                        feedback_error,
+                    )
+                    return False, error_msg, aux
             else:
                 logging.info("Issue with generating a plan." + error_msg)
                 return False, error_msg, aux
@@ -235,7 +259,7 @@ class PlanningEvaluator:
             aux['gen_domain_pddl'] = domain_gen_pddl
         return is_plan_valid, None, aux
 
-    async def _get_random_walk_feedback_async(self, domain_gen_pddl: str, i: int, max_steps: int):
+    async def _get_random_walk_feedback_async(self, domain_gen_pddl: str, i: int, max_steps: int, worker_timeout_s=None):
         """Helper method to process a single random walk iteration asynchronously."""
         target_to_gen_turn = self._is_target_to_gen_turn(i)
         self._log_random_walk_debug(
@@ -248,10 +272,11 @@ class PlanningEvaluator:
                     self.env.get_random_walk_plan,
                     self.target_domain_pddl,
                     self.target_problem_pddl,
-                    predicate_descriptor_fn=self.predicate_descriptor_fn,
+                    predicate_descriptor_py=self.predicate_descriptor_py,
                     max_steps=max_steps,
                     walk_idx=i,
                     step_name='target_to_gen.get_random_walk_plan',
+                    worker_timeout_s=worker_timeout_s,
                 )
                 is_executable, exec_feedback = await self._run_to_thread_with_timeout(
                     self.env.get_plan_execution_feedback,
@@ -259,9 +284,10 @@ class PlanningEvaluator:
                     self.target_gen_problem_pddl,
                     random_walk_plan,
                     state_descs,
-                    predicate_descriptor_fn=None,
+                    predicate_descriptor_py=None,
                     walk_idx=i,
                     step_name='target_to_gen.get_plan_execution_feedback',
+                    worker_timeout_s=worker_timeout_s,
                 )
                 error_prefix = error_messages.RANDOM_WALK_TARGET_TO_GEN_DESC
             else:
@@ -269,10 +295,11 @@ class PlanningEvaluator:
                     self.env.get_random_walk_plan,
                     domain_gen_pddl,
                     self.target_gen_problem_pddl,
-                    predicate_descriptor_fn=None,
+                    predicate_descriptor_py=None,
                     max_steps=max_steps,
                     walk_idx=i,
                     step_name='gen_to_target.get_random_walk_plan',
+                    worker_timeout_s=worker_timeout_s,
                 )
                 if len(random_walk_plan) == 0:
                     exec_feedback = error_messages.NO_EXECUTABLE_INITIAL_ACTION
@@ -284,9 +311,10 @@ class PlanningEvaluator:
                     self.target_problem_pddl,
                     random_walk_plan,
                     state_descs=None,
-                    predicate_descriptor_fn=self.predicate_descriptor_fn,
+                    predicate_descriptor_py=self.predicate_descriptor_py,
                     walk_idx=i,
                     step_name='gen_to_target.get_plan_execution_feedback',
+                    worker_timeout_s=worker_timeout_s,
                 )
                 error_prefix = error_messages.RANDOM_WALK_GEN_TO_TARGET_DESC
 
@@ -302,10 +330,11 @@ class PlanningEvaluator:
             )
             raise
 
-    async def _get_random_walk_feedback(self, domain_gen_pddl: str):
+    async def _get_random_walk_feedback(self, domain_gen_pddl: str, worker_timeout_s=None, max_consecutive_batch_failures: int = 3):
         max_steps = 5
         max_random_walk_tries = 100
         batch_size = self.random_walk_batch_size
+        consecutive_batch_failures = 0
 
         # Create tasks in batches and run them sequentially
         results = []
@@ -324,7 +353,7 @@ class PlanningEvaluator:
                 tasks = [
                     asyncio.create_task(
                         self._get_random_walk_feedback_async(
-                            domain_gen_pddl, i, max_steps + ((i - 1) // 5) * 2
+                            domain_gen_pddl, i, max_steps + ((i - 1) // 5) * 2, worker_timeout_s=worker_timeout_s
                         )
                     )
                     for i in range(batch_start, batch_end)
@@ -335,14 +364,22 @@ class PlanningEvaluator:
                         timeout=self.random_walk_batch_timeout_s,
                     )
                 except Exception:
+                    consecutive_batch_failures += 1
                     logging.exception(
-                        "[random_walk_feedback] batch=%s failed; cancelling pending tasks.",
+                        "[random_walk_feedback] batch=%s failed (%s consecutive); cancelling pending tasks.",
                         batch_idx,
+                        consecutive_batch_failures,
                     )
                     for task in tasks:
                         task.cancel()
                     await asyncio.gather(*tasks, return_exceptions=True)
-                    raise
+                    if consecutive_batch_failures >= max_consecutive_batch_failures:
+                        raise TimeoutError(
+                            f"Random-walk feedback extraction failed: {consecutive_batch_failures} consecutive "
+                            f"batch(es) failed; the generated domain is likely pathological (e.g. grounding explosion)."
+                        )
+                    continue
+                consecutive_batch_failures = 0
                 results.extend(batch_results)
                 progress['completed'] += len(batch_results)
                 self._log_random_walk_debug(
@@ -392,7 +429,7 @@ class PlanningEvaluator:
                     self.env.get_random_walk_plan,
                     self.target_domain_pddl,
                     self.target_problem_pddl,
-                    predicate_descriptor_fn=self.predicate_descriptor_fn,
+                    predicate_descriptor_py=self.predicate_descriptor_py,
                     max_steps=max_steps,
                     walk_idx=i,
                     step_name='rw_eval.target_to_gen.get_random_walk_plan',
@@ -403,7 +440,7 @@ class PlanningEvaluator:
                     self.target_gen_problem_pddl,
                     random_walk_plan,
                     state_descs,
-                    predicate_descriptor_fn=None,
+                    predicate_descriptor_py=None,
                     walk_idx=i,
                     step_name='rw_eval.target_to_gen.get_plan_execution_feedback',
                 )
@@ -420,7 +457,7 @@ class PlanningEvaluator:
                     self.env.get_random_walk_plan,
                     domain_gen_pddl,
                     self.target_gen_problem_pddl,
-                    predicate_descriptor_fn=None,
+                    predicate_descriptor_py=None,
                     max_steps=max_steps,
                     walk_idx=i,
                     step_name='rw_eval.gen_to_target.get_random_walk_plan',
@@ -434,7 +471,7 @@ class PlanningEvaluator:
                     self.target_problem_pddl,
                     random_walk_plan,
                     state_descs=None,
-                    predicate_descriptor_fn=self.predicate_descriptor_fn,
+                    predicate_descriptor_py=self.predicate_descriptor_py,
                     walk_idx=i,
                     step_name='rw_eval.gen_to_target.get_plan_execution_feedback',
                 )
@@ -456,6 +493,8 @@ class PlanningEvaluator:
         # Run random walks in batches with timeout/heartbeat instrumentation.
         batch_size = self.random_walk_batch_size
         total_walks = 100
+        max_consecutive_batch_failures = 1
+        consecutive_batch_failures = 0
         results = []
         progress = {'completed': 0}
         stop_event = asyncio.Event()
@@ -480,11 +519,23 @@ class PlanningEvaluator:
                             timeout=self.random_walk_batch_timeout_s,
                         )
                     except Exception:
-                        logging.exception("[rw_eval] batch=%s failed; cancelling pending tasks.", batch_idx)
+                        consecutive_batch_failures += 1
+                        logging.exception(
+                            "[rw_eval] batch=%s failed (%s consecutive); cancelling pending tasks.",
+                            batch_idx,
+                            consecutive_batch_failures,
+                        )
                         for task in tasks:
                             task.cancel()
                         await asyncio.gather(*tasks, return_exceptions=True)
-                        raise
+                        if consecutive_batch_failures >= max_consecutive_batch_failures:
+                            logging.warning(
+                                "[rw_eval] aborting: %s consecutive batch failures; generated domain is likely pathological.",
+                                consecutive_batch_failures,
+                            )
+                            break
+                        continue
+                    consecutive_batch_failures = 0
                     results.extend(batch_results)
                     progress['completed'] += len(batch_results)
                     pbar.update(len(batch_results))
@@ -499,20 +550,30 @@ class PlanningEvaluator:
         exec_cnt, all_cnt = 0, 0
         t_to_gen_exec, gen_to_t_exec = 0, 0
         t_to_gen_all, gen_to_t_all = 0, 0
-        
+
         for walk_type, is_executable, early_return in results:
             if early_return:  # Empty plan case
                 return PlanRatings.NO_PLAN, 0, 0
-            
+
             if walk_type == 't_to_gen':
                 t_to_gen_all += 1
                 t_to_gen_exec += (is_executable is True)
             else:  # gen_to_t
                 gen_to_t_all += 1
                 gen_to_t_exec += (is_executable is True)
-            
+
             all_cnt += 1
             exec_cnt += (is_executable is True)
+
+        if t_to_gen_all == 0 or gen_to_t_all == 0:
+            # Not enough walks completed to judge (e.g. pathological domain aborted
+            # early). Rate it as having no plan rather than crashing on a division.
+            logging.warning(
+                "[rw_eval] insufficient completed walks (t_to_gen=%s, gen_to_t=%s); rating as NO_PLAN.",
+                t_to_gen_all,
+                gen_to_t_all,
+            )
+            return PlanRatings.NO_PLAN, 0, 0
 
         total_avg = harmonic_mean(t_to_gen_exec / t_to_gen_all, gen_to_t_exec / gen_to_t_all)
         return total_avg, t_to_gen_exec / t_to_gen_all, gen_to_t_exec / gen_to_t_all

@@ -80,12 +80,18 @@ class PDDLObj:
         add_or_update_predicates = functools.partial(self.add_or_update_predicates)
         add_or_update_constants = functools.partial(self.add_or_update_constants)
         modify_action = functools.partial(self.modify_action)
+        exec_globals = {
+            '__builtins__': __builtins__,
+            'add_or_update_predicates': add_or_update_predicates,
+            'add_or_update_constants': add_or_update_constants,
+            'modify_action': modify_action,
+        }
         error_msg = None
         try:
             func_modification = '\n'.join(
                 line.split(';')[0].rstrip() for line in func_modification.split('\n')
             )
-            exec(func_modification)
+            exec(func_modification, exec_globals, exec_globals)
         except Exception as e:
             tb = traceback.format_exc()
             action_names = [a.name for a in getattr(self.domain_pddl, "actions", [])]
@@ -180,9 +186,12 @@ class PDDLObj:
 
     def parse_constants(self, constant_strs: list):
         const_concat = "\n".join(constant_strs)
-        if '(:constants)' in self.domain_pddl_template:
-            template_constants = self.domain_pddl_template.replace(
-                '(:constants)', f'(:constants {const_concat})'
+        if re.search(r'\(:constants\s*[^)]*\)', self.domain_pddl_template):
+            template_constants = re.sub(
+                r'\(:constants\s*[^)]*\)',
+                lambda _: f'(:constants {const_concat})',
+                self.domain_pddl_template,
+                count=1,
             )
         else:
             insert_at = self.domain_pddl_template.find('(:predicates)')

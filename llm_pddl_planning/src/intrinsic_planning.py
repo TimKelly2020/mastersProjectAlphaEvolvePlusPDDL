@@ -240,14 +240,34 @@ def _evaluate_task(gpt_client: GPTClient, pddl_env, target_domain: Domain, task_
 
 
 def run(cfg):
-    logging.getLogger().handlers.clear()
-    coloredlogs.install(level="INFO")
+    run_exp_dir = os.path.join(cfg.exp_path, f"{cfg.log_prefix}/seed_{cfg.seed}")
+    os.makedirs(run_exp_dir, exist_ok=True)
+
+    # Initialize root logger
+    root_logger = logging.getLogger()
+    root_logger.handlers.clear()
+    root_logger.setLevel(logging.INFO)
+
+    # Record full run in the experiment folder (INFO and above)
+    log_path = os.path.join(run_exp_dir, "run.log")
+    file_handler = logging.FileHandler(log_path, mode='a')
+    file_handler.setLevel(logging.INFO)
+    file_formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+    file_handler.setFormatter(file_formatter)
+    root_logger.addHandler(file_handler)
+
+    # Set console stream handler to WARNING to keep the terminal focused
+    coloredlogs.install(level="WARNING", logger=root_logger)
+
+    # Stop HTTP request logging flood from third-party libraries
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
+    logging.getLogger("openai").setLevel(logging.WARNING)
+
     logging.info(f"Running with config: {cfg.to_dict()}")
     assert cfg.context_domain_name != cfg.target_domain_name, "Context and target domains must be different."
     assert cfg.context_domain_name == 'blocksworld', "Context domain must be blocksworld"
     _seed_all(cfg.seed)
-    run_exp_dir = os.path.join(cfg.exp_path, f"{cfg.log_prefix}/seed_{cfg.seed}")
-    os.makedirs(run_exp_dir, exist_ok=True)
     summary_log_path = os.path.join(run_exp_dir, "summary_logs.json")
     if os.path.exists(summary_log_path):
         logging.warning(
@@ -299,8 +319,13 @@ def main(_):
 def get_file_logger(log_path):
     logger = logging.getLogger()
     logger.setLevel(logging.INFO)
-    fh = logging.FileHandler(log_path)
+    target_path = os.path.abspath(log_path)
+    for handler in logger.handlers:
+        if isinstance(handler, logging.FileHandler) and getattr(handler, 'baseFilename', None) == target_path:
+            return logger
+    fh = logging.FileHandler(log_path, mode='a')
     fh.setLevel(logging.INFO)
+    fh.setFormatter(logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s"))
     logger.addHandler(fh)
     return logger
 
