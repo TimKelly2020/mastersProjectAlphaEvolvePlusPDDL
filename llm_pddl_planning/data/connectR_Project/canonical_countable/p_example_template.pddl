@@ -1,0 +1,6 @@
+(define (problem problem_canonical_C6_S3_E1)
+    (:domain canonical)
+    (:objects c1 c2 c3 c4 c5 - coord s0 s1 s2 - countable)
+    (:init )
+    (:goal (and ))
+)

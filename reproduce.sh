@@ -15,7 +15,7 @@ FD_PY_PATH="./llm_pddl_planning/src/downward-release-22.06.1/fast-downward.py"
 VAL_BIN_PATH="./llm_pddl_planning/val-src/build/linux64/Release/bin/Validate"
 OPENAI_API_KEY="${OPENAI_API_KEY:-}"
 OPENAI_BASE_URL="${OPENAI_BASE_URL:-${OPENAI_API_BASE:-https://api.deepseek.com}}"
-OPENAI_TIMEOUT_SECONDS="${OPENAI_TIMEOUT_SECONDS:-500}"
+OPENAI_TIMEOUT_SECONDS="${OPENAI_TIMEOUT_SECONDS:-1500}"
 OPENAI_MAX_RETRIES="${OPENAI_MAX_RETRIES:-0}"
 WANDB_ENTITY="your-wandb-team"
 WANDB_PROJECT="your-wandb-project"
@@ -35,7 +35,7 @@ WANDB_MODE="disabled"
 export WANDB_MODE 
 
 MODEL_NAME="${MODEL_NAME:-deepseek-v4-pro}"
-TIME_LIMIT_SECONDS=3600 # 60 minutes
+TIME_LIMIT_SECONDS=7200 # 120 minutes
 
 if [[ -z "${PYTHON_BIN:-}" ]]; then
   if [[ -x "./.venv/bin/python" ]]; then
@@ -98,7 +98,7 @@ DOMAINS=(
   # "runic_synthesis" # fixed
   # "submarine_drydock" # fixed
   # "weather_balloons" # fixed
-  'canonical'
+  'canonical_countable'
 )
 
 run_model() {
@@ -109,7 +109,7 @@ run_model() {
   printf '[%s] Starting %s run (seed=%s)\n' "$domain_name" "$search_procedure" "$seed"
 
   local max_tasks=5
-  if [[ "$domain_name" == "canonical" ]]; then
+  if [[ "$domain_name" == "canonical" || "$domain_name" == "canonical_countable" ]]; then
     max_tasks=1
   fi
 
