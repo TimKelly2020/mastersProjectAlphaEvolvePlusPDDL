@@ -8,8 +8,9 @@
 import threading
 import asyncio
 import logging
-from dataclasses import dataclass
-from typing import Any, Union
+import os
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Union
 
 from ml_collections import config_dict
 from tqdm import tqdm
@@ -17,6 +18,8 @@ from tqdm import tqdm
 from domains import PDDLEnv
 import error_messages
 from pddl_utils import PDDLObj, get_problem_object_domain_constant_collisions
+from predicate_mapping import infer_predicate_mapping
+from trace_store import TraceStore
 from utils import extract_code, harmonic_mean, careful_extract
 
 
@@ -36,6 +39,31 @@ class PlanningEvaluation:
     error_msg: Union[str, None]
     new_pddl_obj: PDDLObj
     solution_found: bool = False
+    # Diagnostics populated by the trace-based evaluation (None when the
+    # legacy random-walk path was used).
+    trace_score: Optional[float] = None
+    n_traces: int = 0
+    goal_achieved: bool = False
+    divergences: List[str] = field(default_factory=list)
+
+
+@dataclass
+class TraceEvalConfig:
+    """Tunable parameters of the progressive trace-based evaluation."""
+
+    initial_traces: int = 4
+    growth_batch: int = 4
+    max_traces: int = 100
+    goal_check_every: int = 2
+    trace_seed_base: int = 42
+    walk_steps: int = 5
+    # Longer walks are mixed in as the suite grows, mirroring the escalation
+    # of the legacy random-walk procedure.
+    walk_steps_growth: int = 1
+    growth_pool: int = 4
+    # Number of distinct failing-action counterexamples to report at once.
+    max_feedback_failures: int = 3
+    state_match_threshold: float = 1.0
 
 
 class PlanningEvaluator:
@@ -62,6 +90,25 @@ class PlanningEvaluator:
         # A walk that times out once indicates a pathological domain that will not
         # recover on retry, so a single attempt is enough.
         self.random_walk_task_retries = self._get_int_flag('random_walk_task_retries', 1)
+
+        # --- Trace-based (regression) evaluation -------------------------
+        self.use_trace_eval = self._get_bool_flag('use_trace_eval', True)
+        trace_store_path = self.exp_flags.get('trace_store_path', '')
+        self.trace_store = TraceStore(trace_store_path or None)
+        self.trace_cfg = TraceEvalConfig(
+            initial_traces=self._get_int_flag('trace_initial', 4),
+            growth_batch=self._get_int_flag('trace_growth_batch', 4),
+            max_traces=self._get_int_flag('trace_max', 100),
+            goal_check_every=self._get_int_flag('trace_goal_check_every', 2),
+            trace_seed_base=self._get_int_flag('trace_seed_base', 42),
+            walk_steps=self._get_int_flag('trace_walk_steps', 5),
+            growth_pool=self._get_int_flag('trace_growth_pool', 4),
+            max_feedback_failures=self._get_int_flag('trace_max_feedback_failures', 3),
+        )
+        # Cache per generated-domain string: grounding the candidate is the
+        # expensive part of replay, and identical strings recur across turns.
+        self._predicate_mapping_cache: Dict[str, Dict[str, str]] = {}
+        self._trace_eval_count = 0
 
     def _get_int_flag(self, key: str, default: int) -> int:
         value: Any = self.exp_flags.get(key, default)
@@ -165,9 +212,9 @@ class PlanningEvaluator:
             rating = PlanRatings.INVALID_DOMAIN - n_empty_effect_actions / gen_pddl_str.count(':action')   # simple heuristic to differentiate based on number of empty effect actions
 
             return PlanningEvaluation(rating, error_msg=err_msg, new_pddl_obj=pddl_obj)
-        
+
         is_plan_valid, err_msg, aux_test = await self._test_generated_pddl(
-            gen_pddl_str, 
+            gen_pddl_str,
             rw_feedback=self.rw_feedback
         )
 
@@ -178,6 +225,10 @@ class PlanningEvaluator:
                 new_pddl_obj=pddl_obj,
             )
 
+        if self.use_trace_eval:
+            return await self._rate_domain_with_traces(
+                pddl_obj, gen_pddl_str, is_plan_valid, err_msg, aux_test
+            )
 
         rw_rating, _, _ = await self.evaluate_generated_domain_with_random_walks(gen_pddl_str)
         if is_plan_valid and abs(rw_rating - 1.0) < 1e-6:
@@ -190,7 +241,193 @@ class PlanningEvaluator:
 
         return PlanningEvaluation(rw_rating, err_msg, pddl_obj)
 
-    def _try_extracting_python_code(self, gpt_output: str):
+    # ------------------------------------------------------------------
+    # Progressive trace-based evaluation
+    # ------------------------------------------------------------------
+
+    def _trace_store_key(self) -> str:
+        return TraceStore.make_key('target', self._task_key())
+
+    def _task_key(self) -> str:
+        # Stable identity of the ground-truth task within this evaluator.
+        return str(abs(hash(self.target_problem_pddl)))
+
+    def _get_predicate_mapping(self, gen_pddl_str: str) -> Dict[str, str]:
+        if gen_pddl_str not in self._predicate_mapping_cache:
+            self._predicate_mapping_cache[gen_pddl_str] = infer_predicate_mapping(
+                self.target_domain_pddl,
+                gen_pddl_str,
+                self.target_problem_pddl,
+                self.target_gen_problem_pddl,
+            )
+        return self._predicate_mapping_cache[gen_pddl_str]
+
+    def _trace_steps_schedule(self, i: int) -> int:
+        return self.trace_cfg.walk_steps + (i // 5) * self.trace_cfg.walk_steps_growth
+
+    def _ensure_traces(self, n_desired: int):
+        """Grow the trace suite for this task to n_desired traces (cap: max)."""
+        key = self._trace_store_key()
+        cfg = self.trace_cfg
+        n_current = self.trace_store.count(key)
+        n_target = min(n_desired, cfg.max_traces)
+        if n_current >= n_target:
+            return self.trace_store.get_traces(key)
+        seeds = [cfg.trace_seed_base + i for i in range(n_current, n_target)]
+        from pddl_utils import get_problem_pddl_empty_goal
+        empty_goal_problem = get_problem_pddl_empty_goal(self.target_problem_pddl)
+        traces = self.env.generate_traces(
+            self.target_domain_pddl,
+            empty_goal_problem,
+            seeds,
+            steps_schedule=self._trace_steps_schedule,
+            trace_id_fn=lambda s: TraceStore.trace_id_for(key, s),
+        )
+        for t in traces:
+            self.trace_store.add_trace(key, t)
+        self.trace_store.save()
+        logging.info(
+            "[trace_eval] grew trace suite for task from %s to %s traces",
+            n_current, self.trace_store.count(key),
+        )
+        return self.trace_store.get_traces(key)
+
+    async def _replay_traces_async(self, gen_pddl_str: str, traces) -> List[Dict]:
+        from pddl_utils import get_problem_pddl_empty_goal
+        from utils import safe_function_execute
+        empty_goal_gen_problem = get_problem_pddl_empty_goal(self.target_gen_problem_pddl)
+        mapping = self._get_predicate_mapping(gen_pddl_str)
+        results = []
+        for trace in traces:
+            # The Fast Downward ctypes library cannot be reloaded twice in one
+            # process (segfault on second load_lib), and concurrent loads from
+            # threads are unsafe; replay in a fresh worker process per trace.
+            replay = await asyncio.wait_for(
+                asyncio.to_thread(
+                    safe_function_execute,
+                    self.env.replay_trace_with_mapping,
+                    gen_pddl_str, empty_goal_gen_problem, trace, mapping,
+                ),
+                timeout=self.random_walk_task_timeout_s,
+            )
+            if replay is None:
+                logging.warning("[trace_eval] replay of %s failed/timed out; skipping.", trace.trace_id)
+                continue
+            results.append(replay)
+        return results
+
+    def _build_batched_feedback(
+            self, traces, replays, mapping, limit: int
+    ) -> Optional[str]:
+        """Up to `limit` counterexamples, deduplicated by failing action schema."""
+        seen_schemas = set()
+        feedbacks = []
+        for trace, replay in zip(traces, replays):
+            step = replay["first_divergence_step"]
+            if step is None:
+                continue
+            schema = trace.actions[step].split()[0]
+            if schema in seen_schemas:
+                continue
+            seen_schemas.add(schema)
+            fb = self.env.build_trace_failure_feedback(trace, replay, mapping)
+            if fb:
+                feedbacks.append(fb)
+            if len(feedbacks) >= limit:
+                break
+        if not feedbacks:
+            return None
+        header = (
+            f"{len(feedbacks)} distinct action(s) failed when replaying recorded interactions "
+            f"from the true environment against your generated domain:\n\n"
+        )
+        return header + "\n\n".join(feedbacks)
+
+    async def _rate_domain_with_traces(
+            self, pddl_obj, gen_pddl_str: str, is_plan_valid: bool, err_msg, aux_test
+    ) -> PlanningEvaluation:
+        cfg = self.trace_cfg
+        self._trace_eval_count += 1
+        goal_achieved = is_plan_valid
+
+        # Periodic goal check: periodically attempt the goal on the generated
+        # domain alone; once achieved, stop growing the suite. A solution
+        # additionally requires full replication of the trace suite below.
+        if not goal_achieved and self._trace_eval_count % cfg.goal_check_every == 0:
+            goal_achieved, goal_msg = await asyncio.wait_for(
+                asyncio.to_thread(
+                    self.env.check_goal_on_generated, gen_pddl_str, self.target_gen_problem_pddl
+                ),
+                timeout=self.random_walk_task_timeout_s,
+            )
+            if goal_achieved:
+                logging.info("[trace_eval] goal achieved on generated domain (planner).")
+
+        n_desired = cfg.initial_traces if goal_achieved else (
+            cfg.initial_traces + (self._trace_eval_count - 1) // cfg.growth_pool * cfg.growth_batch
+        )
+        traces = self._ensure_traces(n_desired)
+        if not traces:
+            logging.warning("[trace_eval] no traces available; falling back to random walks.")
+            rw_rating, _, _ = await self.evaluate_generated_domain_with_random_walks(gen_pddl_str)
+            return PlanningEvaluation(rw_rating, err_msg, pddl_obj)
+
+        replays = await self._replay_traces_async(gen_pddl_str, traces)
+        if not replays:
+            logging.warning("[trace_eval] all replays failed; treating as NO_PLAN.")
+            return PlanningEvaluation(PlanRatings.NO_PLAN, err_msg, pddl_obj)
+        by_id = {r["trace_id"]: r for r in replays}
+        paired = [(t, by_id[t.trace_id]) for t in traces if t.trace_id in by_id]
+
+        exec_fracs, match_fracs = [], []
+        for trace, replay in paired:
+            n_steps = max(trace.length, 1)
+            exec_fracs.append(sum(replay["steps_executable"]) / n_steps)
+            # Post-state conformance: only steps up to the first divergence
+            # count; a trace replayed to completion without divergence scores 1.
+            if replay["first_divergence_step"] is None:
+                match_fracs.append(1.0)
+            else:
+                match_fracs.append(replay["first_divergence_step"] / n_steps)
+
+        mean_exec = sum(exec_fracs) / len(exec_fracs)
+        mean_match = sum(match_fracs) / len(match_fracs)
+        trace_score = harmonic_mean(mean_exec, mean_match)
+
+        mapping = self._get_predicate_mapping(gen_pddl_str)
+        feedback = self._build_batched_feedback(
+            [t for t, _ in paired], [r for _, r in paired], mapping, limit=cfg.max_feedback_failures
+        )
+        divergences = [
+            f"{t.trace_id}: step {r['first_divergence_step']}"
+            for t, r in paired
+            if r["first_divergence_step"] is not None
+        ]
+
+        fully_replicated = all(r["fully_replicated"] for _, r in paired)
+        if goal_achieved and fully_replicated:
+            return PlanningEvaluation(
+                rating=PlanRatings.SOLUTION_FOUND,
+                error_msg=None,
+                new_pddl_obj=pddl_obj,
+                solution_found=True,
+                trace_score=trace_score,
+                n_traces=len(traces),
+                goal_achieved=True,
+            )
+
+        combined_err = feedback if feedback is not None else err_msg
+        return PlanningEvaluation(
+            rating=trace_score,
+            error_msg=combined_err,
+            new_pddl_obj=pddl_obj,
+            trace_score=trace_score,
+            n_traces=len(traces),
+            goal_achieved=goal_achieved,
+            divergences=divergences,
+        )
+
+
         code_lang = 'python'
         try:
             generated_code = careful_extract(gpt_output, lang=code_lang)

@@ -411,6 +411,11 @@ def evaluate_action_level_planning(
         )
 
     pddl_obj = PDDLObj.from_pddl_str(target_domain_template_pddl, domain_pddl_template=target_domain_template_pddl)
+    # Traces accumulate across turns, candidates, and tasks of a run; the
+    # store lives in the run's experiment folder (set by main.py).
+    if not exp_flags.get('trace_store_path', ''):
+        trace_dir = exp_flags.get('run_exp_dir', os.getcwd())
+        exp_flags['trace_store_path'] = os.path.join(trace_dir, 'trace_store.json')
     planning_evaluator = PlanningEvaluator(
         pddl_env, target_domain_pddl, target_problem_pddl, target_gen_problem_pddl,
         planning_strategy.rw_feedback, target_domain.get_domain_predicate_descriptor(),

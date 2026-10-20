@@ -122,6 +122,8 @@ def run(cfg):
 
     # Generate problem translation candidates without any ground truth
     target_problem_list = [target_domain.get_task_pddl(i) for i in range(cfg.max_tasks)]
+    # Where interaction traces are persisted for this run (regression suite).
+    cfg.exp_flags['run_exp_dir'] = run_exp_dir
     if cfg.problem_translation_args.active:
         problem_translation_candidates = generate_exact_n_problem_translation_candidates(
             n_candidates=cfg.problem_translation_args.n_candidates,
