@@ -203,6 +203,17 @@ class PlanningEvaluator:
             )
         return await self.rate_domain(new_pddl_obj)
 
+    def _try_extracting_python_code(self, gpt_output: str):
+        code_lang = 'python'
+        try:
+            generated_code = careful_extract(gpt_output, lang=code_lang)
+            err_msg = None
+        except ValueError:
+            logging.warning(f"Could not extract {code_lang} code from the GPT response:\n{gpt_output}")
+            err_msg = "Your response does not contain any modification code."
+            generated_code = ""
+        return generated_code, err_msg
+
     async def rate_domain(self, pddl_obj) -> PlanningEvaluation:
         err_msg, n_empty_effect_actions = pddl_obj.sanity_check_domain()
         gen_pddl_str = pddl_obj.to_str()
@@ -729,7 +740,7 @@ class PlanningEvaluator:
 
         # Run random walks in batches with timeout/heartbeat instrumentation.
         batch_size = self.random_walk_batch_size
-        total_walks = 100
+        total_walks = self._get_int_flag('rw_total_walks', 100)
         max_consecutive_batch_failures = 1
         consecutive_batch_failures = 0
         results = []

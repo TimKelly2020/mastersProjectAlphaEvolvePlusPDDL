@@ -48,6 +48,13 @@ Use the feedback and evolution history to improve the similarity score. Instruct
   - If your preconditions/effects use any literal constant (for example: ang0, outA, c0), you must first call add_or_update_constants([...]) with typed declarations, and only then call modify_action(...).
   - Never reference undeclared constants in modify_action preconditions/effects.
 
+  Reading feedback: the environment replays recorded action sequences against
+  your domain. Feedback names the first action where the replay diverges. If
+  an action "is NOT applicable", one of its preconditions is too strong or
+  uses the wrong predicate; if it "executed ... but the resulting state is
+  wrong", its effects are wrong: facts listed as MISSING must be added (or not
+  deleted) and facts listed as PRESENT must be removed (or deleted).
+
 """
 
 ONE_SHOT_INIT_PROMPT_TEMPLATE = """You are given a natural language description of a planning problem in the domain {target_domain_name} along with one problem instance in PDDL format. Your task is to generate a PDDL domain for the target domain {target_domain_name} that is equivalent to its natural language description and is compatible with the provided problem instance. 
@@ -84,6 +91,13 @@ You must never modify action parameters, and you are only allowed to use the fol
 Critical constant-ordering rule:
 - If your preconditions/effects use any literal constant (for example: ang0, outA, c0), you must first call add_or_update_constants([...]) with typed declarations, and only then call modify_action(...).
 - Never reference undeclared constants in modify_action preconditions/effects.
+
+Reading feedback: the environment replays recorded action sequences against
+your domain. Feedback names the first action where the replay diverges. If
+an action "is NOT applicable", one of its preconditions is too strong or
+uses the wrong predicate; if it "executed ... but the resulting state is
+wrong", its effects are wrong: facts listed as MISSING must be added (or not
+deleted) and facts listed as PRESENT must be removed (or deleted).
 
 """
 
