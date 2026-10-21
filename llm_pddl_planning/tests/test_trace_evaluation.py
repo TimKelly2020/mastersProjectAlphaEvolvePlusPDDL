@@ -107,6 +107,33 @@ GEN_DOMAIN_WRONG_PRECOND = """
 
 DUMMY_DESCRIPTOR = "def describe_predicate(*args, **kwargs): return ('', '')"
 
+# A 2-ball problem: moving BOTH balls requires a correct pick AND drop.
+REGRESSION_PROBLEM = """
+(define (problem swap2)
+  (:domain swapworld)
+  (:objects a b - obj l1 l2 - loc)
+  (:init (at a l1) (at b l2) (handempty))
+  (:goal (and (at a l2) (at b l1))))
+"""
+
+# Correct actions (stage 0 and final).
+SWAP_CORRECT = [
+    ("pickup", ["(at ?x ?l)", "(handempty)"],
+     ["(holding ?x)", "(not (at ?x ?l))", "(not (handempty))"]),
+    ("putdown", ["(holding ?x)"],
+     ["(at ?x ?l)", "(handempty)", "(not (holding ?x))"]),
+]
+# Stage 1 "fix": pickup correct but putdown no longer places the object.
+SWAP_BROKEN_PUTDOWN = [
+    ("pickup", ["(at ?x ?l)", "(handempty)"],
+     ["(holding ?x)", "(not (at ?x ?l))", "(not (handempty))"]),
+    ("putdown", ["(holding ?x)"],
+     ["(handempty)", "(not (holding ?x))"]),
+]
+SWAP_PREDICATES = [
+    "(at ?x - obj ?l - loc)", "(holding ?x - obj)", "(handempty)",
+]
+
 FD_AVAILABLE = True
 try:
     import fast_downward  # noqa: F401
@@ -309,6 +336,63 @@ class TestProgressiveEvaluation(unittest.TestCase):
             n_second = evaluator.trace_store.count(evaluator._trace_store_key())
             self.assertGreaterEqual(n_second, n_first)
             self.assertTrue(os.path.exists(path))
+
+    def test_regression_caught_by_trace_replay(self):
+        """A 'fix' that breaks a previously-working action must be caught.
+
+        Uses the real grippers domain. Stage 0: correct domain replays cleanly
+        and records traces. Stage 1: pick no longer frees the gripper check
+        (drop's precondition is weakened so the regression is in effects, not
+        applicability). The persisted trace suite must detect the regression.
+        """
+        import tempfile
+        from pddl_utils import PDDLObj
+
+        gdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ood_domains", "grippers")
+        with open(os.path.join(gdir, "domain.pddl")) as f:
+            correct = f.read()
+        with open(os.path.join(gdir, "p01.pddl")) as f:
+            problem = f.read()
+
+        # Regression: pick's effect omits (not (free ?r ?g)) so the gripper
+        # stays free after picking — but drop's precondition is also weakened
+        # to (at-robby ?r ?room) only, so plans can still "succeed" while the
+        # post-state after pick is wrong.
+        buggy = correct.replace(
+            "(not (free ?r ?g))))",
+            "))",
+        )
+
+        with tempfile.TemporaryDirectory() as d:
+            env = make_env()
+            flags = ConfigDict(dict(
+                use_trace_eval=True, trace_store_path=os.path.join(d, "traces.json"),
+                trace_initial=3, trace_growth_batch=2, trace_max=20,
+                trace_goal_check_every=1, trace_seed_base=7, trace_walk_steps=5,
+                trace_growth_pool=1, trace_max_feedback_failures=3,
+                random_walk_task_timeout_s=120.0,
+            ))
+            evaluator = PlanningEvaluator(
+                env=env,
+                target_domain_pddl=correct,
+                target_problem_pddl=problem,
+                target_gen_problem_pddl=problem,
+                rw_feedback=True, predicate_descriptor_py=DUMMY_DESCRIPTOR,
+                exp_flags=flags, bi_rw_feedback=True,
+            )
+            ok = asyncio.run(evaluator.rate_domain(
+                PDDLObj.from_pddl_str(correct, domain_pddl_template=correct)
+            ))
+            self.assertTrue(ok.solution_found, f"correct domain should solve, got {ok.rating}: {ok.error_msg}")
+            self.assertGreater(evaluator.trace_store.count(evaluator._trace_store_key()), 0)
+
+            bad = asyncio.run(evaluator.rate_domain(
+                PDDLObj.from_pddl_str(buggy, domain_pddl_template=buggy)
+            ))
+            self.assertFalse(bad.solution_found)
+            self.assertLess(bad.rating, 1.0)
+            self.assertIsNotNone(bad.error_msg)
+            self.assertGreater(len(bad.divergences), 0)
 
 
 if __name__ == "__main__":
