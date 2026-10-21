@@ -99,8 +99,8 @@ class TraceStore:
             self._load()
 
     @staticmethod
-    def make_key(domain_name: str, task_index: int) -> str:
-        return f"{domain_name}::task_{task_index}"
+    def make_key(domain_name: str, task_id) -> str:
+        return f"{domain_name}::{task_id}"
 
     @staticmethod
     def trace_id_for(key: str, seed: int) -> str:

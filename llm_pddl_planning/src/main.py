@@ -24,6 +24,7 @@ import wandb
 
 from problem_domain_translation import translate_problems_given_one_task, \
     generate_exact_n_problem_translation_candidates
+import progress
 
 _CONFIG = config_flags.DEFINE_config_dict(
     'cfg',
@@ -83,6 +84,8 @@ _CONFIG = config_flags.DEFINE_config_dict(
             trace_growth_pool=4,
             trace_max_feedback_failures=3,
             rw_total_walks=100,
+            # Terminal progress display: 'auto' (TTY detection), 'line', 'quiet'
+            progress='auto',
         ),
         search_args=dict(
             time_limit_seconds=120,  # Time limit for translation in seconds
@@ -129,6 +132,19 @@ def run(cfg):
         )
         exit(0)
     # wandb_run = _config_wandb(cfg)
+
+    # A leftover trace store means a previous run in this folder was
+    # interrupted; start with a fresh suite.
+    stale_trace_store = os.path.join(run_exp_dir, 'trace_store.json')
+    if os.path.exists(stale_trace_store):
+        os.remove(stale_trace_store)
+        logging.info(f"Removed stale trace store from a previous incomplete run: {stale_trace_store}")
+
+    progress.configure(str(cfg.exp_flags.get('progress', 'auto')))
+    progress.update(
+        domain=cfg.target_domain_name,
+        proc=cfg.search_args.search_procedure,
+    )
 
     gpt_client = GPTClient(GPTConfig(**cfg.gpt_args))
     context_domain = Domain(os.path.join(cfg.data_path, 'domains'), cfg.context_domain_name)
@@ -210,6 +226,7 @@ def run(cfg):
         gen_problem_list = copy.deepcopy(target_problem_list)
 
     logging.info(f"Best generated domain: {best_generated_pddl}")
+    progress.event(f"[{cfg.target_domain_name}|{cfg.search_args.search_procedure}] search complete, best rating {best_rating:.3f}; starting final scoring")
     correct_tasks_frac, (correct_tasks_rw_score, rw_t_to_gen_frac, rw_gen_to_t_frac) = evaluate_all_tasks(
         pddl_env=pddl_env,
         target_domain_pddl=target_domain.get_domain_pddl(),
@@ -217,6 +234,10 @@ def run(cfg):
         target_gen_domain_pddl=best_generated_pddl,
         target_gen_problem_pddls=gen_problem_list,
         exp_flags=cfg.exp_flags,
+    )
+    progress.event(
+        f"[{cfg.target_domain_name}|{cfg.search_args.search_procedure}] run complete: "
+        f"correct_tasks={correct_tasks_frac:.3f} rw_score={correct_tasks_rw_score:.3f}"
     )
 
     # Save and log the results

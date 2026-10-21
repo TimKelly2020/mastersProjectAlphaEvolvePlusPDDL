@@ -141,6 +141,16 @@ except Exception:
     FD_AVAILABLE = False
 
 
+
+def replay_in_worker(env, *args):
+    """Replay via a fresh worker process, as production code does.
+
+    The Fast Downward ctypes library cannot survive multiple load/close
+    cycles in one process, so direct in-process replay is flaky in tests.
+    """
+    from utils import safe_function_execute
+    return safe_function_execute(*((env.replay_trace_with_mapping,) + args))
+
 def make_env():
     # Trace replay uses only the ctypes library; the goal-achievement check
     # shells out to the Fast Downward driver, so point it at the bundled copy.
@@ -234,7 +244,8 @@ class TestTraceReplay(unittest.TestCase):
 
         from pddl_utils import get_problem_pddl_empty_goal as ge
         gen_problem = ge(GEN_PROBLEM_RENAMED)
-        replay = env.replay_trace(GEN_DOMAIN_RENAMED, gen_problem, trace)
+        from utils import safe_function_execute
+        replay = safe_function_execute(env.replay_trace, GEN_DOMAIN_RENAMED, gen_problem, trace)
         # Same semantics: every step executes; state match requires mapping,
         # which replay_trace does not apply, so match may be False but
         # executability must be complete.
@@ -249,7 +260,8 @@ class TestTraceReplay(unittest.TestCase):
             steps_schedule=lambda i: 4, trace_id_fn=lambda s: f"t{s}",
         )
         gen_problem = get_problem_pddl_empty_goal(GEN_PROBLEM_RENAMED)
-        replay = env.replay_trace(GEN_DOMAIN_WRONG_PRECOND, gen_problem, traces[0])
+        from utils import safe_function_execute
+        replay = safe_function_execute(env.replay_trace, GEN_DOMAIN_WRONG_PRECOND, gen_problem, traces[0])
         self.assertIsNotNone(replay["first_divergence_step"])
         self.assertFalse(all(replay["steps_executable"]))
 
@@ -265,9 +277,7 @@ class TestTraceReplay(unittest.TestCase):
         mapping = infer_predicate_mapping(
             TARGET_DOMAIN, GEN_DOMAIN_WRONG_EFFECT, TARGET_PROBLEM, GEN_PROBLEM_RENAMED
         )
-        replay = env.replay_trace_with_mapping(
-            GEN_DOMAIN_WRONG_EFFECT, gen_problem, traces[0], mapping
-        )
+        replay = replay_in_worker(env, GEN_DOMAIN_WRONG_EFFECT, gen_problem, traces[0], mapping)
         self.assertIsNotNone(replay["first_divergence_step"])
 
     def test_feedback_message_content(self):
@@ -282,9 +292,7 @@ class TestTraceReplay(unittest.TestCase):
         mapping = infer_predicate_mapping(
             TARGET_DOMAIN, GEN_DOMAIN_WRONG_EFFECT, TARGET_PROBLEM, GEN_PROBLEM_RENAMED
         )
-        replay = env.replay_trace_with_mapping(
-            GEN_DOMAIN_WRONG_EFFECT, gen_problem, traces[0], mapping
-        )
+        replay = replay_in_worker(env, GEN_DOMAIN_WRONG_EFFECT, gen_problem, traces[0], mapping)
         fb = env.build_trace_failure_feedback(traces[0], replay, mapping)
         self.assertIsNotNone(fb)
         self.assertIn("resulting state is wrong", fb)
@@ -393,6 +401,28 @@ class TestProgressiveEvaluation(unittest.TestCase):
             self.assertLess(bad.rating, 1.0)
             self.assertIsNotNone(bad.error_msg)
             self.assertGreater(len(bad.divergences), 0)
+    def test_no_plan_uses_trace_feedback_not_random_walks(self):
+        """A domain with no valid plan gets trace-replay counterexample feedback."""
+        import tempfile
+        # pickup has a contradictory precondition, so it is never applicable
+        # and no plan exists; the parser accepts it, unlike constant references.
+        no_plan_domain = GEN_DOMAIN_WRONG_PRECOND.replace(
+            "(:requirements :strips :typing)",
+            "(:requirements :strips :typing :negative-preconditions)",
+        ).replace(
+            "(located ?x ?l) (freehand) (located b l1)",
+            "(located ?x ?l) (freehand) (not (located ?x ?l))",
+        )
+        with tempfile.TemporaryDirectory() as d:
+            env = make_env()
+            evaluator = make_evaluator(env, store_path=os.path.join(d, "traces.json"))
+            from pddl_utils import PDDLObj
+            pddl_obj = PDDLObj.from_pddl_str(no_plan_domain, domain_pddl_template=no_plan_domain)
+            evaluation = asyncio.run(evaluator.rate_domain(pddl_obj))
+            self.assertFalse(evaluation.solution_found)
+            # Feedback must come from trace replay: it names a divergent action.
+            self.assertIsNotNone(evaluation.error_msg)
+            self.assertIn("replaying the action sequence", evaluation.error_msg)
 
 
 if __name__ == "__main__":

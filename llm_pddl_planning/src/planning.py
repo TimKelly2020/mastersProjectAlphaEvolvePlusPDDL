@@ -29,6 +29,7 @@ import logging
 import time
 from openevolve import run_evolution
 from problem_domain_translation import careful_extract
+import progress
 
 @dataclass
 class PlanningStrategy:
@@ -125,6 +126,7 @@ def evaluate_planning_on_problem_candidates(
     all_aux = {'problem_candidates_aux': [], 'best_candidate_idx': -1}
     for i, candidate in enumerate(problem_translation_candidates):
         logging.info(f"Evaluating candidate {i + 1}/{len(problem_translation_candidates)}")
+        progress.update(candidate=f"{i + 1}/{len(problem_translation_candidates)}")
         best_rating, best_generated_pddl, aux = evaluate_action_level_planning(
             context_domain=context_domain,
             target_domain=target_domain,
@@ -152,6 +154,7 @@ def evaluate_planning_on_problem_candidates(
         if best_rating == PlanRatings.SOLUTION_FOUND:
             logging.info(f"Solution found for candidate {i + 1}/{len(problem_translation_candidates)}")
             logging.info(f"Stopping early since a solution was found.")
+            progress.event(f"candidate {i + 1}/{len(problem_translation_candidates)} · solution found")
             break
     return all_ratings, return_params, all_aux
 
@@ -174,6 +177,7 @@ async def greedy_search_async(
     step = 0
     for step in range(1, turns + 1):
         logging.info(f"[greedy_search] Starting turn {step}/{turns}")
+        progress.update(turn=f"{step}/{turns}", phase="awaiting LLM")
         old_conv_id = conv_id
         try:
             new_conv_id, planning_evaluation, response_aux = await _get_best_of_n_responses_async(
@@ -202,13 +206,19 @@ async def greedy_search_async(
         else:
             maybe_error = ""
         logging.info(f"[greedy_search] Turn {step} rating: {rating}")
-        if rating > best_rating:
+        is_new_best = rating > best_rating
+        if is_new_best:
             best_rating = rating
             best_generated_pddl = new_domain_pddl
             best_conv_id = conv_id
             logging.info(f"[greedy_search] New best rating: {best_rating}")
+        progress.event(
+            f"turn {step}/{turns} · rating {rating:.3f} · best {best_rating:.3f}"
+            + (" · new best" if is_new_best else "")
+        )
         if best_rating == PlanRatings.SOLUTION_FOUND:
             logging.info(f"[greedy_search] Solution found at turn {step}")
+            progress.event(f"solution found at turn {step}/{turns}")
             return best_rating, best_generated_pddl, best_conv_id, step
         user_input = f"Incorrect. {maybe_error} Please reason about the issue with your generated code. The current domain pddl is as follows:\n\n{wrap_code(new_domain_pddl, lang='pddl')}\n\nIn your response, please generate a new code to fix the issue."
     
@@ -308,8 +318,12 @@ def evolution_search(
 ):
     config_path = make_evolve_config(turns, planning_strategy.best_of_n, user_input, gpt_client, target_domain_template_pddl)
 
+    eval_state = {'n': 0, 'best': float('-inf'), 'max': turns * planning_strategy.best_of_n}
+
     def evaluator_fn(code_pth: str) -> Union[Dict[str, Any], EvaluationResult]:
         logging.info(f"[evolution_search] Evaluating candidate: {code_pth}")
+        eval_state['n'] += 1
+        progress.update(turn=f"iter {eval_state['n']}/{eval_state['max']}", phase="evaluating")
         with open(code_pth, 'r') as f:
             code_str = f.read()
         
@@ -338,6 +352,11 @@ def evolution_search(
         new_domain_pddl = pddl_obj.to_str()
         err_msg = planning_evaluation.error_msg
         rating = planning_evaluation.rating
+
+        if rating != float('-inf') and rating > eval_state['best']:
+            eval_state['best'] = rating
+            progress.event(f"iter {eval_state['n']}/{eval_state['max']} · new best {rating:.3f}")
+            progress.update(best=f"{rating:.3f}")
 
         # Create artifacts from error message
         if err_msg is not None and len(err_msg) > 0:
@@ -514,6 +533,7 @@ async def evaluate_all_tasks_random_walk_async(
     
     for idx, (t_gen_p, t_gt_p) in enumerate(zip(target_gen_problem_pddls, target_domain_problem_pddls), start=1):
         logging.info(f"[evaluate_all_tasks_random_walk] Task {idx}/{len(target_gen_problem_pddls)}")
+        progress.update(candidate=None, turn=None, traces=None, phase=f"final scoring · task {idx}/{len(target_gen_problem_pddls)}")
         task_evaluator = PlanningEvaluator(
             env=pddl_env, target_domain_pddl=target_domain_pddl, target_problem_pddl=t_gt_p,
             target_gen_problem_pddl=t_gen_p, rw_feedback=True, predicate_descriptor_py=dummy_pred_desc,

@@ -38,9 +38,19 @@ checking only *action executability* (preconditions). It has three drawbacks:
    suite starts small and grows only while traces keep failing. The planner is
    invoked periodically to check goal achievability; when the goal is reached
    **and** every stored trace replays exactly, evaluation returns
-   `SOLUTION_FOUND` and stops growing the suite.
+   `SOLUTION_FOUND` and stops growing the suite. If no traces can be recorded
+   at all (pathological grounding), the candidate is rated `NO_PLAN` — there
+   is no 100-walk fallback in the search loop.
 
-5. **Localized feedback** (`PDDLEnv.build_trace_failure_feedback`): for the
+5. **No-plan feedback is also trace-based**: when the planner finds no plan,
+   `_get_trace_feedback` replays the recorded suite (growing it once if all
+   traces replicate) instead of running the legacy 100-walk counterexample
+   search. The legacy `_get_random_walk_feedback` is only used when
+   `use_trace_eval=False`. The 100-walk battery (`rw_total_walks`) is still
+   used for the legacy path and the end-of-run accuracy scoring
+   (`evaluate_all_tasks_random_walk`).
+
+6. **Localized feedback** (`PDDLEnv.build_trace_failure_feedback`): for the
    first divergent step the feedback names the action and, for post-state
    mismatches, the exact facts that are **MISSING** (must be added / not
    deleted) or **PRESENT** (must be removed / deleted). Up to
@@ -61,7 +71,23 @@ checking only *action executability* (preconditions). It has three drawbacks:
 | `trace_seed_base` | `42` | Base seed for deterministic walks |
 | `trace_walk_steps` | `5` | Steps per walk (grows with suite) |
 | `trace_max_feedback_failures` | `3` | Distinct failures reported per turn |
-| `rw_total_walks` | `100` | (legacy path) random walks per evaluation |
+| `rw_total_walks` | `100` | Walks per evaluation in the legacy path and the end-of-run scoring |
+| `progress` | `'auto'` | Terminal display: `'auto'` (TTY detection), `'line'`, `'quiet'` |
+
+## Terminal progress display
+
+`progress.py` renders a single status line (opt-in via `main.py`; silent in
+tests). On a TTY it updates in place once per second; when piped it emits a
+plain line at most every 30 seconds. Permanent one-line events mark turn
+outcomes, new best scores, and run completion. Example:
+
+```
+[grippers|evolve] · cand 2/3 · turn 5/15 · replaying 8 traces · best 0.857 · traces 8/100 · 04:32
+turn 5/15 · rating 0.857 · new best
+```
+
+A stale `trace_store.json` in the run folder (from an interrupted run) is
+deleted at startup.
 
 ## Testing
 
