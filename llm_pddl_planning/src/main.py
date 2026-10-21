@@ -65,6 +65,19 @@ _CONFIG = config_flags.DEFINE_config_dict(
             entity="your-wandb-entity",
         ),
         exp_flags=dict(
+            # Trace-based regression evaluation (see src/README_trace_evaluation.md)
+            use_trace_eval=True,
+            trace_store_path='',
+            run_exp_dir='',
+            trace_initial=4,
+            trace_growth_batch=4,
+            trace_max=100,
+            trace_goal_check_every=2,
+            trace_seed_base=42,
+            trace_walk_steps=5,
+            trace_growth_pool=4,
+            trace_max_feedback_failures=3,
+            rw_total_walks=100,
         ),
         search_args=dict(
             time_limit_seconds=120,  # Time limit for translation in seconds
