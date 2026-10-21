@@ -37,6 +37,12 @@ export WANDB_MODE
 MODEL_NAME="${MODEL_NAME:-deepseek-v4-pro}"
 TIME_LIMIT_SECONDS=7200 # 120 minutes
 
+# Which data subdirectory holds the *target* domains:
+#   'domains'     -> llm_pddl_planning/data/domains       (classic benchmarks)
+#   'ood_domains' -> llm_pddl_planning/data/ood_domains   (OOD set, default)
+#   (canonical_countable always uses connectR_Project regardless of this)
+TARGET_DATA_DIR="${TARGET_DATA_DIR:-ood_domains}"
+
 if [[ -z "${PYTHON_BIN:-}" ]]; then
   if [[ -x "./.venv/bin/python" ]]; then
     PYTHON_BIN="./.venv/bin/python"
@@ -54,15 +60,41 @@ prefix_domain_output() {
   done
 }
 
+# Domains available under llm_pddl_planning/data/domains (classic benchmarks).
+# Use these together with:  TARGET_DATA_DIR=domains bash reproduce.sh
+# All of the below have domain.nl; those with a predicate_descriptor.py are
+# marked "desc". Domains with NO descriptor still run but produce less
+# readable random-walk feedback.
+DOMAINS_DATA_DOMAINS=(
+  "grippers"            # desc
+  "blocksworld"         # desc
+  "barman"              # desc
+  "driverlog"           # desc
+  "floortile"           # desc
+  "hiking-agl14-strips" # desc
+  "movie"               # desc
+  "satellite"           # desc
+  "storage"             # desc
+  "termes"              # desc
+  # "blocks"            # no domain.nl (data not prepared)
+  # "logistics00"       # no predicate_descriptor.py
+  # "mprime"            # no predicate_descriptor.py
+  # "openstacks"        # no predicate_descriptor.py
+  # "parking-opt11-strips" # no predicate_descriptor.py
+  # "scanalyzer-08-strips" # no predicate_descriptor.py
+  # "trucks"            # no predicate_descriptor.py
+  # "zenotravel"        # no predicate_descriptor.py
+)
+
 DOMAINS=(
-  # "barman" 
-  # "childsnack-opt14-strips" 
+  # "barman"
+  # "childsnack-opt14-strips"
   # # "depot" # removed becuase there is no predicate dictionary
-  # "driverlog" 
-  # "floortile" 
-  # "grippers-ood" 
-  # "hiking-agl14-strips" 
-  # "logistics00" 
+  # "driverlog"
+  # "floortile"
+  # "grippers-ood"
+  # "hiking-agl14-strips"
+  # "logistics00"
   # # "miconic" # removed since data is not prepared properly
   # "movie"
   # "mprime" 
@@ -101,6 +133,12 @@ DOMAINS=(
   'canonical_countable'
 )
 
+# If TARGET_DATA_DIR=domains, run the classic-benchmark list by default
+# (unless DOMAINS was already overridden in the environment).
+if [[ "${TARGET_DATA_DIR}" == "domains" && -z "${DOMAINS_OVERRIDDEN:-}" ]]; then
+  DOMAINS=("${DOMAINS_DATA_DOMAINS[@]}")
+fi
+
 run_model() {
   local domain_name="$1"
   local seed="$2"
@@ -126,6 +164,7 @@ run_model() {
     --cfg.problem_translation_args.active=True \
     --cfg.problem_translation_args.n_candidates=3 \
     --cfg.target_domain_name="${domain_name}" \
+    --cfg.target_data_dir="${TARGET_DATA_DIR}" \
     --cfg.env_args.fd_py_path="${FD_PY_PATH}" \
     --cfg.env_args.val_bin_path="${VAL_BIN_PATH}" \
     --cfg.gpt_args.api_key="${OPENAI_API_KEY}" \

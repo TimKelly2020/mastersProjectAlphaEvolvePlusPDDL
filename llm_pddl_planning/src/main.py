@@ -60,6 +60,11 @@ _CONFIG = config_flags.DEFINE_config_dict(
         max_tasks=5,  # Maximum number of tasks to evaluate
         context_domain_name='blocksworld', # This is strict, all the prompts are based on blocksworld
         target_domain_name='grippers',
+        # Subfolder under data_path that holds the *target* domains. Use
+        # 'domains' for the classic benchmarks in llm_pddl_planning/data/domains,
+        # 'ood_domains' for the out-of-distribution set (default, preserves the
+        # original behaviour), or 'connectR_Project' for canonical_countable.
+        target_data_dir='ood_domains',
         wandb_args=dict(
             project="llm-planning",
             entity="your-wandb-entity",
@@ -127,7 +132,18 @@ def run(cfg):
 
     gpt_client = GPTClient(GPTConfig(**cfg.gpt_args))
     context_domain = Domain(os.path.join(cfg.data_path, 'domains'), cfg.context_domain_name)
-    target_data_root = os.path.join(cfg.data_path, 'connectR_Project') if cfg.target_domain_name == 'canonical_countable' else os.path.join(cfg.data_path, 'ood_domains')
+    # Resolve the target domain root. canonical_countable always lives in
+    # connectR_Project; otherwise honour cfg.target_data_dir (default
+    # 'ood_domains' preserves the original behaviour).
+    if cfg.target_domain_name == 'canonical_countable':
+        target_data_root = os.path.join(cfg.data_path, 'connectR_Project')
+    else:
+        target_data_root = os.path.join(cfg.data_path, cfg.target_data_dir)
+    if not os.path.isdir(os.path.join(target_data_root, cfg.target_domain_name)):
+        raise FileNotFoundError(
+            f"Target domain '{cfg.target_domain_name}' not found under {target_data_root}. "
+            f"Available: {sorted(os.listdir(target_data_root)) if os.path.isdir(target_data_root) else 'directory missing'}"
+        )
     target_domain = Domain(target_data_root, cfg.target_domain_name)
     pddl_env = PDDLEnv(**cfg.env_args)
     planning_strategy = PlanningStrategy(**cfg.planning_strategy_args)
