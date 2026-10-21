@@ -382,7 +382,17 @@ def evolution_search(
         iterations=turns,
         config=config_path,
         time_limit_seconds=time_limit_seconds,
+        # Stop evolving as soon as a candidate reaches SOLUTION_FOUND
+        # (combined_score >= 2.0) instead of burning the full iteration budget.
+        target_score=PlanRatings.SOLUTION_FOUND,
     )
+
+    if result.best_score is not None and result.best_score >= PlanRatings.SOLUTION_FOUND:
+        logging.info(
+            "[evolution_search] Solution found; stopping evolution early (best=%.3f).",
+            result.best_score,
+        )
+        progress.event(f"solution found · stopping evolution early (best {result.best_score:.3f})")
 
     cleanedBestCode = _clean_evolve_markers(result.best_code)
     # iteration_found on the best program is the iteration at which the best result was found

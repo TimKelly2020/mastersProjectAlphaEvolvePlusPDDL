@@ -38,6 +38,7 @@ def run_evolution(
     time_limit_seconds: Optional[float] = None,
     output_dir: Optional[str] = None,
     cleanup: bool = True,
+    target_score: Optional[float] = None,
 ) -> EvolutionResult:
     """
     Run evolution with flexible inputs - the main library API
@@ -58,6 +59,8 @@ def run_evolution(
         time_limit_seconds: Wall-clock time limit for evolution (seconds)
         output_dir: Output directory (None for temp directory)
         cleanup: If True, clean up temp files after evolution
+        target_score: If set, stop evolution early once a program's
+            combined_score reaches this value
 
     Returns:
         EvolutionResult with best program and metrics
@@ -100,6 +103,7 @@ def run_evolution(
             time_limit_seconds,
             output_dir,
             cleanup,
+            target_score,
         )
     )
 
@@ -112,6 +116,7 @@ async def _run_evolution_async(
     time_limit_seconds: Optional[float],
     output_dir: Optional[str],
     cleanup: bool,
+    target_score: Optional[float] = None,
 ) -> EvolutionResult:
     """Async implementation of run_evolution"""
 
@@ -163,6 +168,7 @@ async def _run_evolution_async(
         best_program = await controller.run(
             iterations=iterations,
             time_limit_seconds=time_limit_seconds,
+            target_score=target_score,
         )
 
         # Prepare result

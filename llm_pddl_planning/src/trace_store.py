@@ -124,15 +124,17 @@ class TraceStore:
     def save(self):
         if self.path is None:
             return
+        # Hold the lock through the write+rename: parallel evolve evaluations
+        # share one store and would otherwise race on the temp file.
         with self._lock:
             payload = {
                 "version": TRACE_FORMAT_VERSION,
                 "traces": {k: [t.to_dict() for t in v] for k, v in self._traces.items()},
             }
-        tmp_path = self.path + ".tmp"
-        with open(tmp_path, "w") as f:
-            json.dump(payload, f)
-        os.replace(tmp_path, self.path)
+            tmp_path = self.path + ".tmp"
+            with open(tmp_path, "w") as f:
+                json.dump(payload, f)
+            os.replace(tmp_path, self.path)
 
     def add_trace(self, key: str, trace: Trace):
         with self._lock:
