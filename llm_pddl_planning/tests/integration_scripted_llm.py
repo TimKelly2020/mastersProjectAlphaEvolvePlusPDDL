@@ -231,6 +231,27 @@ def main():
         print(f"  [{label:11s}] rating={r['best_rating']:.3f} turns={r['turns_taken']} "
               f"solution={r['solution_found']} traces={r['n_traces']} wall={r['wall_s']}s")
 
+    # Scenario D: regression — correct on turn 1, then an edit breaks pick's
+    # effect (gripper stays free) while weakening drop's precondition so plans
+    # can still succeed. The trace path replays turn 1's recorded traces and
+    # must catch the regression; the random-walk path may accept it.
+    GRIPPER_REGRESSION = [
+        ("move", ["(at-robby ?r ?from)"],
+         ["(at-robby ?r ?to)", "(not (at-robby ?r ?from))"]),
+        ("pick", ["(at ?o ?room)", "(at-robby ?r ?room)", "(free ?r ?g)"],
+         ["(carry ?r ?o ?g)", "(not (at ?o ?room))"]),  # BUG: gripper stays free
+        ("drop", ["(at-robby ?r ?room)"],  # weakened precondition
+         ["(at ?o ?room)", "(free ?r ?g)", "(not (carry ?r ?o ?g))"]),
+    ]
+    print("=== Scenario D: correct -> regression in pick effect ===")
+    res_d = run_scenario("D", [
+        (GRIPPER_PREDICATES, GRIPPER_CORRECT),   # turn 1: correct
+        (GRIPPER_PREDICATES, GRIPPER_REGRESSION),  # turn 2: regression
+    ])
+    for label, r in res_d.items():
+        print(f"  [{label:11s}] rating={r['best_rating']:.3f} turns={r['turns_taken']} "
+              f"solution={r['solution_found']} traces={r['n_traces']} wall={r['wall_s']}s")
+
     print("\nDone.")
 
 
