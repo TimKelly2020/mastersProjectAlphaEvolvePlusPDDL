@@ -24,4 +24,4 @@ Your goal is to achieve the following configuration with the minimum possible co
 - Perch 7 should have only bird 7 at the front.
 - Perch 8 should have only bird 8 at the front.
 
-The total cost of moves should be minimized as indicated by the `aviary_total-cost` function.
+The total cost of moves should be minimized as indicated by the `total-cost` function.

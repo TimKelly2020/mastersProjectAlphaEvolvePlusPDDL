@@ -3,7 +3,7 @@
   (:types aviary_bird aviary_perch)
   (:predicates)
 
-  (:functions (aviary_total-cost) - number)
+  (:functions (total-cost) - number)
 
   (:action move-aviary_perch-to-aviary_perch
     :parameters (?aviary_bird - aviary_bird ?aviary_perchsrc ?aviary_perchdest - aviary_perch)

@@ -1,0 +1,93 @@
+{
+  "aux": {
+    "problem_candidates_aux": [
+      {
+        "best_conv_id": "conv_id_placeholder",
+        "best_rating": 2.0,
+        "best_generated_domain_pddl": "(define (domain gripper-strips)\n    (:requirements :strips :typing)\n    (:types gripper obj robot room)\n    (:predicates (at ?o - obj ?loc - room)  (at-robby ?r - robot ?loc - room)  (carrying ?r - robot ?o - obj ?g - gripper)  (free ?r - robot ?g - gripper))\n    (:action drop\n        :parameters (?r - robot ?o - obj ?room - room ?g - gripper)\n        :precondition (and (at-robby ?r ?room) (carrying ?r ?o ?g))\n        :effect (and (at ?o ?room) (free ?r ?g) (not (carrying ?r ?o ?g)))\n    )\n     (:action move\n        :parameters (?r - robot ?from - room ?to - room)\n        :precondition (at-robby ?r ?from)\n        :effect (and (not (at-robby ?r ?from)) (at-robby ?r ?to))\n    )\n     (:action pick\n        :parameters (?r - robot ?o - obj ?room - room ?g - gripper)\n        :precondition (and (at ?o ?room) (at-robby ?r ?room) (free ?r ?g))\n        :effect (and (not (at ?o ?room)) (carrying ?r ?o ?g) (not (free ?r ?g)))\n    )\n)",
+        "turns_taken": 12,
+        "gen_problem_pddl": "(define (problem gripper-2-2-2)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 - obj robot1 robot2 - robot room1 room2 - room)\n    (:init \n        ; Both Robot1 and Robot2 are in room1.\n        (at-robby robot1 room1)\n        (at-robby robot2 room1)\n        ; Both grippers of Robot1 (rgripper1 and lgripper1) are free.\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Both grippers of Robot2 (rgripper2 and lgripper2) are free.\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Both Ball1 and Ball2 are in room1.\n        (at ball1 room1)\n        (at ball2 room1)\n    )\n    (:goal (and \n              ; Ball1 must remain in room1.\n              (at ball1 room1)\n              ; Ball2 must remain in room1.\n              (at ball2 room1)\n           ))\n)"
+      }
+    ],
+    "best_candidate_idx": 0
+  },
+  "cfg": {
+    "context_domain_name": "blocksworld",
+    "data_path": "./llm_pddl_planning/data",
+    "debug": false,
+    "env_args": {
+      "fd_py_path": "./llm_pddl_planning/src/downward-release-22.06.1/fast-downward.py",
+      "fd_search_time_limit": 180,
+      "val_bin_path": "./llm_pddl_planning/val-src/build/linux64/Release/bin/Validate"
+    },
+    "exp_flags": {
+      "progress": "auto",
+      "run_exp_dir": "./llm_pddl_planning/experiments/paper_table_2/grippers/qwen/qwen3.5-9b-evolve/seed_42",
+      "rw_total_walks": 20,
+      "trace_goal_check_every": 2,
+      "trace_growth_batch": 4,
+      "trace_growth_pool": 4,
+      "trace_initial": 4,
+      "trace_max": 100,
+      "trace_max_feedback_failures": 3,
+      "trace_seed_base": 42,
+      "trace_store_path": "./llm_pddl_planning/experiments/paper_table_2/grippers/qwen/qwen3.5-9b-evolve/seed_42/trace_store.json",
+      "trace_walk_steps": 5,
+      "use_trace_eval": true
+    },
+    "exp_path": "./llm_pddl_planning/experiments",
+    "gpt_args": {
+      "api_key": "lm-studio",
+      "base_url": "http://172.17.144.1:1234/v1",
+      "model_name": "qwen/qwen3.5-9b"
+    },
+    "log_prefix": "paper_table_2/grippers/qwen/qwen3.5-9b-evolve",
+    "max_tasks": 5,
+    "planning_strategy_args": {
+      "best_of_n": 3,
+      "turns": 15
+    },
+    "problem_translation_args": {
+      "active": true,
+      "add_domain_proposal": false,
+      "logprob_candidates": 0,
+      "logprob_selection": false,
+      "n_candidates": 3,
+      "one_domain_per_candidate": true
+    },
+    "run_id": "d6f69a4f",
+    "search_args": {
+      "search_procedure": "evolve",
+      "time_limit_seconds": 7200
+    },
+    "seed": 42,
+    "target_data_dir": "domains",
+    "target_domain_name": "grippers",
+    "wandb_args": {
+      "entity": "your-wandb-team",
+      "project": "your-wandb-project"
+    }
+  },
+  "summary_metrics": {
+    "correct_tasks_score": 1.0,
+    "rw_score": 1.0,
+    "rw_t_to_gen_frac": 1.0,
+    "rw_gen_to_t_frac": 1.0,
+    "used_prompt_tokens": 15469,
+    "used_completion_tokens": 2190,
+    "cost_dollars": -1
+  },
+  "gen_problem_list": [
+    "(define (problem gripper-2-2-2)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 - obj robot1 robot2 - robot room1 room2 - room)\n    (:init \n        ; Both Robot1 and Robot2 are in room1.\n        (at-robby robot1 room1)\n        (at-robby robot2 room1)\n        ; Both grippers of Robot1 (rgripper1 and lgripper1) are free.\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Both grippers of Robot2 (rgripper2 and lgripper2) are free.\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Both Ball1 and Ball2 are in room1.\n        (at ball1 room1)\n        (at ball2 room1)\n    )\n    (:goal (and \n              ; Ball1 must remain in room1.\n              (at ball1 room1)\n              ; Ball2 must remain in room1.\n              (at ball2 room1)\n           ))\n)",
+    "(define (problem gripper-2-3-4)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 ball3 ball4 - obj robot1 robot2 - robot room1 room2 room3 - room)\n    (:init \n        ; Robot1 is in room2 and both its grippers are free.\n        (at-robby robot1 room2)\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Robot2 is in room3 and both its grippers are free.\n        (at-robby robot2 room3)\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Ball1 and Ball4 are in room3.\n        (at ball1 room3)\n        (at ball4 room3)\n        ; Ball2 and Ball3 are in room1.\n        (at ball2 room1)\n        (at ball3 room1)\n    )\n    (:goal (and \n              ; Ball1 must be moved to room2.\n              (at ball1 room2)\n              ; Ball2 must be moved to room2.\n              (at ball2 room2)\n              ; Ball3 must remain in room3.\n              (at ball3 room3)\n              ; Ball4 must remain in room3.\n              (at ball4 room3)\n           ))\n)",
+    "(define (problem gripper-2-5-2)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 - obj robot1 robot2 - robot room1 room2 room3 room4 room5 - room)\n    (:init \n        ; Robot1 is in room1 and both its grippers are free.\n        (at-robby robot1 room1)\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Robot2 is in room2 and both its grippers are free.\n        (at-robby robot2 room2)\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Ball1 and Ball2 are both in room1.\n        (at ball1 room1)\n        (at ball2 room1)\n    )\n    (:goal (and \n              ; Ball1 must be moved to room5.\n              (at ball1 room5)\n              ; Ball2 must be moved to room4.\n              (at ball2 room4)\n           ))\n)",
+    "(define (problem gripper-3-4-4)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 lgripper3 rgripper1 rgripper2 rgripper3 - gripper ball1 ball2 ball3 ball4 - obj robot1 robot2 robot3 - robot room1 room2 room3 room4 - room)\n    (:init \n        ; Robot1 is in room4 and both its grippers (rgripper1 and lgripper1) are free.\n        (at-robby robot1 room4)\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Robot2 is also in room4 and both its grippers (rgripper2 and lgripper2) are free.\n        (at-robby robot2 room4)\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Robot3 is in room1 and both its grippers (rgripper3 and lgripper3) are free.\n        (at-robby robot3 room1)\n        (free robot3 rgripper3)\n        (free robot3 lgripper3)\n        ; Ball1, Ball2, and Ball3 are in room1.\n        (at ball1 room1)\n        (at ball2 room1)\n        (at ball3 room1)\n        ; Ball4 is in room2.\n        (at ball4 room2)\n    )\n    (:goal (and \n              ; Ball1 must remain in room1.\n              (at ball1 room1)\n              ; Ball2 must remain in room1.\n              (at ball2 room1)\n              ; Ball3 must be moved to room3.\n              (at ball3 room3)\n              ; Ball4 must remain in room2.\n              (at ball4 room2)\n           ))\n)",
+    "(define (problem gripper-2-2-5)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 ball3 ball4 ball5 - obj robot1 robot2 - robot room1 room2 - room)\n    (:init \n        ; Robot1 is in room2, with both its right gripper (rgripper1) and left gripper (lgripper1) free.\n        (at-robby robot1 room2)\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Robot2 is in room1, with both its right gripper (rgripper2) and left gripper (lgripper2) free.\n        (at-robby robot2 room1)\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Ball1, Ball2, Ball3, Ball4, and Ball5 are all in room1.\n        (at ball1 room1)\n        (at ball2 room1)\n        (at ball3 room1)\n        (at ball4 room1)\n        (at ball5 room1)\n    )\n    (:goal (and \n              ; Ball1, Ball2, and Ball4 remain in room1.\n              (at ball1 room1)\n              (at ball2 room1)\n              (at ball4 room1)\n              ; Ball3 is moved to room2.\n              (at ball3 room2)\n              ; Ball5 remains in room1.\n              (at ball5 room1)\n           ))\n)"
+  ],
+  "task_0_problem_translation_candidates": [
+    "(define (problem gripper-2-2-2)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 - obj robot1 robot2 - robot room1 room2 - room)\n    (:init \n        ; Both Robot1 and Robot2 are in room1.\n        (at-robby robot1 room1)\n        (at-robby robot2 room1)\n        ; Both grippers of Robot1 (rgripper1 and lgripper1) are free.\n        (free robot1 rgripper1)\n        (free robot1 lgripper1)\n        ; Both grippers of Robot2 (rgripper2 and lgripper2) are free.\n        (free robot2 rgripper2)\n        (free robot2 lgripper2)\n        ; Both Ball1 and Ball2 are in room1.\n        (at ball1 room1)\n        (at ball2 room1)\n    )\n    (:goal (and \n              ; Ball1 must remain in room1.\n              (at ball1 room1)\n              ; Ball2 must remain in room1.\n              (at ball2 room1)\n           ))\n)",
+    "(define (problem gripper-2-2-2)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 - obj robot1 robot2 - robot room1 room2 - room)\n    (:init \n      ; Both Robot1 and Robot2 are in room1.\n      (at-robby robot1 room1)\n      (at-robby robot2 room1)\n      \n      ; Both grippers of Robot1 are free.\n      (free robot1 lgripper1)\n      (free robot1 rgripper1)\n      \n      ; Both grippers of Robot2 are free.\n      (free robot2 lgripper2)\n      (free robot2 rgripper2)\n      \n      ; Both Ball1 and Ball2 are in room1.\n      (at ball1 room1)\n      (at ball2 room1)\n    )\n    (:goal \n      (and \n        ; Ball1 must remain in room1.\n        (at ball1 room1)\n        \n        ; Ball2 must remain in room1.\n        (at ball2 room1)\n      )\n    )\n)",
+    "(define (problem gripper-2-2-2)\n    (:domain gripper-strips)\n    (:objects lgripper1 lgripper2 rgripper1 rgripper2 - gripper ball1 ball2 - obj robot1 robot2 - robot room1 room2 - room)\n    (:init \n      ; Both Robot1 and Robot2 are in room1.\n      (at-robby robot1 room1)\n      (at-robby robot2 room1)\n      \n      ; Both grippers of Robot1 are free.\n      (free robot1 lgripper1)\n      (free robot1 rgripper1)\n      \n      ; Both grippers of Robot2 are free.\n      (free robot2 lgripper2)\n      (free robot2 rgripper2)\n      \n      ; Both Ball1 and Ball2 are in room1.\n      (at ball1 room1)\n      (at ball2 room1)\n    )\n    (:goal (and \n              ; Ball1 must remain in room1.\n              (at ball1 room1)\n              ; Ball2 must remain in room1.\n              (at ball2 room1)\n            )\n    )\n)"
+  ],
+  "best_gen_domain_pddl": "(define (domain gripper-strips)\n    (:requirements :strips :typing)\n    (:types gripper obj robot room)\n    (:predicates (at ?o - obj ?loc - room)  (at-robby ?r - robot ?loc - room)  (carrying ?r - robot ?o - obj ?g - gripper)  (free ?r - robot ?g - gripper))\n    (:action drop\n        :parameters (?r - robot ?o - obj ?room - room ?g - gripper)\n        :precondition (and (at-robby ?r ?room) (carrying ?r ?o ?g))\n        :effect (and (at ?o ?room) (free ?r ?g) (not (carrying ?r ?o ?g)))\n    )\n     (:action move\n        :parameters (?r - robot ?from - room ?to - room)\n        :precondition (at-robby ?r ?from)\n        :effect (and (not (at-robby ?r ?from)) (at-robby ?r ?to))\n    )\n     (:action pick\n        :parameters (?r - robot ?o - obj ?room - room ?g - gripper)\n        :precondition (and (at ?o ?room) (at-robby ?r ?room) (free ?r ?g))\n        :effect (and (not (at ?o ?room)) (carrying ?r ?o ?g) (not (free ?r ?g)))\n    )\n)"
+}

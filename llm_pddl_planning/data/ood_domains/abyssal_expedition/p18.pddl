@@ -1,12 +1,12 @@
 (define (problem abyss_submarineprob4621) (:domain abyssal_expedition)
 (:objects
-	abyss_general - abyss_Lander
-	abyss_colour abyss_high_res abyss_low_res - abyss_Mode
-	abyss_submarine0 abyss_submarine1 abyss_submarine2 abyss_submarine3 abyss_submarine4 abyss_submarine5 - abyss_Rover
-	abyss_submarine0cargo-bay abyss_submarine1cargo-bay abyss_submarine2cargo-bay abyss_submarine3cargo-bay abyss_submarine4cargo-bay abyss_submarine5cargo-bay - abyss_Store
-	abyss_trench0 abyss_trench1 abyss_trench2 abyss_trench3 abyss_trench4 abyss_trench5 abyss_trench6 abyss_trench7 abyss_trench8 abyss_trench9 abyss_trench10 abyss_trench11 abyss_trench12 abyss_trench13 abyss_trench14 abyss_trench15 abyss_trench16 abyss_trench17 abyss_trench18 abyss_trench19 - abyss_Waypoint
-	abyss_sonar0 abyss_sonar1 abyss_sonar2 abyss_sonar3 abyss_sonar4 abyss_sonar5 abyss_sonar6 - abyss_Camera
-	abyss_anomaly0 abyss_anomaly1 abyss_anomaly2 abyss_anomaly3 abyss_anomaly4 abyss_anomaly5 abyss_anomaly6 - abyss_Objective
+	abyss_general - abyss_mothership
+	abyss_colour abyss_high_res abyss_low_res - abyss_mode
+	abyss_submarine0 abyss_submarine1 abyss_submarine2 abyss_submarine3 abyss_submarine4 abyss_submarine5 - abyss_submarine
+	abyss_submarine0cargo-bay abyss_submarine1cargo-bay abyss_submarine2cargo-bay abyss_submarine3cargo-bay abyss_submarine4cargo-bay abyss_submarine5cargo-bay - abyss_cargo-bay
+	abyss_trench0 abyss_trench1 abyss_trench2 abyss_trench3 abyss_trench4 abyss_trench5 abyss_trench6 abyss_trench7 abyss_trench8 abyss_trench9 abyss_trench10 abyss_trench11 abyss_trench12 abyss_trench13 abyss_trench14 abyss_trench15 abyss_trench16 abyss_trench17 abyss_trench18 abyss_trench19 - abyss_trench
+	abyss_sonar0 abyss_sonar1 abyss_sonar2 abyss_sonar3 abyss_sonar4 abyss_sonar5 abyss_sonar6 - abyss_sonar
+	abyss_anomaly0 abyss_anomaly1 abyss_anomaly2 abyss_anomaly3 abyss_anomaly4 abyss_anomaly5 abyss_anomaly6 - abyss_anomaly
 	)
 (:init
 	(abyss_visible abyss_trench0 abyss_trench1)

@@ -1,5 +1,5 @@
 (define (domain forge_conveyor)
-  (:requirements :typing :action-costs :numeric-fluents)
+  (:requirements :typing :action-costs)
   (:types forge_anvil-lane forge_ingot - forge_object)
   (:predicates (forge_positioned-on ?forge_c - forge_ingot ?forge_s - forge_anvil-lane)
 	       (forge_heat-treatd ?forge_c - forge_ingot)
@@ -7,7 +7,7 @@
 	       (forge_CYCLE-4 ?forge_s1 ?forge_s2 ?forge_s3 ?forge_s4 - forge_anvil-lane)
 	       (forge_CYCLE-2-WITH-ANALYSIS ?forge_s1 ?forge_s2 - forge_anvil-lane)
 	       (forge_CYCLE-4-WITH-ANALYSIS ?forge_s1 ?forge_s2 ?forge_s3 ?forge_s4 - forge_anvil-lane))
-  (:functions (forge_total-cost) - number)
+  (:functions (total-cost) - number)
 
   (:action forge_heat-treat-2
    :parameters (?forge_s1 ?forge_s2 - forge_anvil-lane ?forge_c1 ?forge_c2 - forge_ingot)
@@ -20,7 +20,7 @@
 		(forge_positioned-on ?forge_c1 ?forge_s2)
 		(forge_positioned-on ?forge_c2 ?forge_s1)
 		(forge_heat-treatd ?forge_c1)
-		(increase (forge_total-cost) 3)
+		(increase (total-cost) 3)
 	   )
    )
 
@@ -41,7 +41,7 @@
 		(forge_positioned-on ?forge_c3 ?forge_s2)
 		(forge_positioned-on ?forge_c4 ?forge_s3)
 		(forge_heat-treatd ?forge_c1)
-		(increase (forge_total-cost) 3)
+		(increase (total-cost) 3)
 	   )
    )
 	       
@@ -55,7 +55,7 @@
 		(not (forge_positioned-on ?forge_c2 ?forge_s2))
 		(forge_positioned-on ?forge_c1 ?forge_s2)
 		(forge_positioned-on ?forge_c2 ?forge_s1)
-		(increase (forge_total-cost) 1)
+		(increase (total-cost) 1)
 	   )
   )
 
@@ -75,7 +75,7 @@
 		(forge_positioned-on ?forge_c2 ?forge_s1)
 		(forge_positioned-on ?forge_c3 ?forge_s2)
 		(forge_positioned-on ?forge_c4 ?forge_s3)
-		(increase (forge_total-cost) 1)
+		(increase (total-cost) 1)
 	   )
    )
 )

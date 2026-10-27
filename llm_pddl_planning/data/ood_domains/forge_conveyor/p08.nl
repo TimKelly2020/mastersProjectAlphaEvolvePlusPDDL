@@ -12,4 +12,4 @@ Your goal is to achieve the following:
 - All ingots (forge_ingot-in-1 to forge_ingot-in-5 and forge_ingot-out-1 to forge_ingot-out-5) must be heat-treated.
 - Each ingot must be positioned on its corresponding anvil lane, maintaining the initial input-output pairing (forge_ingot-in-1 on forge_seg-in-1, forge_ingot-out-1 on forge_seg-out-1, and so on).
 
-The objective is to minimize the total cost (forge_total-cost) of the forging process.
+The objective is to minimize the total cost (total-cost) of the forging process.

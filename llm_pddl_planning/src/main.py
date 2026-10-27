@@ -83,9 +83,11 @@ _CONFIG = config_flags.DEFINE_config_dict(
             trace_walk_steps=5,
             trace_growth_pool=4,
             trace_max_feedback_failures=3,
-            rw_total_walks=100,
+            rw_total_walks=20,
             # Terminal progress display: 'auto' (TTY detection), 'line', 'quiet'
             progress='auto',
+            # Terminal log level: 'CRITICAL' (quiet, default), 'WARNING', 'INFO'
+            console_log_level='CRITICAL',
         ),
         search_args=dict(
             time_limit_seconds=120,  # Time limit for translation in seconds
@@ -112,8 +114,12 @@ def run(cfg):
     file_handler.setFormatter(file_formatter)
     root_logger.addHandler(file_handler)
 
-    # Set console stream handler to WARNING to keep the terminal focused
-    coloredlogs.install(level="WARNING", logger=root_logger)
+    # Console shows only the progress line and key events by default; the full
+    # detail (model errors, tracebacks) stays in run.log. Use
+    # --cfg.exp_flags.console_log_level=WARNING to see warnings in the terminal.
+    console_level = str(cfg.exp_flags.get('console_log_level', 'CRITICAL')).upper()
+    os.environ['OPENEVOLVE_CONSOLE_LOG_LEVEL'] = console_level
+    coloredlogs.install(level=console_level, logger=root_logger)
 
     # Stop HTTP request logging flood from third-party libraries
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -267,6 +273,18 @@ def run(cfg):
         json.dump(summary_log_dict, f, indent=2)
     # wandb_run.save(summary_log_path)
     file_logger.info(f"Used tokens: {gpt_client.used_tokens}")
+    progress.event(
+        "\n".join([
+            "",
+            f"===== {cfg.target_domain_name} | {cfg.search_args.search_procedure} | {cfg.gpt_args.model_name} | seed {cfg.seed} =====",
+            f"  search best rating : {best_rating:.3f}",
+            f"  correct tasks      : {correct_tasks_frac:.3f}",
+            f"  random-walk score  : {correct_tasks_rw_score:.3f} (t->gen {rw_t_to_gen_frac:.2f}, gen->t {rw_gen_to_t_frac:.2f})",
+            f"  tokens             : {gpt_client.used_prompt_tokens} prompt / {gpt_client.used_completion_tokens} completion",
+            f"  results saved to   : {run_exp_dir}",
+            "",
+        ])
+    )
 
 
 def main(_):

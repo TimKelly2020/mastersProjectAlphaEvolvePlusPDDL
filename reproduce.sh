@@ -20,13 +20,6 @@ OPENAI_MAX_RETRIES="${OPENAI_MAX_RETRIES:-0}"
 WANDB_ENTITY="your-wandb-team"
 WANDB_PROJECT="your-wandb-project"
 
-if [[ -z "${OPENAI_API_KEY}" ]]; then
-  echo "Missing OPENAI_API_KEY. Export your DeepSeek key first, for example:"
-  echo "  export OPENAI_API_KEY='your_key_here'"
-  echo "  export OPENAI_BASE_URL='https://api.deepseek.com'"
-  exit 1
-fi
-
 # Ensure the openevolve package is importable
 export PYTHONPATH="${PYTHONPATH}:$(pwd)/openevolve"
 
@@ -37,11 +30,63 @@ export WANDB_MODE
 MODEL_NAME="${MODEL_NAME:-deepseek-v4-pro}"
 TIME_LIMIT_SECONDS=7200 # 120 minutes
 
-# Which data subdirectory holds the *target* domains:
-#   'domains'     -> llm_pddl_planning/data/domains       (classic benchmarks)
-#   'ood_domains' -> llm_pddl_planning/data/ood_domains   (OOD set, default)
-#   (canonical_countable always uses connectR_Project regardless of this)
-TARGET_DATA_DIR="${TARGET_DATA_DIR:-ood_domains}"
+# Select the target data folder and domains together:
+#   'domains:grippers,barman'                         (classic benchmarks)
+#   'ood_domains:foo,bar'                             (OOD domains)
+#   'connectR_Project:canonical_countable'             (canonical project)
+# Defaults to the previous run: canonical_countable.
+TARGET_DOMAINS="${TARGET_DOMAINS:-connectR_Project:canonical_countable}"
+
+if [[ "${TARGET_DOMAINS}" != *:* ]]; then
+  echo "Invalid TARGET_DOMAINS='${TARGET_DOMAINS}'. Expected <data_dir>:<domain>[,<domain>...]."
+  exit 1
+fi
+
+TARGET_DATA_DIR="${TARGET_DOMAINS%%:*}"
+DOMAIN_LIST="${TARGET_DOMAINS#*:}"
+case "${TARGET_DATA_DIR}" in
+  domains|ood_domains|connectR_Project) ;;
+  *)
+    echo "Invalid target data directory '${TARGET_DATA_DIR}'. Use domains, ood_domains, or connectR_Project."
+    exit 1
+    ;;
+esac
+
+if [[ -z "${DOMAIN_LIST}" || "${DOMAIN_LIST}" == ,* || "${DOMAIN_LIST}" == *, || "${DOMAIN_LIST}" == *,,* ]]; then
+  echo "Invalid domain list in TARGET_DOMAINS='${TARGET_DOMAINS}'. Use comma-separated domain names."
+  exit 1
+fi
+
+IFS=',' read -r -a TARGET_DOMAIN_NAMES <<< "${DOMAIN_LIST}"
+
+for i in "${!TARGET_DOMAIN_NAMES[@]}"; do
+  domain_name="${TARGET_DOMAIN_NAMES[$i]}"
+  domain_name="${domain_name#"${domain_name%%[![:space:]]*}"}"
+  domain_name="${domain_name%"${domain_name##*[![:space:]]}"}"
+  if [[ -z "${domain_name}" ]]; then
+    echo "Empty domain name in TARGET_DOMAINS='${TARGET_DOMAINS}'."
+    exit 1
+  fi
+  TARGET_DOMAIN_NAMES[$i]="${domain_name}"
+  if [[ "${domain_name}" == "canonical_countable" && "${TARGET_DATA_DIR}" != "connectR_Project" ]]; then
+    echo "Domain 'canonical_countable' must use the connectR_Project data directory."
+    exit 1
+  fi
+  if [[ "${domain_name}" == */* || ! -d "./llm_pddl_planning/data/${TARGET_DATA_DIR}/${domain_name}" ]]; then
+    echo "Domain '${domain_name}' not found under ./llm_pddl_planning/data/${TARGET_DATA_DIR}."
+    exit 1
+  fi
+done
+
+printf 'Target selection: data_dir=%s domains=%s\n' \
+  "${TARGET_DATA_DIR}" "$(IFS=,; echo "${TARGET_DOMAIN_NAMES[*]}")"
+
+if [[ -z "${OPENAI_API_KEY}" ]]; then
+  echo "Missing OPENAI_API_KEY. Export your DeepSeek key first, for example:"
+  echo "  export OPENAI_API_KEY='your_key_here'"
+  echo "  export OPENAI_BASE_URL='https://api.deepseek.com'"
+  exit 1
+fi
 
 if [[ -z "${PYTHON_BIN:-}" ]]; then
   if [[ -x "./.venv/bin/python" ]]; then
@@ -59,85 +104,6 @@ prefix_domain_output() {
     printf '%s%s\n' "$prefix" "$line"
   done
 }
-
-# Domains available under llm_pddl_planning/data/domains (classic benchmarks).
-# Use these together with:  TARGET_DATA_DIR=domains bash reproduce.sh
-# All of the below have domain.nl; those with a predicate_descriptor.py are
-# marked "desc". Domains with NO descriptor still run but produce less
-# readable random-walk feedback.
-DOMAINS_DATA_DOMAINS=(
-  "grippers"            # desc
-  "blocksworld"         # desc
-  "barman"              # desc
-  "driverlog"           # desc
-  "floortile"           # desc
-  "hiking-agl14-strips" # desc
-  "movie"               # desc
-  "satellite"           # desc
-  "storage"             # desc
-  "termes"              # desc
-  # "blocks"            # no domain.nl (data not prepared)
-  # "logistics00"       # no predicate_descriptor.py
-  # "mprime"            # no predicate_descriptor.py
-  # "openstacks"        # no predicate_descriptor.py
-  # "parking-opt11-strips" # no predicate_descriptor.py
-  # "scanalyzer-08-strips" # no predicate_descriptor.py
-  # "trucks"            # no predicate_descriptor.py
-  # "zenotravel"        # no predicate_descriptor.py
-)
-
-DOMAINS=(
-  # "barman"
-  # "childsnack-opt14-strips"
-  # # "depot" # removed becuase there is no predicate dictionary
-  # "driverlog"
-  # "floortile"
-  # "grippers-ood"
-  # "hiking-agl14-strips"
-  # "logistics00"
-  # # "miconic" # removed since data is not prepared properly
-  # "movie"
-  # "mprime" 
-  # "openstacks"
-  # "parking-opt11-strips" 
-  # # "rovers" # removed since data is not prepared properly
-  # "satellite"  
-  # "scanalyzer-08-strips" 
-  # "storage" 
-  # "termes" 
-  # "trucks" 
-  # "zenotravel"
-  # "abyssal_expedition"
-  # "alchemy_workshop" 
-  # "arcade_questnight"
-  # "archive_stacks" # fixed
-  # # "aviary_perches" # numerical fluents are not supported
-  # "beaver_damworks" 
-  # "concert_production" # fixed
-  # "deep_sea_lift"
-  # # "dragon_transit" # WSL memory error
-  # "evacuation_convoy"
-  # # "forge_conveyor" # numerical fluents are not supported
-  # # "garden_plots" # numerical fluents are not supported
-  # "harbor_barges" # fixed
-  # "hospital_nutrition" # fixed
-  # "library_stacks" # fixed
-  # "mounted_couriers" # fixed
-  # "museum_vaults" # fixed
-  # "mythic_relics" # fixed
-  # "octopus_reefs" # fixed
-  # "octopus_reefs_prepared" # fixed
-  # "runic_synthesis" # fixed
-  # "submarine_drydock" # fixed
-  # "weather_balloons" # fixed
-  'canonical_countable'
-)
-
-# If TARGET_DATA_DIR=domains, run the classic-benchmark list by default
-# (unless DOMAINS was already overridden in the environment).
-if [[ "${TARGET_DATA_DIR}" == "domains" && -z "${DOMAINS_OVERRIDDEN:-}" ]]; then
-  DOMAINS=("${DOMAINS_DATA_DOMAINS[@]}")
-fi
 
 run_model() {
   local domain_name="$1"
@@ -176,7 +142,7 @@ run_model() {
 
 ##################### Run Model (Table 2) #####################
 
-for domain_name in "${DOMAINS[@]}"; do
+for domain_name in "${TARGET_DOMAIN_NAMES[@]}"; do
   for seed in "42"; do
     run_model "${domain_name}" "${seed}" "evolve"
     run_model "${domain_name}" "${seed}" "greedy"

@@ -68,8 +68,6 @@ class GPTClient:
         'gpt-4.1-mini-2025-04-14',
         'gpt-5-mini-2025-08-07',
         'gpt-5.4-mini',
-        'gemma-4-12b-qat',
-        'gemma-4-26b-a4b-qat',
     ]
 
     def _get_effective_base_url(self, config_base_url: Optional[str] = None) -> Optional[str]:
@@ -93,7 +91,13 @@ class GPTClient:
     DEEPSEEK_MODELS = [
         'deepseek-v4-pro',
     ]
-    OPENAI_COMPATIBLE_MODELS = OPENAI_MODELS + DEEPSEEK_MODELS
+    # Served by local OpenAI-compatible servers (LM Studio); they ignore n>1 and logprobs.
+    LOCAL_MODELS = [
+        'google/gemma-4-e4b',
+        'gemma-4-12b-qat',
+        'gemma-4-26b-a4b-qat',
+    ]
+    OPENAI_COMPATIBLE_MODELS = OPENAI_MODELS + DEEPSEEK_MODELS + LOCAL_MODELS
     PRICE_PER_M = {
         'gpt-3.5-turbo-1106': 1.0,
         'gpt-3.5-turbo-0125': 0.5,
@@ -107,6 +111,7 @@ class GPTClient:
         'gemini-3-flash-preview': 0,
         'gpt-5-mini-2025-08-07': 2,
         'gpt-4.1-mini-2025-04-14': 1.6,
+        'google/gemma-4-e4b': 0,
         'gemma-4-12b-qat': 0,
         'gemma-4-26b-a4b-qat': 0,
         'deepseek-v4-pro': 2.27,
@@ -171,7 +176,12 @@ class GPTClient:
         if is_openai_compatible:
             supports_logprobs = self.config.model_name in self.OPENAI_COMPATIBLE_MODELS and self._supports_logprobs(self.config.model_name)
             request_temperature = self._normalize_temperature(self.config.model_name, temperature)
-            if self.config.model_name in self.DEEPSEEK_MODELS and n != 1:
+            # Custom endpoints (e.g. LM Studio, Ollama) typically ignore n>1 and return one choice.
+            if n != 1 and (
+                self.config.model_name in self.DEEPSEEK_MODELS
+                or self.config.model_name in self.LOCAL_MODELS
+                or self.config.model_name not in self.OPENAI_COMPATIBLE_MODELS
+            ):
                 logging.warning(
                     "Model %s only supports n=1; issuing %s sequential single-completion requests.",
                     self.config.model_name,
@@ -185,6 +195,8 @@ class GPTClient:
                         'temperature': request_temperature,
                         'n': 1,
                     }
+                    if self.config.model_name not in self.DEEPSEEK_MODELS:
+                        single_kwargs['max_tokens'] = max_tokens
 
                     completion_results.append(self.openai_completion_with_backoff(**single_kwargs))
 

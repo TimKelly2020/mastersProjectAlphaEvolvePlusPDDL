@@ -9,7 +9,7 @@
     (aviary_perch-clear ?aviary_perch - aviary_perch)
  )
 
-(:functions (aviary_total-cost) - aviary_number)
+(:functions (total-cost) - number)
 
 	(:action move-aviary_perch-to-aviary_perch
 		:parameters (?aviary_bird - aviary_bird ?aviary_perchsrc ?aviary_perchdest - aviary_perch)
@@ -23,7 +23,7 @@
 			(aviary_perch-clear ?aviary_perchsrc)
 			(aviary_at-perch-num ?aviary_bird ?aviary_perchdest)
 			(not (aviary_at-perch-num ?aviary_bird ?aviary_perchsrc))
-                        (increase (aviary_total-cost) 1)
+                        (increase (total-cost) 1)
 		)
 	)
 
@@ -41,7 +41,7 @@
 			(aviary_behind-tail-bird ?aviary_bird ?aviary_birddest)
 			(not (aviary_at-perch-num ?aviary_bird ?aviary_perchsrc))
 			(not (aviary_at-perch ?aviary_bird))
-                        (increase (aviary_total-cost) 1)
+                        (increase (total-cost) 1)
 		)
 	)
 
@@ -58,7 +58,7 @@
 			(aviary_at-perch-num ?aviary_bird ?aviary_perchdest)
 			(not (aviary_behind-tail-bird ?aviary_bird ?aviary_birdsrc))
 			(aviary_at-perch ?aviary_bird)
-                        (increase (aviary_total-cost) 1)
+                        (increase (total-cost) 1)
 		)
 	)
 
@@ -75,7 +75,7 @@
 			(aviary_bird-clear ?aviary_birdsrc)
 			(aviary_behind-tail-bird ?aviary_bird ?aviary_birddest)
 			(not (aviary_behind-tail-bird ?aviary_bird ?aviary_birdsrc))
-                        (increase (aviary_total-cost) 1)
+                        (increase (total-cost) 1)
 		)
 	)
 )

@@ -5,7 +5,7 @@
      aviary_perch_00 aviary_perch_01 aviary_perch_02 aviary_perch_03 aviary_perch_04 aviary_perch_05 aviary_perch_06 aviary_perch_07 aviary_perch_08 aviary_perch_09 aviary_perch_10 - aviary_perch
   )
   (:init
-    (= (aviary_total-cost) 0)
+    (= (total-cost) 0)
     (aviary_at-perch aviary_bird_17)
     (aviary_at-perch-num aviary_bird_17 aviary_perch_00)
     (aviary_behind-tail-bird aviary_bird_14 aviary_bird_17)
@@ -72,7 +72,7 @@
       (aviary_at-perch-num aviary_bird_10 aviary_perch_10)
     )
   )
-(:metric minimize (aviary_total-cost))
+(:metric minimize (total-cost))
 )
 ; =========== INIT =========== 
 ;  aviary_perch_00: aviary_bird_17 aviary_bird_14 

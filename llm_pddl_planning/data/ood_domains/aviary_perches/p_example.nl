@@ -31,4 +31,4 @@ Your goal is to rearrange the birds so that:
 - aviary_bird_10 is on aviary_perch_10 and is clear.
 - aviary_bird_11 is on aviary_perch_11 and is clear.
 
-The objective is to achieve this goal configuration with the minimum possible cost, as indicated by the `aviary_total-cost` function.
+The objective is to achieve this goal configuration with the minimum possible cost, as indicated by the `total-cost` function.

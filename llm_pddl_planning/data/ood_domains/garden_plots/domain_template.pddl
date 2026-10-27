@@ -2,7 +2,7 @@
   (:requirements :typing :action-costs)
   (:types garden_gardener garden_plot garden_species - garden_object)
   (:predicates)
-  (:functions (garden_total-cost))
+  (:functions (total-cost))
 
   (:action garden_switch-seed
     :parameters (?garden_r - garden_gardener ?garden_c - garden_species ?garden_c2 - garden_species)

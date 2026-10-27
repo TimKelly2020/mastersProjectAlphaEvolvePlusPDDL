@@ -10,4 +10,4 @@ The domain defines the following actions:
 
 4. move-aviary_bird-to-aviary_bird: This action moves a bird from behind one bird to behind another bird. The preconditions are that the moving bird is clear, the destination bird is clear, the moving bird is behind the source bird, and the destination bird is at a perch. The effect is that the moving bird is now behind the destination bird, the source bird is clear, the destination bird is no longer clear, the moving bird is no longer behind the source bird, and the total cost is increased by 1.
 
-The problem instance specifies the initial and goal configurations of birds on perches, and the objective is to achieve the goal configuration with the minimum possible cost, as indicated by the `aviary_total-cost` function.
+The problem instance specifies the initial and goal configurations of birds on perches, and the objective is to achieve the goal configuration with the minimum possible cost, as indicated by the `total-cost` function.

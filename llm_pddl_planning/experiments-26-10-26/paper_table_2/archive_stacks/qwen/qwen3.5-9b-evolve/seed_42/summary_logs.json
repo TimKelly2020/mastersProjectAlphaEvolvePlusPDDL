@@ -1,0 +1,108 @@
+{
+  "aux": {
+    "problem_candidates_aux": [
+      {
+        "best_conv_id": "conv_id_placeholder",
+        "best_rating": 0.4363636363636364,
+        "best_generated_domain_pddl": "(define (domain archive_stacks)\n    (:requirements :strips)\n    (:predicates (lib_arm-empty) (lib_checked-out ?x)  (lib_rests-on ?x ?y)  (lib_rests-on-shelf ?x)  (lib_uncovered ?x))\n    (:action lib_checkout\n        :parameters (?lib_ob)\n        :precondition (and (lib_uncovered ?lib_ob) (lib_rests-on-shelf ?lib_ob) (lib_arm-empty))\n        :effect (and (lib_checked-out ?lib_ob) (not (lib_uncovered ?lib_ob)) (not (lib_rests-on-shelf ?lib_ob)) (not (lib_arm-empty)))\n    )\n     (:action lib_reshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_checked-out ?lib_ob) (lib_uncovered ?lib_underob))\n        :effect (and (lib_rests-on ?lib_ob ?lib_underob) (not (lib_checked-out ?lib_ob)) (lib_uncovered ?lib_underob) (not (lib_uncovered ?lib_ob)) (lib_arm-empty))\n    )\n     (:action lib_return\n        :parameters (?lib_ob)\n        :precondition (lib_checked-out ?lib_ob)\n        :effect (and (lib_uncovered ?lib_ob) (lib_rests-on-shelf ?lib_ob) (not (lib_checked-out ?lib_ob)) (lib_arm-empty))\n    )\n     (:action lib_unshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_rests-on ?lib_ob ?lib_underob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n        :effect (and (lib_checked-out ?lib_ob) (lib_rests-on ?lib_underob ?lib_ob) (not (lib_rests-on ?lib_ob ?lib_underob)) (lib_uncovered ?lib_underob) (not (lib_uncovered ?lib_ob)) (not (lib_arm-empty)))\n    )\n)",
+        "turns_taken": 5,
+        "gen_problem_pddl": "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      (lib_arm-empty)\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal \n      (and\n        (lib_rests-on lib_b2 lib_b3)\n        (lib_rests-on lib_b3 lib_b1)\n      )\n    )\n)"
+      },
+      {
+        "best_conv_id": "conv_id_placeholder",
+        "best_rating": 0.7968749999999999,
+        "best_generated_domain_pddl": "(define (domain archive_stacks)\n    (:requirements :strips)\n    (:predicates (lib_arm-empty) (lib_checked-out ?x)  (lib_rests-lib_rests-on-shelf ?x)  (lib_rests-on ?x ?y)  (lib_uncovered ?x))\n    (:action lib_checkout\n        :parameters (?lib_ob)\n        :precondition (and (lib_rests-lib_rests-on-shelf ?lib_ob) (lib_arm-empty) (not (lib_checked-out ?lib_ob)))\n        :effect (and (lib_checked-out ?lib_ob) (not (lib_rests-lib_rests-on-shelf ?lib_ob)) (not (lib_uncovered ?lib_ob)) (not (lib_arm-empty)))\n    )\n     (:action lib_reshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_checked-out ?lib_ob) (lib_uncovered ?lib_underob))\n        :effect (and (not (lib_checked-out ?lib_ob)) (lib_rests-on ?lib_ob ?lib_underob) (not (lib_uncovered ?lib_underob)) (lib_arm-empty))\n    )\n     (:action lib_return\n        :parameters (?lib_ob)\n        :precondition (lib_checked-out ?lib_ob)\n        :effect (and (not (lib_checked-out ?lib_ob)) (lib_rests-lib_rests-on-shelf ?lib_ob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n    )\n     (:action lib_unshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_rests-on ?lib_ob ?lib_underob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n        :effect (and (not (lib_rests-on ?lib_ob ?lib_underob)) (lib_checked-out ?lib_ob) (not (lib_uncovered ?lib_ob)) (lib_uncovered ?lib_underob) (not (lib_arm-empty)))\n    )\n)",
+        "turns_taken": 1,
+        "gen_problem_pddl": "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      ; Book lib_b2 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      ; Book lib_b3 is resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal (and \n      ; Book lib_b2 must be resting on book lib_b3.\n      (lib_rests-on lib_b2 lib_b3)\n      ; Book lib_b3 must be resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    ))\n)"
+      },
+      {
+        "best_conv_id": "conv_id_placeholder",
+        "best_rating": 0.7968749999999999,
+        "best_generated_domain_pddl": "(define (domain archive_stacks)\n    (:requirements :strips)\n    (:predicates (lib_arm-empty) (lib_checked-out ?x)  (lib_rests-lib_rests-on-shelf ?x)  (lib_rests-on ?x ?y)  (lib_uncovered ?x))\n    (:action lib_checkout\n        :parameters (?lib_ob)\n        :precondition (and (lib_rests-lib_rests-on-shelf ?lib_ob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n        :effect (and (not (lib_rests-lib_rests-on-shelf ?lib_ob)) (not (lib_uncovered ?lib_ob)) (lib_checked-out ?lib_ob) (not (lib_arm-empty)))\n    )\n     (:action lib_reshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_checked-out ?lib_ob) (lib_uncovered ?lib_underob))\n        :effect (and (lib_rests-on ?lib_ob ?lib_underob) (not (lib_uncovered ?lib_ob)) (not (lib_checked-out ?lib_ob)) (lib_arm-empty))\n    )\n     (:action lib_return\n        :parameters (?lib_ob)\n        :precondition (lib_checked-out ?lib_ob)\n        :effect (and (lib_rests-lib_rests-on-shelf ?lib_ob) (lib_uncovered ?lib_ob) (not (lib_checked-out ?lib_ob)) (lib_arm-empty))\n    )\n     (:action lib_unshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_rests-on ?lib_ob ?lib_underob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n        :effect (and (lib_checked-out ?lib_ob) (not (lib_uncovered ?lib_ob)) (not (lib_rests-on ?lib_ob ?lib_underob)) (lib_uncovered ?lib_underob) (not (lib_arm-empty)))\n    )\n)",
+        "turns_taken": 3,
+        "gen_problem_pddl": "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      ; Book lib_b2 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      ; Book lib_b3 is resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal \n      (and\n        ; Book lib_b2 must be resting on book lib_b3.\n        (lib_rests-on lib_b2 lib_b3)\n        ; Book lib_b3 must be resting on book lib_b1.\n        (lib_rests-on lib_b3 lib_b1)\n      )\n    )\n)"
+      }
+    ],
+    "best_candidate_idx": 1
+  },
+  "cfg": {
+    "context_domain_name": "blocksworld",
+    "data_path": "./llm_pddl_planning/data",
+    "debug": false,
+    "env_args": {
+      "fd_py_path": "./llm_pddl_planning/src/downward-release-22.06.1/fast-downward.py",
+      "fd_search_time_limit": 180,
+      "val_bin_path": "./llm_pddl_planning/val-src/build/linux64/Release/bin/Validate"
+    },
+    "exp_flags": {
+      "console_log_level": "CRITICAL",
+      "progress": "auto",
+      "run_exp_dir": "./llm_pddl_planning/experiments/paper_table_2/archive_stacks/qwen/qwen3.5-9b-evolve/seed_42",
+      "rw_total_walks": 20,
+      "trace_goal_check_every": 2,
+      "trace_growth_batch": 4,
+      "trace_growth_pool": 4,
+      "trace_initial": 4,
+      "trace_max": 100,
+      "trace_max_feedback_failures": 3,
+      "trace_seed_base": 42,
+      "trace_store_path": "./llm_pddl_planning/experiments/paper_table_2/archive_stacks/qwen/qwen3.5-9b-evolve/seed_42/trace_store.json",
+      "trace_walk_steps": 5,
+      "use_trace_eval": true
+    },
+    "exp_path": "./llm_pddl_planning/experiments",
+    "gpt_args": {
+      "api_key": "lm-studio",
+      "base_url": "http://172.17.144.1:1234/v1",
+      "model_name": "qwen/qwen3.5-9b"
+    },
+    "log_prefix": "paper_table_2/archive_stacks/qwen/qwen3.5-9b-evolve",
+    "max_tasks": 5,
+    "planning_strategy_args": {
+      "best_of_n": 3,
+      "turns": 15
+    },
+    "problem_translation_args": {
+      "active": true,
+      "add_domain_proposal": false,
+      "logprob_candidates": 0,
+      "logprob_selection": false,
+      "n_candidates": 3,
+      "one_domain_per_candidate": true
+    },
+    "run_id": "3366e31e",
+    "search_args": {
+      "search_procedure": "evolve",
+      "time_limit_seconds": 7200
+    },
+    "seed": 42,
+    "target_data_dir": "ood_domains",
+    "target_domain_name": "archive_stacks",
+    "wandb_args": {
+      "entity": "your-wandb-team",
+      "project": "your-wandb-project"
+    }
+  },
+  "summary_metrics": {
+    "correct_tasks_score": 0.6,
+    "rw_score": 0.1565217391304348,
+    "rw_t_to_gen_frac": 0.36,
+    "rw_gen_to_t_frac": 0.1,
+    "used_prompt_tokens": 16790,
+    "used_completion_tokens": 1740,
+    "cost_dollars": -1
+  },
+  "gen_problem_list": [
+    "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      ; Book lib_b2 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      ; Book lib_b3 is resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal (and \n      ; Book lib_b2 must be resting on book lib_b3.\n      (lib_rests-on lib_b2 lib_b3)\n      ; Book lib_b3 must be resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    ))\n)",
+    "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b1 lib_b3)\n      (lib_uncovered lib_b1)\n      ; Book lib_b2 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b2)\n      ; Book lib_b3 is resting on book lib_b2.\n      (lib_rests-on lib_b3 lib_b2)\n    )\n    (:goal (and \n      ; Book lib_b2 must be resting on book lib_b3.\n      (lib_rests-on lib_b2 lib_b3)\n      ; Book lib_b3 must be resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    ))\n)",
+    "(define (problem lib_BW-rand-4)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3 lib_b4)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b1 lib_b3)\n      (lib_uncovered lib_b1)\n      ; Book lib_b2 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b2)\n      ; Book lib_b3 is resting on book lib_b2.\n      (lib_rests-on lib_b3 lib_b2)\n      ; Book lib_b4 is resting on the shelf and is uncovered.\n      (lib_rests-lib_rests-on-shelf lib_b4)\n      (lib_uncovered lib_b4)\n    )\n    (:goal (and \n      ; Book lib_b2 must be resting on book lib_b1.\n      (lib_rests-on lib_b2 lib_b1)\n      ; Book lib_b3 must be resting on book lib_b4.\n      (lib_rests-on lib_b3 lib_b4)\n    ))\n)",
+    "(define (problem lib_BW-rand-4)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3 lib_b4)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on book lib_b4.\n      (lib_rests-on lib_b1 lib_b4)\n      ; Book lib_b2 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b2)\n      ; Book lib_b3 is resting on book lib_b1 and is uncovered.\n      (lib_rests-on lib_b3 lib_b1)\n      (lib_uncovered lib_b3)\n      ; Book lib_b4 is resting on book lib_b2.\n      (lib_rests-on lib_b4 lib_b2)\n    )\n    (:goal (and \n      ; Book lib_b1 should be resting on book lib_b2.\n      (lib_rests-on lib_b1 lib_b2)\n      ; Book lib_b2 should be resting on book lib_b3.\n      (lib_rests-on lib_b2 lib_b3)\n      ; Book lib_b3 should be resting on book lib_b4.\n      (lib_rests-on lib_b3 lib_b4)\n    ))\n)",
+    "(define (problem lib_BW-rand-5)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3 lib_b4 lib_b5)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on book lib_b2.\n      (lib_rests-on lib_b1 lib_b2)\n      ; Book lib_b2 is resting on book lib_b3.\n      (lib_rests-on lib_b2 lib_b3)\n      ; Book lib_b3 is resting on book lib_b5.\n      (lib_rests-on lib_b3 lib_b5)\n      ; Book lib_b4 is resting on book lib_b1.\n      (lib_rests-on lib_b4 lib_b1)\n      ; Book lib_b5 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b5)\n      ; Only book lib_b4 is uncovered.\n      (lib_uncovered lib_b4)\n    )\n    (:goal (and \n      ; Book lib_b1 must be resting on book lib_b3.\n      (lib_rests-on lib_b1 lib_b3)\n      ; Book lib_b3 must be resting on book lib_b5.\n      (lib_rests-on lib_b3 lib_b5)\n    ))\n)"
+  ],
+  "task_0_problem_translation_candidates": [
+    "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      (lib_arm-empty)\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal \n      (and\n        (lib_rests-on lib_b2 lib_b3)\n        (lib_rests-on lib_b3 lib_b1)\n      )\n    )\n)",
+    "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      ; Book lib_b2 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      ; Book lib_b3 is resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal (and \n      ; Book lib_b2 must be resting on book lib_b3.\n      (lib_rests-on lib_b2 lib_b3)\n      ; Book lib_b3 must be resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    ))\n)",
+    "(define (problem lib_BW-rand-3)\n    (:domain archive_stacks)\n    (:objects lib_b1 lib_b2 lib_b3)\n    (:init \n      ; The library arm is empty.\n      (lib_arm-empty)\n      ; Book lib_b1 is resting on the shelf.\n      (lib_rests-lib_rests-on-shelf lib_b1)\n      ; Book lib_b2 is resting on book lib_b3 and is uncovered.\n      (lib_rests-on lib_b2 lib_b3)\n      (lib_uncovered lib_b2)\n      ; Book lib_b3 is resting on book lib_b1.\n      (lib_rests-on lib_b3 lib_b1)\n    )\n    (:goal \n      (and\n        ; Book lib_b2 must be resting on book lib_b3.\n        (lib_rests-on lib_b2 lib_b3)\n        ; Book lib_b3 must be resting on book lib_b1.\n        (lib_rests-on lib_b3 lib_b1)\n      )\n    )\n)"
+  ],
+  "best_gen_domain_pddl": "(define (domain archive_stacks)\n    (:requirements :strips)\n    (:predicates (lib_arm-empty) (lib_checked-out ?x)  (lib_rests-lib_rests-on-shelf ?x)  (lib_rests-on ?x ?y)  (lib_uncovered ?x))\n    (:action lib_checkout\n        :parameters (?lib_ob)\n        :precondition (and (lib_rests-lib_rests-on-shelf ?lib_ob) (lib_arm-empty) (not (lib_checked-out ?lib_ob)))\n        :effect (and (lib_checked-out ?lib_ob) (not (lib_rests-lib_rests-on-shelf ?lib_ob)) (not (lib_uncovered ?lib_ob)) (not (lib_arm-empty)))\n    )\n     (:action lib_reshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_checked-out ?lib_ob) (lib_uncovered ?lib_underob))\n        :effect (and (not (lib_checked-out ?lib_ob)) (lib_rests-on ?lib_ob ?lib_underob) (not (lib_uncovered ?lib_underob)) (lib_arm-empty))\n    )\n     (:action lib_return\n        :parameters (?lib_ob)\n        :precondition (lib_checked-out ?lib_ob)\n        :effect (and (not (lib_checked-out ?lib_ob)) (lib_rests-lib_rests-on-shelf ?lib_ob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n    )\n     (:action lib_unshelve\n        :parameters (?lib_ob ?lib_underob)\n        :precondition (and (lib_rests-on ?lib_ob ?lib_underob) (lib_uncovered ?lib_ob) (lib_arm-empty))\n        :effect (and (not (lib_rests-on ?lib_ob ?lib_underob)) (lib_checked-out ?lib_ob) (not (lib_uncovered ?lib_ob)) (lib_uncovered ?lib_underob) (not (lib_arm-empty)))\n    )\n)"
+}

@@ -1,9 +1,9 @@
 (define (domain forge_conveyor)
-  (:requirements :typing :action-costs :numeric-fluents)
+  (:requirements :typing :action-costs)
   (:types forge_anvil-lane forge_ingot - forge_object)
   (:predicates)
 
-  (:functions (forge_total-cost) - number)
+  (:functions (total-cost) - number)
 
   (:action forge_heat-treat-2
    :parameters (?forge_s1 ?forge_s2 - forge_anvil-lane ?forge_c1 ?forge_c2 - forge_ingot)

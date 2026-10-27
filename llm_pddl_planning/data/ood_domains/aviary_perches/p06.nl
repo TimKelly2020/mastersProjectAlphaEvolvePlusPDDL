@@ -23,4 +23,4 @@ Your goal is to achieve the following configuration with the minimum possible co
 - aviary_perch_6 should have only aviary_bird_06.
 - aviary_perch_7 should have only aviary_bird_07.
 
-The total cost of moves should be minimized as indicated by the `aviary_total-cost` function.
+The total cost of moves should be minimized as indicated by the `total-cost` function.

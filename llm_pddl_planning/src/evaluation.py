@@ -844,7 +844,6 @@ class PlanningEvaluator:
                 consecutive_batch_failures = 0
                 results.extend(batch_results)
                 walk_progress['completed'] += len(batch_results)
-                progress.update(phase=f"walks {walk_progress['completed']}/{total_walks}")
                 self._log_random_walk_debug(
                     f"[rw_eval] finished batch={batch_idx} completed={walk_progress['completed']}/{total_walks}"
                 )

@@ -43,4 +43,4 @@ Your goal is to ensure that:
   - forge_ingot-out-3a to forge_seg-in-2b
   - forge_ingot-out-3b to forge_seg-out-3a
 
-The metric for success is to minimize the total cost (forge_total-cost) of the forging process.
+The metric for success is to minimize the total cost (total-cost) of the forging process.

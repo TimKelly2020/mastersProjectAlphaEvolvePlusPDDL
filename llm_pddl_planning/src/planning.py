@@ -6,6 +6,7 @@
 #
 
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import yaml
 import tempfile
 import os
@@ -169,13 +170,21 @@ async def greedy_search_async(
     pddl_obj: PDDLObj, 
     planning_strategy: PlanningStrategy,
     best_rating: float,
-    target_domain_template_pddl: str
+    target_domain_template_pddl: str,
+    state: dict | None = None
 ):
-    """Async version of greedy search with timeout/retry provisions."""
+    """Async version of greedy search with timeout/retry provisions.
+
+    `state` is updated after every turn so the caller can recover the best
+    result found so far if the search is cancelled (e.g. by a timeout).
+    """
+    if state is None:
+        state = {}
     best_generated_pddl = None
     best_conv_id = None
     step = 0
     for step in range(1, turns + 1):
+        state['step'] = step
         logging.info(f"[greedy_search] Starting turn {step}/{turns}")
         progress.update(turn=f"{step}/{turns}", phase="awaiting LLM")
         old_conv_id = conv_id
@@ -211,6 +220,8 @@ async def greedy_search_async(
             best_rating = rating
             best_generated_pddl = new_domain_pddl
             best_conv_id = conv_id
+            state.update(best_rating=best_rating, best_pddl=best_generated_pddl,
+                         best_conv_id=best_conv_id, step=step)
             logging.info(f"[greedy_search] New best rating: {best_rating}")
         progress.event(
             f"turn {step}/{turns} · rating {rating:.3f} · best {best_rating:.3f}"
@@ -238,21 +249,33 @@ def greedy_search(
     best_rating: float,
     target_domain_template_pddl: str
 ):
-    """Synchronous wrapper for greedy_search_async."""
-    best_rating, best_generated_pddl, best_conv_id, steps_taken = asyncio.run(
-        run_with_timeout_and_retry(
-            lambda: greedy_search_async(
-                turns, time_limit_seconds, start_time, conv_id, user_input,
-                gpt_client, planning_evaluator, pddl_obj, planning_strategy,
-                best_rating, target_domain_template_pddl
-            ),
-            operation_name="greedy_search",
-            timeout_s=time_limit_seconds if time_limit_seconds is not None else 900,
-            retries=1
-        )
-    )              
+    """Synchronous wrapper for greedy_search_async.
 
-    return best_rating, best_generated_pddl, best_conv_id, steps_taken
+    On timeout or failure, returns the best result found so far instead of
+    raising, so that the run still produces its summary logs.
+    """
+    state: dict = {}
+    try:
+        return asyncio.run(
+            run_with_timeout_and_retry(
+                lambda: greedy_search_async(
+                    turns, time_limit_seconds, start_time, conv_id, user_input,
+                    gpt_client, planning_evaluator, pddl_obj, planning_strategy,
+                    best_rating, target_domain_template_pddl, state
+                ),
+                operation_name="greedy_search",
+                timeout_s=time_limit_seconds if time_limit_seconds is not None else 900,
+                retries=1
+            )
+        )
+    except Exception as e:
+        logging.error("[greedy_search] aborted (%s: %s). Returning best found so far.", type(e).__name__, e)
+        return (
+            state.get('best_rating', best_rating),
+            state.get('best_pddl'),
+            state.get('best_conv_id'),
+            state.get('step', 0),
+        )
 
 def make_evolve_config(
     turns: int,
@@ -290,6 +313,12 @@ def make_evolve_config(
     config_data['llm']['evaluator_models'] = [
         {"name": gpt_client.config.model_name, "weight": 1.0}
     ] 
+    # Follow the client's endpoint so evolve uses the same server as greedy
+    # (the yaml default is hard-coded to DeepSeek).
+    base_url_fn = getattr(gpt_client, '_get_effective_base_url', None)
+    base_url = base_url_fn(gpt_client.config.base_url) if base_url_fn else None
+    if base_url:
+        config_data['llm']['api_base'] = base_url
 
     temp_config = tempfile.NamedTemporaryFile(mode='w', suffix='.yaml', delete=False)
     yaml.dump(config_data, temp_config, default_flow_style=False)
@@ -486,6 +515,10 @@ def evaluate_action_level_planning(
             target_domain_template_pddl
         )
 
+    if not best_generated_pddl:
+        # No turn produced a result; fall back to the template so scoring and summary logging still work.
+        best_generated_pddl = target_domain_template_pddl
+        best_conv_id = best_conv_id or ""
     aux.update({
         "best_conv_id": best_conv_id,
         "best_rating": best_rating,
@@ -541,26 +574,49 @@ async def evaluate_all_tasks_random_walk_async(
     t_to_gen_scores, gen_to_t_score = [], []
     dummy_pred_desc = """def describe_predicate(*args, **kwargs): return ("", "")"""
     
-    for idx, (t_gen_p, t_gt_p) in enumerate(zip(target_gen_problem_pddls, target_domain_problem_pddls), start=1):
-        logging.info(f"[evaluate_all_tasks_random_walk] Task {idx}/{len(target_gen_problem_pddls)}")
-        progress.update(candidate=None, turn=None, traces=None, phase=f"final scoring · task {idx}/{len(target_gen_problem_pddls)}")
-        task_evaluator = PlanningEvaluator(
-            env=pddl_env, target_domain_pddl=target_domain_pddl, target_problem_pddl=t_gt_p,
-            target_gen_problem_pddl=t_gen_p, rw_feedback=True, predicate_descriptor_py=dummy_pred_desc,
-            exp_flags=exp_flags, bi_rw_feedback=True,
-        )
-        try:
-            _, t_to_gen_frac, gen_to_t_frac = await run_with_timeout_and_retry(
-                lambda: task_evaluator.evaluate_generated_domain_with_random_walks(target_gen_domain_pddl),
-                operation_name=f"evaluate_all_tasks_random_walk_task_{idx}",
-                timeout_s=DEFAULT_ASYNC_TIMEOUT_S * 2  # Longer timeout for full evaluation
+    total = len(target_gen_problem_pddls)
+    # Tasks are independent and walks spend their time in planner/validator
+    # subprocesses, so score them concurrently. The default thread pool
+    # (cpu+4) would throttle this, so give it more room.
+    parallel_tasks = max(1, min(total, int(exp_flags.get('rw_parallel_tasks', 5))))
+    asyncio.get_running_loop().set_default_executor(
+        ThreadPoolExecutor(max_workers=max(32, parallel_tasks * 8))
+    )
+    task_flags = ConfigDict(exp_flags.to_dict())
+    task_flags.random_walk_batch_size = int(
+        exp_flags.get('random_walk_batch_size', exp_flags.get('rw_final_batch_size', 10))
+    )
+    sem = asyncio.Semaphore(parallel_tasks)
+    done = {'n': 0}
+    progress.update(candidate=None, turn=None, traces=None, best=None, phase=f"final scoring · 0/{total} tasks")
+
+    async def score_task(idx, t_gen_p, t_gt_p):
+        async with sem:
+            logging.info(f"[evaluate_all_tasks_random_walk] Task {idx}/{total}")
+            task_evaluator = PlanningEvaluator(
+                env=pddl_env, target_domain_pddl=target_domain_pddl, target_problem_pddl=t_gt_p,
+                target_gen_problem_pddl=t_gen_p, rw_feedback=True, predicate_descriptor_py=dummy_pred_desc,
+                exp_flags=task_flags, bi_rw_feedback=True,
             )
-        except Exception as e:
-            logging.error(f"[evaluate_all_tasks_random_walk] Task {idx} failed: {e}. Using score 0.0")
-            t_to_gen_frac, gen_to_t_frac = 0.0, 0.0
-        t_to_gen_scores.append(t_to_gen_frac)
-        gen_to_t_score.append(gen_to_t_frac)
-    
+            try:
+                _, t_to_gen_frac, gen_to_t_frac = await run_with_timeout_and_retry(
+                    lambda: task_evaluator.evaluate_generated_domain_with_random_walks(target_gen_domain_pddl),
+                    operation_name=f"evaluate_all_tasks_random_walk_task_{idx}",
+                    timeout_s=DEFAULT_ASYNC_TIMEOUT_S * 2  # Longer timeout for full evaluation
+                )
+            except Exception as e:
+                logging.error(f"[evaluate_all_tasks_random_walk] Task {idx} failed: {e}. Using score 0.0")
+                t_to_gen_frac, gen_to_t_frac = 0.0, 0.0
+            done['n'] += 1
+            progress.update(phase=f"final scoring · {done['n']}/{total} tasks")
+            return t_to_gen_frac, gen_to_t_frac
+
+    results = await asyncio.gather(*[
+        score_task(i, g, t) for i, (g, t) in enumerate(zip(target_gen_problem_pddls, target_domain_problem_pddls), start=1)
+    ])
+    t_to_gen_scores = [r[0] for r in results]
+    gen_to_t_score = [r[1] for r in results]
+
     t_to_gen_frac = mean(t_to_gen_scores)
     gen_to_t_frac = mean(gen_to_t_score)
     final_score = harmonic_mean(t_to_gen_frac, gen_to_t_frac)

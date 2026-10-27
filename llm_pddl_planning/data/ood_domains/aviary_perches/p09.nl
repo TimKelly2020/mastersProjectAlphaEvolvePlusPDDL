@@ -25,4 +25,4 @@ Your goal is to rearrange the birds to achieve the following configuration:
 - Perch 7 should have only bird 7 on it.
 - Perch 8 should have only bird 8 on it.
 
-The objective is to achieve this goal with the minimum possible cost, as indicated by the `aviary_total-cost` function.
+The objective is to achieve this goal with the minimum possible cost, as indicated by the `total-cost` function.

@@ -11,7 +11,7 @@
            garden_white garden_black - garden_species
 )
  (:init 
-   (= (garden_total-cost) 0)
+   (= (total-cost) 0)
    (garden_gardener-at garden_gardener1 garden_plot_6-1)
    (garden_gardener-has garden_gardener1 garden_white)
    (garden_gardener-at garden_gardener2 garden_plot_6-2)
@@ -200,5 +200,5 @@
     (garden_planted garden_plot_6-4 garden_white)
     (garden_planted garden_plot_6-5 garden_black)
 ))
- (:metric minimize (garden_total-cost))
+ (:metric minimize (total-cost))
 )

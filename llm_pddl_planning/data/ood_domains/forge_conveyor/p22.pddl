@@ -11,7 +11,7 @@
     forge_seg-out-1b - forge_anvil-lane
   )
   (:init
-    (= (forge_total-cost) 0)
+    (= (total-cost) 0)
     (forge_CYCLE-4 forge_seg-in-1a forge_seg-in-1b forge_seg-out-1a forge_seg-out-1b)
     (forge_CYCLE-4-WITH-ANALYSIS forge_seg-in-1a forge_seg-in-1b forge_seg-out-1a forge_seg-out-1b)
     (forge_positioned-on forge_ingot-in-1a forge_seg-in-1a)
@@ -29,5 +29,5 @@
     (forge_positioned-on forge_ingot-out-1a forge_seg-in-1b)
     (forge_positioned-on forge_ingot-out-1b forge_seg-out-1a)
   ))
-  (:metric minimize (forge_total-cost))
+  (:metric minimize (total-cost))
 )

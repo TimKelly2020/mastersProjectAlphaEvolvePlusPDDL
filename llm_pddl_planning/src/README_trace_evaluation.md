@@ -46,7 +46,7 @@ checking only *action executability* (preconditions). It has three drawbacks:
    `_get_trace_feedback` replays the recorded suite (growing it once if all
    traces replicate) instead of running the legacy 100-walk counterexample
    search. The legacy `_get_random_walk_feedback` is only used when
-   `use_trace_eval=False`. The 100-walk battery (`rw_total_walks`) is still
+   `use_trace_eval=False`. The random-walk battery (`rw_total_walks`, default 20) is still
    used for the legacy path and the end-of-run accuracy scoring
    (`evaluate_all_tasks_random_walk`).
 
@@ -71,7 +71,7 @@ checking only *action executability* (preconditions). It has three drawbacks:
 | `trace_seed_base` | `42` | Base seed for deterministic walks |
 | `trace_walk_steps` | `5` | Steps per walk (grows with suite) |
 | `trace_max_feedback_failures` | `3` | Distinct failures reported per turn |
-| `rw_total_walks` | `100` | Walks per evaluation in the legacy path and the end-of-run scoring |
+| `rw_total_walks` | `20` | Walks per evaluation in the legacy path and the end-of-run scoring |
 | `progress` | `'auto'` | Terminal display: `'auto'` (TTY detection), `'line'`, `'quiet'` |
 
 ## Terminal progress display

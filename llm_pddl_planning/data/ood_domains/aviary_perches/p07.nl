@@ -26,4 +26,4 @@ Your goal is to rearrange the birds to the following configuration:
 - aviary_perch_7 should have only aviary_bird_07 at the front.
 - aviary_perch_8 should have only aviary_bird_08 at the front.
 
-The objective is to achieve this goal configuration with the minimum possible cost, as indicated by the `aviary_total-cost` function.
+The objective is to achieve this goal configuration with the minimum possible cost, as indicated by the `total-cost` function.

@@ -18,13 +18,13 @@
                 (garden_available-species ?garden_c - garden_species)
                 (free-garden_species ?garden_r - garden_gardener))
 
-(:functions (garden_total-cost))
+(:functions (total-cost))
 
 (:action garden_switch-seed
   :parameters (?garden_r - garden_gardener ?garden_c - garden_species ?garden_c2 - garden_species)
   :precondition (and (garden_gardener-has ?garden_r ?garden_c) (garden_available-species ?garden_c2))
   :effect (and (not (garden_gardener-has ?garden_r ?garden_c)) (garden_gardener-has ?garden_r ?garden_c2)
-               (increase (garden_total-cost) 5))
+               (increase (total-cost) 5))
 ) 
 
 
@@ -32,7 +32,7 @@
   :parameters (?garden_r - garden_gardener ?garden_y - garden_plot ?garden_x - garden_plot ?garden_c - garden_species)
   :precondition (and (garden_gardener-has ?garden_r ?garden_c) (garden_gardener-at ?garden_r ?garden_x) (garden_north ?garden_y ?garden_x) (garden_fallow ?garden_y))
   :effect (and (not (garden_fallow ?garden_y)) (garden_planted ?garden_y ?garden_c)
-               (increase (garden_total-cost) 2))
+               (increase (total-cost) 2))
 )
 
 
@@ -40,7 +40,7 @@
   :parameters (?garden_r - garden_gardener ?garden_y - garden_plot ?garden_x - garden_plot ?garden_c - garden_species)
   :precondition (and (garden_gardener-has ?garden_r ?garden_c) (garden_gardener-at ?garden_r ?garden_x) (garden_south ?garden_y ?garden_x) (garden_fallow ?garden_y))
   :effect (and (not (garden_fallow ?garden_y)) (garden_planted ?garden_y ?garden_c)
-(increase (garden_total-cost) 2))
+(increase (total-cost) 2))
 )
 
 
@@ -50,7 +50,7 @@
   :precondition (and (garden_gardener-at ?garden_r ?garden_x) (garden_north ?garden_y ?garden_x) (garden_fallow ?garden_y))
   :effect (and (garden_gardener-at ?garden_r ?garden_y) (not (garden_gardener-at ?garden_r ?garden_x))
                (garden_fallow ?garden_x) (not (garden_fallow ?garden_y))
-               (increase (garden_total-cost) 3))
+               (increase (total-cost) 3))
 )
 
 
@@ -59,7 +59,7 @@
   :precondition (and (garden_gardener-at ?garden_r ?garden_x) (garden_south ?garden_y ?garden_x) (garden_fallow ?garden_y))
   :effect (and (garden_gardener-at ?garden_r ?garden_y) (not (garden_gardener-at ?garden_r ?garden_x))
                (garden_fallow ?garden_x) (not (garden_fallow ?garden_y))
-               (increase (garden_total-cost) 1))
+               (increase (total-cost) 1))
 )
 
 (:action garden_east 
@@ -67,7 +67,7 @@
   :precondition (and (garden_gardener-at ?garden_r ?garden_x) (garden_east ?garden_y ?garden_x) (garden_fallow ?garden_y))
   :effect (and (garden_gardener-at ?garden_r ?garden_y) (not (garden_gardener-at ?garden_r ?garden_x))
                (garden_fallow ?garden_x) (not (garden_fallow ?garden_y))
-	       (increase (garden_total-cost) 1))
+	       (increase (total-cost) 1))
 )
 
 (:action garden_west 
@@ -75,7 +75,7 @@
   :precondition (and (garden_gardener-at ?garden_r ?garden_x) (garden_west ?garden_y ?garden_x) (garden_fallow ?garden_y))
   :effect (and (garden_gardener-at ?garden_r ?garden_y) (not (garden_gardener-at ?garden_r ?garden_x))
                (garden_fallow ?garden_x) (not (garden_fallow ?garden_y))
-               (increase (garden_total-cost) 1))
+               (increase (total-cost) 1))
 )
 
 )

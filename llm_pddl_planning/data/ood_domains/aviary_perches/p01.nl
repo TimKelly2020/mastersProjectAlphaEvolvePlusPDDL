@@ -19,4 +19,4 @@ Your goal is to achieve the following configuration with the minimum possible co
 - Aviary bird 05 is perched on aviary perch 5.
 - Aviary bird 06 is perched on aviary perch 6.
 
-The cost of each move is 1, and you should aim to minimize the `aviary_total-cost` function to achieve the goal configuration.
+The cost of each move is 1, and you should aim to minimize the `total-cost` function to achieve the goal configuration.
