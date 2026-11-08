@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Union
 import openai
 
 from openevolve.llm.base import LLMInterface
+from openevolve.llm.rate_limit import make_http_client
 
 logger = logging.getLogger(__name__)
 
@@ -91,6 +92,7 @@ class OpenAILLM(LLMInterface):
                 base_url=self.api_base,
                 timeout=self.timeout,
                 max_retries=max_retries,
+                http_client=make_http_client(self.timeout),
             )
 
         # Only log unique models to reduce duplication
@@ -216,6 +218,26 @@ class OpenAILLM(LLMInterface):
                     logger.error(f"All {retries + 1} attempts failed with error: {str(e)}")
                     raise
 
+    def _should_stream(self) -> bool:
+        # Google closes idle non-streaming connections after ~3 minutes, which
+        # kills long reasoning generations; streamed responses stay open.
+        return "generativelanguage.googleapis.com" in str(self.api_base)
+
+    def _stream_completion(self, params: Dict[str, Any]):
+        parts: List[str] = []
+        finish_reason = None
+        chunks = 0
+        for chunk in self.client.chat.completions.create(**params, stream=True):
+            chunks += 1
+            if not chunk.choices:
+                continue
+            choice = chunk.choices[0]
+            if choice.delta and choice.delta.content:
+                parts.append(choice.delta.content)
+            if choice.finish_reason:
+                finish_reason = choice.finish_reason
+        return "".join(parts), finish_reason, f"~{chunks} chunks"
+
     async def _call_api(self, params: Dict[str, Any]) -> str:
         """Make the actual API call"""
         if self.client is None:
@@ -223,20 +245,24 @@ class OpenAILLM(LLMInterface):
 
         # Use asyncio to run the blocking API call in a thread pool
         loop = asyncio.get_event_loop()
-        response = await loop.run_in_executor(
-            None, lambda: self.client.chat.completions.create(**params)
-        )
+        if self._should_stream():
+            content, finish_reason, completion_tokens = await loop.run_in_executor(
+                None, lambda: self._stream_completion(params)
+            )
+        else:
+            response = await loop.run_in_executor(
+                None, lambda: self.client.chat.completions.create(**params)
+            )
+            choice = response.choices[0]
+            finish_reason = getattr(choice, "finish_reason", None)
+            content = choice.message.content or ""
+            completion_tokens = getattr(getattr(response, "usage", None), "completion_tokens", "unknown")
         # Logging of system prompt, user message and response content
         logger = logging.getLogger(__name__)
         logger.debug(f"API parameters: {params}")
-        logger.debug(f"API response: {response.choices[0].message.content}")
+        logger.debug(f"API response: {content}")
 
-        choice = response.choices[0]
-        finish_reason = getattr(choice, "finish_reason", None)
-        content = choice.message.content or ""
         if finish_reason == "length":
-            usage = getattr(response, "usage", None)
-            completion_tokens = getattr(usage, "completion_tokens", "unknown")
             requested = params.get("max_tokens", params.get("max_completion_tokens"))
             logger.warning(
                 f"LLM response truncated by output token limit "

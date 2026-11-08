@@ -171,32 +171,28 @@ class TestEvolveEarlyStop(unittest.TestCase):
             env = PDDLEnv(fd_py_path=FD_PY, val_bin_path=VAL_BIN, fd_search_time_limit=60)
             target_problem_pddl, _, _ = target_domain.get_task(0)
 
-            import tempfile
             from evaluation import PlanningEvaluator
             from pddl_utils import PDDLObj
 
-            with tempfile.TemporaryDirectory() as d:
-                flags = ConfigDict(dict(
-                    use_trace_eval=True,
-                    trace_store_path=os.path.join(d, "traces.json"),
-                    trace_initial=2, trace_growth_batch=2, trace_max=10,
-                    trace_goal_check_every=1, trace_seed_base=42, trace_walk_steps=4,
-                    trace_growth_pool=1, trace_max_feedback_failures=3,
-                    random_walk_task_timeout_s=120.0,
-                ))
-                evaluator = PlanningEvaluator(
-                    env=env,
-                    target_domain_pddl=target_domain.get_domain_pddl(),
-                    target_problem_pddl=target_problem_pddl,
-                    target_gen_problem_pddl=target_problem_pddl,
-                    rw_feedback=True,
-                    predicate_descriptor_py="def describe_predicate(*a, **k): return ('', '')",
-                    exp_flags=flags,
-                    bi_rw_feedback=True,
-                )
-                pddl_obj = PDDLObj.from_pddl_str(template, domain_pddl_template=template)
+            flags = ConfigDict(dict(random_walk_task_timeout_s=120.0))
+            evaluator = PlanningEvaluator(
+                env=env,
+                target_domain_pddl=target_domain.get_domain_pddl(),
+                target_problem_pddl=target_problem_pddl,
+                target_gen_problem_pddl=target_problem_pddl,
+                rw_feedback=False,
+                predicate_descriptor_py="def describe_predicate(*a, **k): return ('', '')",
+                exp_flags=flags,
+                bi_rw_feedback=True,
+            )
 
-                eval_calls = {'n': 0}
+            async def score_without_random_walks(_domain_pddl):
+                return 1.0, 1.0, 1.0
+
+            evaluator.evaluate_generated_domain_with_random_walks = score_without_random_walks
+            pddl_obj = PDDLObj.from_pddl_str(template, domain_pddl_template=template)
+
+            eval_calls = {'n': 0}
             orig_rate_domain = evaluator.rate_domain
 
             async def counting_rate_domain(*args, **kwargs):

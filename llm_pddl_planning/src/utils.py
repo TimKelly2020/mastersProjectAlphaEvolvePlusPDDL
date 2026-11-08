@@ -81,11 +81,6 @@ def extract_code(text, lang):
     return extract_raw_code(text, lang=lang)
 
 
-class _WorkerError:
-    def __init__(self, tb: str):
-        self.tb = tb
-
-
 def _exec_func(q, f, mem_limit_bytes, *ar):
     """Module-level worker entry point (must be importable for 'spawn'/'forkserver')."""
     if mem_limit_bytes is not None:
@@ -94,19 +89,11 @@ def _exec_func(q, f, mem_limit_bytes, *ar):
         # instead of consuming all RAM and taking down the whole VM.
         import resource
         resource.setrlimit(resource.RLIMIT_AS, (mem_limit_bytes, mem_limit_bytes))
-    try:
-        res = f(*ar)
-    except BaseException:
-        # Report failure immediately instead of crashing the worker: an
-        # uncaught exception prints a raw traceback to the terminal and leaves
-        # the parent waiting for the full timeout. The traceback is sent to the
-        # parent, which logs it to run.log.
-        import traceback
-        res = _WorkerError(traceback.format_exc())
+    res = f(*ar)
     q.put(res)
 
 
-def safe_function_execute(func, *args, timeout=270, mem_limit_gb=2):
+def safe_function_execute(func, *args, timeout=90, mem_limit_gb=2):
     # Use "forkserver": this process is multi-threaded (asyncio event loop +
     # worker threads), and fork() copies only the calling thread, so a forked
     # child can deadlock on locks inherited from other threads (glibc malloc
@@ -134,11 +121,6 @@ def safe_function_execute(func, *args, timeout=270, mem_limit_gb=2):
         result = None
         if process.is_alive():
             process.kill()
-    if isinstance(result, _WorkerError):
-        logging.warning(
-            "Worker for %s raised an exception:\n%s", getattr(func, '__name__', func), result.tb
-        )
-        result = None
     # Reap the child; kill if it somehow survived.
     process.join(timeout=5)
     if process.is_alive():

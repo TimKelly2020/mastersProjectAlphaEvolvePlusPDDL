@@ -29,3 +29,9 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Experiment outputs
+experiments/
+experiments-*/
+experiments */
+experiments[0-9]*/

@@ -17,8 +17,36 @@ from dataclasses import dataclass
 from typing import Optional
 import uuid
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import backoff
+import random
+import re
+import time
+import threading
+from openevolve.llm.rate_limit import make_http_client
+
+
+class ProviderQuotaExhausted(RuntimeError):
+    """The provider kept returning HTTP 429 after all backoff attempts."""
+
+
+def _retry_delay_seconds(error: Exception, attempt: int) -> float:
+    """Honour Retry-After / Gemini retryDelay; else exponential backoff with jitter."""
+    headers = getattr(getattr(error, 'response', None), 'headers', None)
+    delay = None
+    if headers is not None and headers.get('retry-after'):
+        try:
+            delay = float(headers.get('retry-after'))
+        except ValueError:
+            delay = None
+    if delay is None:
+        match = re.search(r'retry(?:Delay"?:?\s*"?|\s+in\s+)(\d+(?:\.\d+)?)\s*s', str(error), re.I)
+        if match:
+            delay = float(match.group(1))
+    if delay is None:
+        delay = min(120.0, 5.0 * (2 ** attempt))
+    return delay + random.uniform(0.0, 2.0)
 
 
 def configure_request_timeout_from_env() -> None:
@@ -136,6 +164,7 @@ class GPTClient:
                 base_url=base_url or None,
                 timeout=timeout_value,
                 max_retries=max_retries,
+                http_client=make_http_client(timeout_value),
             )
         else:
             raise ValueError(f"Unsupported model name: {config.model_name}")
@@ -143,6 +172,10 @@ class GPTClient:
         self.used_completion_tokens = 0
         self.gpt_calls = 0
         self.conv_cache = {}
+        self.api_request_count = 0
+        self.api_request_wall_seconds = 0.0
+        self.api_retry_sleep_seconds = 0.0
+        self._timing_lock = threading.Lock()
 
     def complete_one_chat(self, conv_id, user_input, temp=0.0):
         conv_ids, gpt_outputs, aux = self.complete_n_chats(conv_id, user_input, n_completions=1, temp=temp)
@@ -183,22 +216,27 @@ class GPTClient:
                 or self.config.model_name not in self.OPENAI_COMPATIBLE_MODELS
             ):
                 logging.warning(
-                    "Model %s only supports n=1; issuing %s sequential single-completion requests.",
+                    "Model %s only supports n=1; issuing %s concurrent single-completion requests.",
                     self.config.model_name,
                     n,
                 )
-                completion_results = []
-                for _ in range(n):
-                    single_kwargs = {
-                        'model': self.config.model_name,
-                        'messages': messages,
-                        'temperature': request_temperature,
-                        'n': 1,
-                    }
-                    if self.config.model_name not in self.DEEPSEEK_MODELS:
-                        single_kwargs['max_tokens'] = max_tokens
+                single_kwargs = {
+                    'model': self.config.model_name,
+                    'messages': messages,
+                    'temperature': request_temperature,
+                    'n': 1,
+                }
+                if self.config.model_name not in self.DEEPSEEK_MODELS:
+                    single_kwargs['max_tokens'] = max_tokens
 
-                    completion_results.append(self.openai_completion_with_backoff(**single_kwargs))
+                # The requests are independent; servers that batch concurrent
+                # requests (LM Studio, hosted APIs) serve them in roughly the
+                # wall time of one.
+                # LLM_MAX_PARALLEL=1 serialises them for quota-limited providers.
+                with ThreadPoolExecutor(max_workers=max(1, min(n, int(os.environ.get('LLM_MAX_PARALLEL', n))))) as pool:
+                    completion_results = list(pool.map(
+                        lambda _: self.openai_completion_with_backoff(**single_kwargs), range(n)
+                    ))
 
                 logprob_means: list[Optional[float]] = [None] * n
                 response_messages = []
@@ -331,18 +369,87 @@ class GPTClient:
     @property
     def used_tokens(self):
         cost = self.get_cost()
+        cost_str = f"${cost:.3f}" if cost is not None else "unavailable"
         return f"{self.used_prompt_tokens} prompt tokens, {self.used_completion_tokens} completion tokens, " \
-               f"costing ${cost:.3f}"
+               f"costing {cost_str}"
 
     def get_cost(self):
-        try:
-            base_price = self.PRICE_PER_M[self.config.model_name]
-            output_factor = 3 if self.config.model_name in self.OPENAI_MODELS else 5
-            return base_price * (self.used_prompt_tokens + output_factor * self.used_completion_tokens) / 1e6
-        except:
-            print("Error in getting cost")
-            return -1
+        """Estimated dollar cost, or None when the model has no pricing entry."""
+        base_price = self.PRICE_PER_M.get(self.config.model_name)
+        if base_price is None:
+            if not getattr(self, '_cost_warned', False):
+                logging.warning("No pricing entry for model %s; cost is unavailable.", self.config.model_name)
+                self._cost_warned = True
+            return None
+        output_factor = 3 if self.config.model_name in self.OPENAI_MODELS else 5
+        return base_price * (self.used_prompt_tokens + output_factor * self.used_completion_tokens) / 1e6
 
 
     def openai_completion_with_backoff(self, **kwargs):
+        """Retry HTTP 429s with Retry-After-aware backoff, then give up explicitly."""
+        max_attempts = int(os.environ.get("LLM_MAX_429_RETRIES", "6"))
+        started = time.perf_counter()
+        retry_sleep = 0.0
+        outcome = "success"
+        try:
+            for attempt in range(max_attempts + 1):
+                try:
+                    return self._completion_once(**kwargs)
+                except openai.RateLimitError as e:
+                    if attempt >= max_attempts:
+                        raise ProviderQuotaExhausted(
+                            f"Provider returned HTTP 429 on {max_attempts + 1} consecutive attempts: {e}"
+                        ) from e
+                    delay = _retry_delay_seconds(e, attempt)
+                    retry_sleep += delay
+                    logging.warning("HTTP 429 from provider; retry %s/%s in %.0fs", attempt + 1, max_attempts, delay)
+                    time.sleep(delay)
+        except Exception:
+            outcome = "failed"
+            raise
+        finally:
+            elapsed = time.perf_counter() - started
+            with self._timing_lock:
+                self.api_request_count += 1
+                self.api_request_wall_seconds += elapsed
+                self.api_retry_sleep_seconds += retry_sleep
+            logging.info(
+                "[timing] llm_request model=%s seconds=%.3f retry_sleep_seconds=%.3f outcome=%s",
+                self.config.model_name, elapsed, retry_sleep, outcome,
+            )
+
+    def timing_summary(self):
+        with self._timing_lock:
+            return {
+                'request_count': self.api_request_count,
+                'request_wall_seconds': self.api_request_wall_seconds,
+                'retry_sleep_seconds': self.api_retry_sleep_seconds,
+            }
+
+    def _completion_once(self, **kwargs):
+        # Google closes idle non-streaming connections after ~3 minutes, which
+        # kills long generations; a streamed response stays open.
+        if 'generativelanguage.googleapis.com' in str(self.client.base_url) and kwargs.get('n', 1) == 1:
+            return self._streamed_completion(**kwargs)
         return self.client.chat.completions.create(**kwargs)
+
+    def _streamed_completion(self, **kwargs):
+        """Stream one completion and rebuild the fields the callers read."""
+        from types import SimpleNamespace
+        parts = []
+        usage = None
+        stream = self.client.chat.completions.create(
+            **kwargs, stream=True, stream_options={'include_usage': True}
+        )
+        for chunk in stream:
+            if getattr(chunk, 'usage', None):
+                usage = chunk.usage
+            if chunk.choices and chunk.choices[0].delta and chunk.choices[0].delta.content:
+                parts.append(chunk.choices[0].delta.content)
+        content = ''.join(parts)
+        if usage is None:
+            # Fall back to a rough estimate if the server omits usage on streams.
+            prompt_chars = sum(len(str(m.get('content', ''))) for m in kwargs['messages'])
+            usage = SimpleNamespace(prompt_tokens=prompt_chars // 3, completion_tokens=len(content) // 3)
+        choice = SimpleNamespace(message=SimpleNamespace(content=content), logprobs=None)
+        return SimpleNamespace(choices=[choice], usage=usage)

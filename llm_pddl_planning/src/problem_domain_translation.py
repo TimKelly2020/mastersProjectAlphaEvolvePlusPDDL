@@ -126,7 +126,7 @@ def generate_exact_n_problem_translation_candidates(
         *,
         n_candidates: int,
         **kwargs
-) -> List[str]:
+) -> List[str | None]:
     gen_list = []
     for tries in range(3):
         remaining_candidates = n_candidates - len(gen_list)
@@ -288,8 +288,12 @@ def translate_problems_given_one_task(
         target_problem_templates: List[str],
 ) -> List[str]:
     system_message = prompts.PROBLEM_TRANSLATION_SYSTEM_MESSAGE
-    results = []
+    # Keep one result per target task. A failed translation is represented by
+    # None so final scoring can mark that task invalid without shifting later
+    # translations onto the wrong ground-truth task.
+    results: List[str | None] = []
     for target_problem_nl, target_problem_template in zip(target_problem_nls, target_problem_templates):
+        generated_problem: str | None = None
         try:
             prompt = prompts.ONE_SHOT_PROBLEM_TRANSLATION_PROMPT.format(
                 domain_nl=wrap_code(domain_nl, lang='markdown'),
@@ -328,15 +332,16 @@ def translate_problems_given_one_task(
                             target_problem_template,
                         )
                         if repaired_validation_error is None:
-                            results.append(repaired_pddl)
+                            generated_problem = repaired_pddl
                         else:
                             logging.warning(f"Repaired problem translation candidate is still invalid: {repaired_validation_error}")
-                    else:
+                    elif repaired_pddl is None:
                         logging.warning(f"Could not repair invalid problem translation candidate: {validation_error}")
                 else:
-                    results.append(generated_pddl)
+                    generated_problem = generated_pddl
             else:
                 logging.warning(f"extract_pddl returned None for problem translation")
         except Exception as e:
             logging.warning(f"Error generating problem translation: {e}")
+        results.append(generated_problem)
     return results
