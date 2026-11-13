@@ -1,0 +1,6 @@
+(define (problem keyed-vault-01)
+  (:domain keyed_vault)
+  (:objects entry hall vault - place brass silver - key first second - door)
+  (:init)
+  (:goal (and))
+)

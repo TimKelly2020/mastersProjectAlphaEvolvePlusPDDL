@@ -1,0 +1,6 @@
+(define (problem crate-corridor-01)
+  (:domain crate_corridor)
+  (:objects a b c d e - cell box - crate)
+  (:init)
+  (:goal (and))
+)

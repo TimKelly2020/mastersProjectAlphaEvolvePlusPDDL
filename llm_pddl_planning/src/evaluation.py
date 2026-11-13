@@ -55,6 +55,11 @@ class PlanningEvaluator:
         # picklable and can be rebuilt inside spawned worker processes.
         self.predicate_descriptor_py = predicate_descriptor_py
         self.random_walk_batch_size = self._get_int_flag('random_walk_batch_size', 5)
+        self.random_walk_count = self._get_int_flag('random_walk_count', 100)
+        if self.random_walk_batch_size < 1 or self.random_walk_count < 2:
+            raise ValueError("Random walk batch size must be positive and count must be at least 2")
+        if bi_rw_feedback and self.random_walk_count % 2:
+            raise ValueError("Bidirectional random walk count must be even")
         self.random_walk_task_timeout_s = self._get_float_flag('random_walk_task_timeout_s', 90.0)
         self.random_walk_batch_timeout_s = self._get_float_flag('random_walk_batch_timeout_s', 600.0)
         self.random_walk_heartbeat_s = self._get_float_flag('random_walk_heartbeat_s', 30.0)
@@ -484,15 +489,17 @@ class PlanningEvaluator:
             raise
 
     async def evaluate_generated_domain_with_random_walks(
-            self, domain_gen_pddl: str
+            self, domain_gen_pddl: str, *, require_complete: bool = False
     ):
         gen_plan, is_domain_valid, error_msg = self.env.search_plan(domain_gen_pddl, self.target_gen_problem_pddl)
         if not is_domain_valid:
+            if require_complete:
+                raise ValueError(f"Random-walk evaluation rejected the candidate domain: {error_msg}")
             return PlanRatings.INVALID_DOMAIN, 0, 0
 
         # Run random walks in batches with timeout/heartbeat instrumentation.
         batch_size = self.random_walk_batch_size
-        total_walks = 100
+        total_walks = self.random_walk_count
         max_consecutive_batch_failures = 1
         consecutive_batch_failures = 0
         results = []
@@ -528,6 +535,8 @@ class PlanningEvaluator:
                         for task in tasks:
                             task.cancel()
                         await asyncio.gather(*tasks, return_exceptions=True)
+                        if require_complete:
+                            raise
                         if consecutive_batch_failures >= max_consecutive_batch_failures:
                             logging.warning(
                                 "[rw_eval] aborting: %s consecutive batch failures; generated domain is likely pathological.",
@@ -553,6 +562,8 @@ class PlanningEvaluator:
 
         for walk_type, is_executable, early_return in results:
             if early_return:  # Empty plan case
+                if require_complete:
+                    raise ValueError("Random-walk evaluation encountered an empty generated-domain walk")
                 return PlanRatings.NO_PLAN, 0, 0
 
             if walk_type == 't_to_gen':
@@ -568,6 +579,11 @@ class PlanningEvaluator:
         if t_to_gen_all == 0 or gen_to_t_all == 0:
             # Not enough walks completed to judge (e.g. pathological domain aborted
             # early). Rate it as having no plan rather than crashing on a division.
+            if require_complete:
+                raise ValueError(
+                    f"Insufficient completed walks: target-to-generated={t_to_gen_all}, "
+                    f"generated-to-target={gen_to_t_all}"
+                )
             logging.warning(
                 "[rw_eval] insufficient completed walks (t_to_gen=%s, gen_to_t=%s); rating as NO_PLAN.",
                 t_to_gen_all,

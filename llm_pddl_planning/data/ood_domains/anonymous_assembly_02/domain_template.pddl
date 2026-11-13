@@ -1,0 +1,8 @@
+(define (domain zd92caa979ee9)
+ (:requirements :strips :typing) (:types z648026d4adc9 za2aca138ca0e zfb07a8fd984d) (:predicates)
+ (:action z6c0d9565e14b :parameters (?a - z648026d4adc9 ?b - z648026d4adc9) :precondition () :effect ())
+ (:action za76082ef6964 :parameters (?c - za2aca138ca0e ?s - z648026d4adc9) :precondition () :effect ())
+ (:action z7ce5cc2f70e3 :parameters (?c - za2aca138ca0e ?s - z648026d4adc9) :precondition () :effect ())
+ (:action z246139644947 :parameters (?c - za2aca138ca0e ?s - z648026d4adc9) :precondition () :effect ())
+ (:action z67903f81050c :parameters (?p - zfb07a8fd984d ?a - za2aca138ca0e ?b - za2aca138ca0e ?s - z648026d4adc9)
+  :precondition () :effect ()))

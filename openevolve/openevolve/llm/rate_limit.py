@@ -7,6 +7,7 @@ OpenEvolve), and it is charged on every HTTP attempt, including SDK retries.
 
 import logging
 import os
+import sqlite3
 import threading
 import time
 from collections import deque
@@ -52,13 +53,52 @@ class TokenRateLimiter:
             time.sleep(max(wait, 0.5) + 0.25)
 
 
-_limiter: Optional[TokenRateLimiter] = None
+class SharedRateLimiter:
+    """Reserve input tokens and requests across local experiment processes."""
+
+    def __init__(self, path: str, tokens_per_minute: int, requests_per_minute: int) -> None:
+        if tokens_per_minute < 1 or requests_per_minute < 1:
+            raise ValueError("Shared rate limits must both be positive")
+        self.path = path
+        self.budget = tokens_per_minute
+        self.requests = requests_per_minute
+        with sqlite3.connect(path, timeout=30) as db:
+            db.execute("CREATE TABLE IF NOT EXISTS reservations (timestamp REAL NOT NULL, tokens INTEGER NOT NULL)")
+
+    def acquire(self, tokens: int) -> None:
+        if tokens > self.budget:
+            raise ValueError(f"Estimated request size {tokens} exceeds shared input TPM {self.budget}")
+        while True:
+            with sqlite3.connect(self.path, timeout=30, isolation_level=None) as db:
+                db.execute("BEGIN IMMEDIATE")
+                now = time.time()
+                db.execute("DELETE FROM reservations WHERE timestamp <= ?", (now - WINDOW_SECONDS,))
+                events = db.execute("SELECT timestamp, tokens FROM reservations ORDER BY timestamp").fetchall()
+                if len(events) < self.requests and sum(event[1] for event in events) + tokens <= self.budget:
+                    db.execute("INSERT INTO reservations VALUES (?, ?)", (now, tokens))
+                    db.execute("COMMIT")
+                    return
+                wait = max(0.5, events[0][0] + WINDOW_SECONDS - now)
+                db.execute("COMMIT")
+            time.sleep(wait + 0.1)
+
+
+_limiter: Optional[TokenRateLimiter | SharedRateLimiter] = None
 _limiter_lock = threading.Lock()
 
 
-def get_limiter() -> Optional[TokenRateLimiter]:
+def get_limiter() -> Optional[TokenRateLimiter | SharedRateLimiter]:
     global _limiter
     value = os.environ.get("LLM_INPUT_TPM")
+    shared_path = os.environ.get("LLM_RATE_LIMIT_DB")
+    if shared_path:
+        rpm = os.environ.get("LLM_REQUESTS_PER_MINUTE")
+        if not value or not rpm:
+            raise ValueError("LLM_INPUT_TPM and LLM_REQUESTS_PER_MINUTE are required for shared rate limiting")
+        with _limiter_lock:
+            if _limiter is None:
+                _limiter = SharedRateLimiter(shared_path, int(value), int(rpm))
+            return _limiter
     if not value or int(value) <= 0:
         return None
     with _limiter_lock:

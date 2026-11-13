@@ -28,10 +28,19 @@ WANDB_MODE="disabled"
 export WANDB_MODE 
 
 MODEL_NAME="${MODEL_NAME:-deepseek-v4-pro}"
-TIME_LIMIT_SECONDS=7200 # 120 minutes
+TIME_LIMIT_SECONDS="${TIME_LIMIT_SECONDS:-7200}" # 120 minutes by default
 PROBLEM_TRANSLATION_CANDIDATES="${PROBLEM_TRANSLATION_CANDIDATES:-1}"
 BEST_OF_N="${BEST_OF_N:-1}"
+SEEDS="${SEEDS:-42}"
 SEARCH_TURNS="${SEARCH_TURNS:-15}"
+# Set EXPERIMENT_MODE=continual for trace-guided domain learning.
+EXPERIMENT_MODE="${EXPERIMENT_MODE:-standard}"
+RESUME_CONTINUAL="${RESUME_CONTINUAL:-False}"
+case "${EXPERIMENT_MODE}" in
+  standard) EXPERIMENT_MODE_SUFFIX="" ;;
+  continual) EXPERIMENT_MODE_SUFFIX="-continual" ;;
+  *) echo "Invalid EXPERIMENT_MODE='${EXPERIMENT_MODE}'. Use standard or continual." >&2; exit 1 ;;
+esac
 # Problem translation is off by default so the arms differ only in search
 # procedure. Set PROBLEM_TRANSLATION_ACTIVE=True for end-to-end runs.
 PROBLEM_TRANSLATION_ACTIVE="${PROBLEM_TRANSLATION_ACTIVE:-False}"
@@ -148,6 +157,8 @@ run_model() {
     --cfg.max_tasks="${max_tasks}" \
     --cfg.problem_translation_args.active="${PROBLEM_TRANSLATION_ACTIVE}" \
     --cfg.problem_translation_args.n_candidates="${PROBLEM_TRANSLATION_CANDIDATES}" \
+    --cfg.experiment_mode="${EXPERIMENT_MODE}" \
+    --cfg.resume_continual="${RESUME_CONTINUAL}" \
     --cfg.target_domain_name="${domain_name}" \
     --cfg.target_data_dir="${TARGET_DATA_DIR}" \
     --cfg.env_args.fd_py_path="${FD_PY_PATH}" \
@@ -157,7 +168,7 @@ run_model() {
     --cfg.wandb_args.entity="${WANDB_ENTITY}" \
     --cfg.wandb_args.project="${WANDB_PROJECT}" \
     --cfg.search_args.search_procedure="${search_procedure}" \
-    --cfg.log_prefix="paper_table_2/${domain_name}/${MODEL_NAME}-${variant_name}${RUN_TAG:+-${RUN_TAG}}" \
+    --cfg.log_prefix="paper_table_2/${domain_name}/${MODEL_NAME}-${variant_name}${EXPERIMENT_MODE_SUFFIX}${RUN_TAG:+-${RUN_TAG}}" \
     ${EXTRA_MAIN_ARGS:-}
 }
 
@@ -184,14 +195,27 @@ for variant_name in "${EXPERIMENT_VARIANT_NAMES[@]}"; do
 done
 
 printf 'Experiment variants: %s\n' "${EXPERIMENT_VARIANTS}"
+CONTINUAL_REPORT_ARGS=()
+IFS=',' read -r -a SEED_VALUES <<< "${SEEDS}"
+for seed in "${SEED_VALUES[@]}"; do
+  if [[ ! "$seed" =~ ^[0-9]+$ ]]; then
+    echo "Invalid seed '$seed' in SEEDS." >&2
+    exit 1
+  fi
+done
 for domain_name in "${TARGET_DOMAIN_NAMES[@]}"; do
-  for seed in "42"; do
+  for seed in "${SEED_VALUES[@]}"; do
     for variant_name in "${EXPERIMENT_VARIANT_NAMES[@]}"; do
       case "${variant_name}" in
         greedy) SEARCH_PROCEDURE="greedy" ;;
         evolve) SEARCH_PROCEDURE="evolve" ;;
       esac
-      run_model "${domain_name}" "${seed}" "${SEARCH_PROCEDURE}" "${variant_name}"
+      if [[ "${EXPERIMENT_MODE}" == "continual" ]]; then
+        run_model "${domain_name}" "${seed}" "${SEARCH_PROCEDURE}" "${variant_name}" || exit $?
+        CONTINUAL_REPORT_ARGS+=(--run-dir "./llm_pddl_planning/experiments/paper_table_2/${domain_name}/${MODEL_NAME}-${variant_name}${EXPERIMENT_MODE_SUFFIX}${RUN_TAG:+-${RUN_TAG}}/seed_${seed}")
+      else
+        run_model "${domain_name}" "${seed}" "${SEARCH_PROCEDURE}" "${variant_name}"
+      fi
     done
   done
 done
@@ -202,7 +226,13 @@ case "${GENERATE_EXPERIMENT_REPORT,,}" in
     REPORT_EXPERIMENTS_DIR="${REPORT_EXPERIMENTS_DIR:-./llm_pddl_planning/experiments/paper_table_2}"
     REPORT_OUTPUT_DIR="${REPORT_OUTPUT_DIR:-./llm_pddl_planning/experiments/paper_table_2/reports${RUN_TAG:+-${RUN_TAG}}}"
     printf 'Generating experiment summary and plots from %s\n' "${REPORT_EXPERIMENTS_DIR}"
-    if ! PYTHONPATH="${PYTHONPATH}:$(pwd)/llm_pddl_planning/src" \
+    if [[ "${EXPERIMENT_MODE}" == "continual" ]]; then
+      "${PYTHON_BIN}" llm_pddl_planning/src/rw_analysis/plot_continual.py \
+        "${CONTINUAL_REPORT_ARGS[@]}" --output-dir "${REPORT_OUTPUT_DIR}" || {
+          echo "Continual experiment report generation failed." >&2
+          exit 1
+        }
+    elif ! PYTHONPATH="${PYTHONPATH}:$(pwd)/llm_pddl_planning/src" \
       "${PYTHON_BIN}" llm_pddl_planning/src/rw_analysis/plot_search_progress.py \
       --experiments-dir "${REPORT_EXPERIMENTS_DIR}" \
       --output-dir "${REPORT_OUTPUT_DIR}"; then

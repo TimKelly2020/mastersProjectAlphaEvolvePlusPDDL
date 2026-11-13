@@ -6,6 +6,7 @@
 #
 
 import copy
+import ast
 import os
 import time
 import numpy as np
@@ -59,6 +60,18 @@ _CONFIG = config_flags.DEFINE_config_dict(
             add_domain_proposal=False,  # Whether to add a domain proposal before the problem translation candidates
         ),
         target_data_dir='ood_domains',
+        experiment_mode='standard',
+        resume_continual=False,
+        continual_input='template',
+        continual_include_description=False,
+        continual_feedback='trace',
+        continual_infer_predicates=False,
+        continual_score='legacy',
+        continual_sequential_goals=False,
+        continual_walk_strategy='initial',
+        continual_walk_count=2,
+        continual_walk_length=5,
+        continual_heldout_walk_count=2,
         max_tasks=5,  # Maximum number of tasks to evaluate
         context_domain_name='blocksworld', # This is strict, all the prompts are based on blocksworld
         target_domain_name='grippers',
@@ -68,6 +81,8 @@ _CONFIG = config_flags.DEFINE_config_dict(
         ),
         exp_flags=dict(
             run_exp_dir='',
+            random_walk_count=100,
+            random_walk_batch_size=5,
         ),
         search_args=dict(
             time_limit_seconds=120,  # Time limit for translation in seconds
@@ -77,11 +92,51 @@ _CONFIG = config_flags.DEFINE_config_dict(
 )
 
 
+def _validate_continual_resume(cfg, log_path):
+    if not os.path.exists(log_path):
+        run_dir = os.path.dirname(log_path)
+        if any(name.startswith("continual_") for name in os.listdir(run_dir)):
+            raise ValueError("Cannot verify existing continual results without their run log")
+        return
+    recorded = None
+    with open(log_path, encoding="utf-8") as file:
+        for line in file:
+            marker = "Running with config: "
+            if marker in line:
+                recorded = ast.literal_eval(line.split(marker, 1)[1].strip())
+    if recorded is None:
+        raise ValueError("Cannot verify continual resume configuration from the run log")
+    current = cfg.to_dict()
+    keys = ("experiment_mode", "target_data_dir", "target_domain_name", "data_path",
+            "seed", "max_tasks", "planning_strategy_args", "env_args", "exp_flags",
+            "continual_input", "continual_include_description", "continual_feedback", "continual_infer_predicates",
+            "continual_score", "continual_walk_strategy", "continual_walk_count",
+            "continual_walk_length", "continual_heldout_walk_count", "continual_sequential_goals")
+    legacy_defaults = {"continual_input": "template", "continual_include_description": False, "continual_feedback": "trace",
+                       "continual_infer_predicates": False, "continual_score": "legacy",
+                       "continual_walk_strategy": "initial", "continual_walk_count": 2,
+                       "continual_walk_length": 5, "continual_heldout_walk_count": 2,
+                       "continual_sequential_goals": False}
+    mismatches = [key for key in keys
+                  if recorded.get(key, legacy_defaults.get(key)) != current.get(key)]
+    for section, fields in (
+        ("gpt_args", ("model_name", "base_url")),
+        ("search_args", ("search_procedure",)),
+    ):
+        for field in fields:
+            if recorded[section].get(field) != current[section].get(field):
+                mismatches.append(f"{section}.{field}")
+    if mismatches:
+        raise ValueError(f"Cannot resume with changed configuration: {', '.join(mismatches)}")
+
+
 def run(cfg):
     run_started_at = time.perf_counter()
     timings = {}
     run_exp_dir = os.path.join(cfg.exp_path, f"{cfg.log_prefix}/seed_{cfg.seed}")
     os.makedirs(run_exp_dir, exist_ok=True)
+    if cfg.experiment_mode == 'continual' and cfg.resume_continual:
+        _validate_continual_resume(cfg, os.path.join(run_exp_dir, "run.log"))
 
     # Initialize root logger
     root_logger = logging.getLogger()
@@ -104,10 +159,14 @@ def run(cfg):
     logging.getLogger("httpcore").setLevel(logging.WARNING)
     logging.getLogger("openai").setLevel(logging.WARNING)
 
-    logging.info(f"Running with config: {cfg.to_dict()}")
+    logged_config = cfg.to_dict()
+    if cfg.experiment_mode == 'continual' and logged_config['gpt_args'].get('api_key'):
+        logged_config['gpt_args']['api_key'] = '<REDACTED>'
+    logging.info(f"Running with config: {logged_config}")
     logging.info(f"Domain: {cfg.target_domain_name}, Seed: {cfg.seed}")
-    assert cfg.context_domain_name == 'blocksworld', "Context domain must be blocksworld"
-    assert cfg.context_domain_name != cfg.target_domain_name, "Context and target domains must be different."
+    if cfg.experiment_mode == 'standard':
+        assert cfg.context_domain_name == 'blocksworld', "Context domain must be blocksworld"
+        assert cfg.context_domain_name != cfg.target_domain_name, "Context and target domains must be different."
     _seed_all(cfg.seed)
     summary_log_path = os.path.join(run_exp_dir, "summary_logs.json")
     if os.path.exists(summary_log_path):
@@ -116,6 +175,133 @@ def run(cfg):
         )
         exit(0)
     # wandb_run = _config_wandb(cfg)
+
+    if cfg.experiment_mode == 'continual':
+        from continual_learning import _persist, build_template, evaluate_final_random_walks, run_task, save_chats
+        from correspondence_search import run_correspondence_task
+        from sequential_search import run_sequential_task
+
+        if cfg.continual_score not in ("legacy", "correspondence", "paired_validation"):
+            raise ValueError(f"Unknown continual score: {cfg.continual_score}")
+        if cfg.continual_score == "paired_validation" and cfg.continual_feedback != "validation":
+            raise ValueError("Paired validation requires validation feedback")
+        if cfg.continual_score == "correspondence" and cfg.continual_feedback != "trace":
+            raise ValueError("Correspondence search requires trace feedback")
+        if cfg.continual_sequential_goals and (cfg.continual_score == "legacy" or cfg.max_tasks != 1
+                                              or cfg.continual_input != "template"):
+            raise ValueError("Sequential goals require template input, one task and paired search")
+
+        continual_summary_path = os.path.join(run_exp_dir, "continual_summary.json")
+        if os.path.exists(continual_summary_path) and not cfg.resume_continual:
+            raise FileExistsError(f"Continual experiment already exists: {continual_summary_path}")
+        previous_summary = None
+        if os.path.exists(continual_summary_path):
+            with open(continual_summary_path, encoding="utf-8") as file:
+                previous_summary = json.load(file)
+            if (previous_summary.get("status", "completed") == "completed"
+                    and len(previous_summary["tasks"]) == cfg.max_tasks):
+                logging.info("Continual experiment already completed; preserving its results.")
+                return
+        if cfg.target_domain_name in ('canonical', 'canonical_countable'):
+            data_root = os.path.join(cfg.data_path, 'connectR_Project')
+        else:
+            data_root = os.path.join(cfg.data_path, cfg.target_data_dir)
+        target_domain = Domain(data_root, cfg.target_domain_name)
+        true_domain = target_domain.get_domain_pddl()
+        raw_template = target_domain.get_domain_template_pddl()
+        template = (raw_template if cfg.continual_infer_predicates else
+                    build_template(true_domain, raw_template))
+        if cfg.continual_input not in ('template', 'description'):
+            raise ValueError(f"Unknown continual input: {cfg.continual_input}")
+        description = target_domain.get_domain_nl() if (
+            cfg.continual_input == 'description' or cfg.continual_include_description) else None
+        env = PDDLEnv(**cfg.env_args)
+        client = GPTClient(GPTConfig(**cfg.gpt_args))
+        task_summaries = list(previous_summary["tasks"]) if previous_summary else []
+        previous_elapsed = previous_summary.get("elapsed_seconds", 0.0) if previous_summary else 0.0
+        for task_index in range(cfg.max_tasks):
+            if task_index < len(task_summaries):
+                continue
+            with open(target_domain.get_task_file(task_index), encoding="utf-8") as file:
+                problem = file.read()
+            task_path = os.path.join(run_exp_dir, f"continual_task_{task_index}.json")
+            task_runner = (run_sequential_task if cfg.continual_sequential_goals else
+                           run_correspondence_task if cfg.continual_score in ("correspondence", "paired_validation")
+                           else run_task)
+            correspondence_options = ({
+                "walk_strategy": cfg.continual_walk_strategy,
+                "walk_count": cfg.continual_walk_count,
+                "walk_length": cfg.continual_walk_length,
+                "heldout_walk_count": cfg.continual_heldout_walk_count,
+            } if cfg.continual_score in ("correspondence", "paired_validation") else {})
+            if cfg.continual_sequential_goals:
+                with open(os.path.join(target_domain.domain_dir, "goals.json"), encoding="utf-8") as file:
+                    correspondence_options["goals"] = json.load(file)
+                with open(os.path.join(target_domain.domain_dir, "heldout_problems.json"), encoding="utf-8") as file:
+                    heldout_paths = json.load(file)
+                if not heldout_paths or any(os.path.basename(path) != path for path in heldout_paths):
+                    raise ValueError("Held-out problem filenames must be local and nonempty")
+                correspondence_options["heldout_problems"] = []
+                for heldout_path in heldout_paths:
+                    with open(os.path.join(target_domain.domain_dir, heldout_path), encoding="utf-8") as file:
+                        correspondence_options["heldout_problems"].append(file.read())
+            correspondence_options["description"] = description
+            task_result = task_runner(
+                true_domain=true_domain, template=template, problem=problem,
+                client=client, env=env, search=cfg.search_args.search_procedure,
+                turns=cfg.planning_strategy_args.turns,
+                best_of_n=cfg.planning_strategy_args.best_of_n,
+                time_limit_seconds=cfg.search_args.time_limit_seconds,
+                output_path=task_path, seed=cfg.seed + task_index, resume=cfg.resume_continual,
+                chat_dir=os.path.join(run_exp_dir, "chats"),
+                feedback_mode=cfg.continual_feedback,
+                infer_predicates=cfg.continual_infer_predicates,
+                **correspondence_options,
+            )
+            random_walk_evaluation = task_result.get("random_walk_evaluation")
+            if random_walk_evaluation is None or random_walk_evaluation["status"] == "failed":
+                random_walk_evaluation = evaluate_final_random_walks(
+                    result=task_result, true_domain=true_domain, problem=problem,
+                    env=env, exp_flags=cfg.exp_flags, output_path=task_path,
+                )
+            task_summaries.append({
+                "task_index": task_index,
+                "status": task_result["status"],
+                "goal_reached": task_result["goal_reached"],
+                "elapsed_seconds": task_result["elapsed_seconds"],
+                "elapsed_time_incomplete": task_result.get("elapsed_time_incomplete", False),
+                "trace_file": os.path.basename(task_path),
+                "random_walk_evaluation": random_walk_evaluation,
+                "goals_completed": task_result.get("goals_completed", []),
+            })
+            _persist(continual_summary_path, {
+                "status": "in_progress", "experiment_mode": cfg.experiment_mode,
+                "search": cfg.search_args.search_procedure, "tasks": task_summaries,
+                "input_mode": cfg.continual_input, "feedback_mode": cfg.continual_feedback,
+                "infer_predicates": cfg.continual_infer_predicates,
+                "score_mode": cfg.continual_score, "walk_strategy": cfg.continual_walk_strategy,
+                "sequential_goals": cfg.continual_sequential_goals,
+                "elapsed_seconds": previous_elapsed + time.perf_counter() - run_started_at,
+                "elapsed_time_incomplete": cfg.resume_continual,
+                "llm_timing": client.timing_summary(),
+                "llm_timing_since_resume_only": cfg.resume_continual,
+            })
+        save_chats(client, os.path.join(run_exp_dir, "chats"))
+        _persist(continual_summary_path, {
+            "status": "completed", "experiment_mode": cfg.experiment_mode,
+            "search": cfg.search_args.search_procedure, "tasks": task_summaries,
+            "input_mode": cfg.continual_input, "feedback_mode": cfg.continual_feedback,
+            "infer_predicates": cfg.continual_infer_predicates,
+            "score_mode": cfg.continual_score, "walk_strategy": cfg.continual_walk_strategy,
+            "sequential_goals": cfg.continual_sequential_goals,
+            "elapsed_seconds": previous_elapsed + time.perf_counter() - run_started_at,
+            "elapsed_time_incomplete": cfg.resume_continual,
+            "llm_timing": client.timing_summary(),
+            "llm_timing_since_resume_only": cfg.resume_continual,
+        })
+        return
+    if cfg.experiment_mode != 'standard':
+        raise ValueError(f"Unknown experiment mode: {cfg.experiment_mode}")
 
     phase_started = time.perf_counter()
     gpt_client = GPTClient(GPTConfig(**cfg.gpt_args))

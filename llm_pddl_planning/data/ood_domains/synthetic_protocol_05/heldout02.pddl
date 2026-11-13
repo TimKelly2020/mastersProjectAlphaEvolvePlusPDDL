@@ -1,0 +1,3 @@
+(define (problem task) (:domain z26c782d1bdf81d8f)
+ (:init (z5f929a0833fa358a) (zbb7713e683222f34) (z1f9462f32419252b) (z5a2f08af436006d7) (z12a984fdaf642204) (zf033df2a423b4cf7) (z734968b2fcd63baf) (ze99256718ccd5a8c) (z4506bf941021003f) (z04226a6805a4f7b4) (z04c3e51f77b2d26c) (z3457029c8f9dde7b) (zb588ba9deee20ab5))
+ (:goal (and (z9397c1978f343926) (zfc9f4726722e93c7) (zf033df2a423b4cf7) (z734968b2fcd63baf) (z0ab77a6f40a6d1a3) (zc34031dac465f546))))

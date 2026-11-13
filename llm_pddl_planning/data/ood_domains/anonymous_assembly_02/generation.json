@@ -1,0 +1,7 @@
+{
+  "generator": "generate_anonymous_domains.py",
+  "family": "assembly",
+  "seed": 4202,
+  "stages": 3,
+  "domain_sha256": "e670bddf8f668182fd6f927c7487686d59fa1bc0ccd7d563d8cc2b8dde8e54e0"
+}

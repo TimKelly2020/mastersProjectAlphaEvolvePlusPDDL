@@ -1,0 +1,22 @@
+(define (domain crate_corridor)
+  (:requirements :strips :typing)
+  (:types cell crate)
+  (:predicates
+    (worker-at ?p - cell)
+    (crate-at ?c - crate ?p - cell)
+    (clear ?p - cell)
+    (step ?from - cell ?to - cell)
+    (push-line ?behind - cell ?from - cell ?to - cell))
+  (:action walk
+    :parameters (?from - cell ?to - cell)
+    :precondition (and (worker-at ?from) (step ?from ?to) (clear ?to))
+    :effect (and (not (worker-at ?from)) (worker-at ?to)
+                 (clear ?from) (not (clear ?to))))
+  (:action push
+    :parameters (?c - crate ?behind - cell ?from - cell ?to - cell)
+    :precondition (and (worker-at ?behind) (crate-at ?c ?from)
+                       (clear ?to) (push-line ?behind ?from ?to))
+    :effect (and (not (worker-at ?behind)) (worker-at ?from)
+                 (not (crate-at ?c ?from)) (crate-at ?c ?to)
+                 (clear ?behind) (not (clear ?to))))
+)

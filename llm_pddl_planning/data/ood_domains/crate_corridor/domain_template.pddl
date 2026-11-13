@@ -1,0 +1,7 @@
+(define (domain crate_corridor)
+  (:requirements :strips :typing)
+  (:types cell crate)
+  (:predicates)
+  (:action walk :parameters (?from - cell ?to - cell) :precondition () :effect ())
+  (:action push :parameters (?c - crate ?behind - cell ?from - cell ?to - cell) :precondition () :effect ())
+)

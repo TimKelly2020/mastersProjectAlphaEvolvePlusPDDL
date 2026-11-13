@@ -1,0 +1,6 @@
+{
+  "generator": "generate_anonymous_domains.py",
+  "seed": 4101,
+  "stages": 2,
+  "domain_sha256": "20f58e876bcb39e4fa3b8d9fdac9ea71b221a758803e1f0546b32a6fe32f2a5f"
+}

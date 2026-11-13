@@ -1,0 +1,15 @@
+{
+  "generator": "generate_synthetic_protocol.py",
+  "seed": 5100,
+  "topology": "local",
+  "generation_attempt": 1,
+  "boolean_variables": 12,
+  "action_pairs": 32,
+  "reachable_states": 16384,
+  "goal_minimum_steps_from_witness_states": [
+    7,
+    5,
+    4
+  ],
+  "domain_sha256": "3b740e0668e1a4470c3f5a31b604d8e3844612d4c2d85eb64e0be2da3e8c9836"
+}

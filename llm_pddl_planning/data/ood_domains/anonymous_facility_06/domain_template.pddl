@@ -1,0 +1,8 @@
+(define (domain zde315a2203a8)
+ (:requirements :strips :typing) (:types zfa2bb860b76d z176e7318a895 z46a9d65ee557) (:predicates)
+ (:action z71c6775085b1 :parameters (?a - zfa2bb860b76d ?b - zfa2bb860b76d) :precondition () :effect ())
+ (:action zdcda5a5e779d :parameters (?t - z176e7318a895 ?l - zfa2bb860b76d) :precondition () :effect ())
+ (:action zdebf6f87ec71 :parameters (?t - z176e7318a895 ?l - zfa2bb860b76d ?from - zfa2bb860b76d) :precondition () :effect ())
+ (:action z1c8d2c7d9429 :parameters (?p - z46a9d65ee557 ?l - zfa2bb860b76d) :precondition () :effect ())
+ (:action z034b822ed305 :parameters (?p - z46a9d65ee557 ?l - zfa2bb860b76d) :precondition () :effect ())
+ (:action z21f89b6021d0 :parameters (?p - z46a9d65ee557 ?l - zfa2bb860b76d ?t - z176e7318a895) :precondition () :effect ()))

@@ -1,0 +1,8 @@
+(define (domain z1dba86315389)
+ (:requirements :strips :typing) (:types zb13a23c6db96 zf48d5e26e395 z241eec1bf02c) (:predicates)
+ (:action z9d19bb3fc6fe :parameters (?a - zb13a23c6db96 ?b - zb13a23c6db96) :precondition () :effect ())
+ (:action z6d52be20686d :parameters (?t - zf48d5e26e395 ?l - zb13a23c6db96) :precondition () :effect ())
+ (:action zbdb661ac131c :parameters (?t - zf48d5e26e395 ?l - zb13a23c6db96 ?from - zb13a23c6db96) :precondition () :effect ())
+ (:action zc457963bc08a :parameters (?p - z241eec1bf02c ?l - zb13a23c6db96) :precondition () :effect ())
+ (:action zcdacc2cb46eb :parameters (?p - z241eec1bf02c ?l - zb13a23c6db96) :precondition () :effect ())
+ (:action zcb100229a25f :parameters (?p - z241eec1bf02c ?l - zb13a23c6db96 ?t - zf48d5e26e395) :precondition () :effect ()))
