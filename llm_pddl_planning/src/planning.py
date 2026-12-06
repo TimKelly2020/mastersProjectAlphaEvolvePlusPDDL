@@ -6,6 +6,8 @@
 #
 
 import asyncio
+import json
+import math
 import yaml
 import tempfile
 import os
@@ -106,6 +108,69 @@ async def run_with_timeout_and_retry(
     raise last_error
 
 
+CANDIDATE_LOG_NAME = "candidates.jsonl"
+
+
+def candidate_log_path(exp_flags) -> str:
+    """Per-run JSONL file with one row per evaluated LLM candidate.
+
+    Both search procedures write here at the same point (right after a
+    candidate is rated), so best-so-far curves and candidate counts are
+    computed identically for every method.
+    """
+    run_dir = exp_flags.get('run_exp_dir', '') if exp_flags is not None else ''
+    if not run_dir:
+        run_dir = tempfile.mkdtemp(prefix="search_progress_")
+    progress_dir = os.path.join(run_dir, "search_progress")
+    os.makedirs(progress_dir, exist_ok=True)
+    return os.path.join(progress_dir, CANDIDATE_LOG_NAME)
+
+
+def record_candidate(log_path: str, search: str, problem_candidate: int, rating: float, **extra):
+    """Append one candidate row. Safe to call from OpenEvolve worker processes."""
+    finite = isinstance(rating, (int, float)) and math.isfinite(rating)
+    row = {
+        "search": search,
+        "problem_candidate": problem_candidate,
+        "rating": float(rating) if finite else None,
+        "time": time.time(),
+        "pid": os.getpid(),
+        **extra,
+    }
+    line = json.dumps(row) + "\n"
+    with open(log_path, "a", encoding="utf-8") as f:
+        try:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX)
+        except (ImportError, OSError):
+            pass
+        f.write(line)
+        f.flush()
+
+
+def summarize_candidates(log_path: str, search: str, problem_candidate: int) -> Dict[str, Any]:
+    """Count candidates and locate the best one, identically for all methods."""
+    ratings = []
+    if os.path.exists(log_path):
+        with open(log_path, encoding="utf-8") as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+        rows.sort(key=lambda row: row["time"])
+        ratings = [row["rating"] for row in rows
+                   if row["search"] == search and row["problem_candidate"] == problem_candidate]
+    scored = [(i, r) for i, r in enumerate(ratings, start=1) if r is not None]
+    best_index = None
+    if scored:
+        best_rating = max(r for _, r in scored)
+        best_index = next(i for i, r in scored if r == best_rating)
+    return {
+        "candidates_evaluated": len(ratings),
+        "best_candidate_index": best_index,
+        "solved": any(r == PlanRatings.SOLUTION_FOUND for _, r in scored),
+        "solved_at_candidate": next(
+            (i for i, r in scored if r == PlanRatings.SOLUTION_FOUND), None),
+    }
+
+
 def evaluate_planning_on_problem_candidates(
         problem_translation_candidates: List[str],
         context_domain: Domain,
@@ -116,7 +181,8 @@ def evaluate_planning_on_problem_candidates(
         task_index: int,
         exp_flags: ConfigDict,
         time_limit_seconds: int | None = None,
-        search_procedure: str = "greedy"
+        search_procedure: str = "greedy",
+        seed: int | None = None,
 ):
     all_ratings = []
     best_best_rating = float('-inf')
@@ -135,7 +201,9 @@ def evaluate_planning_on_problem_candidates(
             task_index=task_index,
             exp_flags=exp_flags,
             time_limit_seconds=time_limit_seconds,
-            search_procedure=search_procedure
+            search_procedure=search_procedure,
+            seed=seed,
+            problem_candidate=i + 1,
         )
         aux['gen_problem_pddl'] = candidate
         logging.info(f"Best rating for candidate {i + 1}/{len(problem_translation_candidates)}: {best_rating}")
@@ -166,23 +234,33 @@ async def greedy_search_async(
     pddl_obj: PDDLObj, 
     planning_strategy: PlanningStrategy,
     best_rating: float,
-    target_domain_template_pddl: str
+    target_domain_template_pddl: str,
+    state: dict | None = None,
+    on_rating: Callable[..., None] | None = None,
 ):
-    """Async version of greedy search with timeout/retry provisions."""
+    """Async version of greedy search.
+
+    `state` is updated whenever the best candidate changes, so the caller can
+    recover the best result if the search is cancelled by the time limit.
+    """
+    if state is None:
+        state = {}
     best_generated_pddl = None
     best_conv_id = None
     step = 0
     for step in range(1, turns + 1):
         logging.info(f"[greedy_search] Starting turn {step}/{turns}")
-        old_conv_id = conv_id
+        state['step'] = step
         try:
             new_conv_id, planning_evaluation, response_aux = await _get_best_of_n_responses_async(
-                gpt_client, 
-                planning_evaluator, 
-                pddl_obj, 
-                conv_id, 
-                user_input, 
-                planning_strategy.best_of_n
+                gpt_client,
+                planning_evaluator,
+                pddl_obj,
+                conv_id,
+                user_input,
+                planning_strategy.best_of_n,
+                on_rating=(lambda rating, sample, _step=step: on_rating(rating, turn=_step, sample=sample))
+                if on_rating else None,
             )
             if new_conv_id is not None:
                 conv_id = new_conv_id
@@ -206,6 +284,8 @@ async def greedy_search_async(
             best_rating = rating
             best_generated_pddl = new_domain_pddl
             best_conv_id = conv_id
+            state.update(best_rating=best_rating, best_pddl=best_generated_pddl,
+                         best_conv_id=best_conv_id)
             logging.info(f"[greedy_search] New best rating: {best_rating}")
         if best_rating == PlanRatings.SOLUTION_FOUND:
             logging.info(f"[greedy_search] Solution found at turn {step}")
@@ -226,32 +306,52 @@ def greedy_search(
     pddl_obj: PDDLObj, 
     planning_strategy: PlanningStrategy,
     best_rating: float,
-    target_domain_template_pddl: str
+    target_domain_template_pddl: str,
+    candidate_log: str | None = None,
+    problem_candidate: int = 1,
 ):
-    """Synchronous wrapper for greedy_search_async."""
-    best_rating, best_generated_pddl, best_conv_id, steps_taken = asyncio.run(
-        run_with_timeout_and_retry(
-            lambda: greedy_search_async(
-                turns, time_limit_seconds, start_time, conv_id, user_input,
-                gpt_client, planning_evaluator, pddl_obj, planning_strategy,
-                best_rating, target_domain_template_pddl
-            ),
-            operation_name="greedy_search",
-            timeout_s=time_limit_seconds if time_limit_seconds is not None else 300,
-            retries=1
-        )
-    )              
+    """Synchronous wrapper for greedy_search_async.
 
-    return best_rating, best_generated_pddl, best_conv_id, steps_taken
+    On timeout or failure, returns the best result found so far instead of
+    raising, so the run still produces its summary logs.
+    """
+    if candidate_log is None:
+        candidate_log = candidate_log_path(None)
+
+    def on_rating(rating, turn, sample):
+        record_candidate(candidate_log, "greedy", problem_candidate, rating, turn=turn, sample=sample)
+
+    state: dict = {}
+    try:
+        best_rating, best_generated_pddl, best_conv_id, _ = asyncio.run(
+            run_with_timeout_and_retry(
+                lambda: greedy_search_async(
+                    turns, time_limit_seconds, start_time, conv_id, user_input,
+                    gpt_client, planning_evaluator, pddl_obj, planning_strategy,
+                    best_rating, target_domain_template_pddl, state, on_rating
+                ),
+                operation_name="greedy_search",
+                timeout_s=time_limit_seconds if time_limit_seconds is not None else 300,
+                retries=1
+            )
+        )
+    except Exception as e:
+        logging.error("[greedy_search] aborted (%s: %s). Returning best found so far.", type(e).__name__, e)
+        best_rating = state.get('best_rating', best_rating)
+        best_generated_pddl = state.get('best_pddl')
+        best_conv_id = state.get('best_conv_id')
+
+    return (best_rating, best_generated_pddl, best_conv_id,
+            summarize_candidates(candidate_log, "greedy", problem_candidate))
 
 def make_evolve_config(
     turns: int,
     best_of_n: int,
     user_input: str, 
-    gpt_client: GPTClient, 
-    target_domain_template_pddl: str
-):    
-
+    gpt_client: GPTClient,
+    target_domain_template_pddl: str,
+    seed: int | None = None,
+):
     default_config_path = "openevolve/configs/default_config.yaml"
     with open(default_config_path, 'r') as f:
         config_data = yaml.safe_load(f)
@@ -262,6 +362,9 @@ def make_evolve_config(
     config_data['diff_based_evolution'] = False
     config_data['log_level'] = 'WARNING'
     config_data['max_iterations'] = turns * best_of_n
+    if seed is not None:
+        # Otherwise every run uses the yaml's fixed random_seed (42).
+        config_data['random_seed'] = int(seed)
     # Fewer parallel evaluations: each evaluation spawns FD planner subprocesses
     # plus up to 10 random-walk workers, so 4 in parallel multiplies CPU/memory
     # pressure when candidates are pathological.
@@ -308,9 +411,24 @@ def evolution_search(
     pddl_obj: PDDLObj,
     planning_strategy: PlanningStrategy,
     best_rating: float,
-    target_domain_template_pddl: str
+    target_domain_template_pddl: str,
+    candidate_log: str | None = None,
+    problem_candidate: int = 1,
+    seed: int | None = None,
 ):
-    config_path = make_evolve_config(turns, planning_strategy.best_of_n, user_input, gpt_client, target_domain_template_pddl)
+    # Same candidate budget as greedy: turns x best_of_n LLM candidates.
+    budget = turns * planning_strategy.best_of_n
+    config_path = make_evolve_config(turns, planning_strategy.best_of_n, user_input, gpt_client,
+                                     target_domain_template_pddl, seed=seed)
+    if candidate_log is None:
+        candidate_log = candidate_log_path(None)
+    # OpenEvolve rates the initial (template) program in this process and every
+    # LLM candidate in a forked worker, so the PID separates the two.
+    main_pid = os.getpid()
+
+    def log_candidate(rating):
+        if os.getpid() != main_pid:
+            record_candidate(candidate_log, "evolve", problem_candidate, rating)
 
     def evaluator_fn(code_pth: str) -> Union[Dict[str, Any], EvaluationResult]:
         logging.info(f"[evolution_search] Evaluating candidate: {code_pth}")
@@ -332,6 +450,7 @@ def evolution_search(
             )
         except Exception as e:
             logging.error(f"[evolution_search] Evaluation failed: {e}")
+            log_candidate(float('-inf'))
             # Return low score on failure
             return EvaluationResult(
                 metrics={"combined_score": float('-inf')},
@@ -342,6 +461,7 @@ def evolution_search(
         new_domain_pddl = pddl_obj.to_str()
         err_msg = planning_evaluation.error_msg
         rating = planning_evaluation.rating
+        log_candidate(rating)
 
         # Create artifacts from error message
         if err_msg is not None and len(err_msg) > 0:
@@ -364,16 +484,16 @@ def evolution_search(
     result = run_evolution(
         initial_program=initial_program_cleaned,
         evaluator=evaluator_fn,
-        iterations=turns,
+        iterations=budget,
         config=config_path,
         time_limit_seconds=time_limit_seconds,
+        # Stop as soon as a candidate reaches SOLUTION_FOUND, as greedy does.
+        target_score=PlanRatings.SOLUTION_FOUND,
     )
 
     cleanedBestCode = _clean_evolve_markers(result.best_code)
-    # iteration_found on the best program is the iteration at which the best result was found
-    iterations_completed = result.best_program.iteration_found if result.best_program is not None else 0
-
-    return result.best_score, cleanedBestCode, "conv_id_placeholder", iterations_completed
+    return (result.best_score, cleanedBestCode, "conv_id_placeholder",
+            summarize_candidates(candidate_log, "evolve", problem_candidate))
 
 def evaluate_action_level_planning(
         context_domain: Domain,
@@ -385,8 +505,12 @@ def evaluate_action_level_planning(
         task_index: int,
         exp_flags: ConfigDict,
         time_limit_seconds: int | None,
-        search_procedure: str = "greedy"
+        search_procedure: str = "greedy",
+        seed: int | None = None,
+        problem_candidate: int = 1,
 ):
+    if search_procedure not in ("greedy", "evolve"):
+        raise ValueError(f"Unknown search procedure: {search_procedure}")
     target_domain_nl_wrapped = wrap_code(target_domain.get_domain_nl(), lang='markdown')
     target_domain_pddl = target_domain.get_domain_pddl()
     target_domain_template_pddl = target_domain.get_domain_template_pddl()
@@ -426,9 +550,9 @@ def evaluate_action_level_planning(
     conv_id, _ = gpt_client.make_new_chat(system_message=SYSTEM_MESSAGE)
     user_input = init_prompt
     start_time = time.time()  # start timer for optional time limit
-    turns_taken = 0
+    candidate_log = candidate_log_path(exp_flags)
     if search_procedure == "greedy":
-        best_rating, best_generated_pddl, best_conv_id, turns_taken = greedy_search(
+        best_rating, best_generated_pddl, best_conv_id, search_summary = greedy_search(
             turns,
             time_limit_seconds,
             start_time,
@@ -439,10 +563,12 @@ def evaluate_action_level_planning(
             pddl_obj,
             planning_strategy,
             best_rating,
-            target_domain_template_pddl
+            target_domain_template_pddl,
+            candidate_log=candidate_log,
+            problem_candidate=problem_candidate,
         )
-    elif search_procedure == "evolve":
-        best_rating, best_generated_pddl, best_conv_id, turns_taken = evolution_search(
+    else:
+        best_rating, best_generated_pddl, best_conv_id, search_summary = evolution_search(
             turns,
             time_limit_seconds,
             start_time,
@@ -453,14 +579,22 @@ def evaluate_action_level_planning(
             pddl_obj,
             planning_strategy,
             best_rating,
-            target_domain_template_pddl
+            target_domain_template_pddl,
+            candidate_log=candidate_log,
+            problem_candidate=problem_candidate,
+            seed=seed,
         )
+    if not best_generated_pddl:
+        # No candidate was produced; fall back to the template so final scoring still runs.
+        best_generated_pddl = target_domain_template_pddl
 
     aux.update({
         "best_conv_id": best_conv_id,
         "best_rating": best_rating,
         "best_generated_domain_pddl": best_generated_pddl,
-        "turns_taken": turns_taken,
+        "search_procedure": search_procedure,
+        "candidate_budget": planning_strategy.turns * planning_strategy.best_of_n,
+        **search_summary,
     })
     logging.info(f"Best rating: {best_rating} with conversation id: {best_conv_id}")
     return best_rating, best_generated_pddl, aux
@@ -553,10 +687,17 @@ def evaluate_all_tasks_random_walk(
     ))
 
 
-async def _get_best_of_n_responses_async(gpt_client, planning_evaluator, pddl_obj, conv_id, user_input, n_completions):
-    """Async version of _get_best_of_n_responses with timeout/retry provisions."""
+async def _get_best_of_n_responses_async(gpt_client, planning_evaluator, pddl_obj, conv_id, user_input,
+                                         n_completions, on_rating=None):
+    """Sample n completions, rate each, and return the best.
+
+    Sampling uses STOCHASTIC_TEMPERATURE for every n (the same temperature as
+    evolve), and the returned conversation is the one that contains the
+    model's answer, so the next turn sees the previous response.
+    """
     if n_completions == 1:
-        best_conv_id, gpt_output, _ = gpt_client.complete_one_chat(conv_id, user_input)
+        best_conv_id, gpt_output, _ = gpt_client.complete_one_chat(
+            conv_id, user_input, temp=STOCHASTIC_TEMPERATURE)
         try:
             planning_evaluation = await planning_evaluator.rate_domain_modification(pddl_obj, gpt_output)
         except Exception as e:
@@ -564,7 +705,9 @@ async def _get_best_of_n_responses_async(gpt_client, planning_evaluator, pddl_ob
             raise
         if not planning_evaluation:
             raise RuntimeError("Failed to generate valid planning evaluation")
-        return conv_id, planning_evaluation, {"all_conv_ids": [best_conv_id],
+        if on_rating:
+            on_rating(planning_evaluation.rating, 1)
+        return best_conv_id, planning_evaluation, {"all_conv_ids": [best_conv_id],
                                              "all_ratings": [planning_evaluation.rating]}
     else:
         conv_ids, gpt_outputs, _ = gpt_client.complete_n_chats(
@@ -579,6 +722,8 @@ async def _get_best_of_n_responses_async(gpt_client, planning_evaluator, pddl_ob
                 pddl_obj, gpt_output
             )
             all_evaluations.append(planning_evaluation)
+            if on_rating:
+                on_rating(planning_evaluation.rating, i + 1)
             logging.info(f"Rating for completion {i}: {planning_evaluation.rating}")
             if best_evaluation is None or planning_evaluation.rating > best_evaluation.rating:
                 best_evaluation = planning_evaluation

@@ -138,6 +138,45 @@ def _read_evolution_traces(run_dir, domain):
     return list(series_by_candidate.values())
 
 
+def _read_candidate_log(run_dir, domain, search):
+    """Read search_progress/candidates.jsonl: one row per evaluated LLM candidate.
+
+    The x-axis is the candidate number (1 = first LLM candidate), counted the
+    same way for every method. Returns None when the run predates this log.
+    """
+    log_path = run_dir / "search_progress" / "candidates.jsonl"
+    if not log_path.is_file():
+        return None
+    rows = []
+    with log_path.open(encoding="utf-8") as log_file:
+        for line_number, line in enumerate(log_file, start=1):
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as error:
+                raise ValueError(f"Invalid candidate log at {log_path}:{line_number}: {error}") from error
+    rows.sort(key=lambda row: row["time"])
+    series_by_candidate = {}
+    counters = defaultdict(int)
+    for row in rows:
+        if row.get("search") != search:
+            continue
+        problem_candidate = int(row.get("problem_candidate", 1))
+        counters[problem_candidate] += 1
+        index = counters[problem_candidate]
+        _record_series(
+            series_by_candidate,
+            str(run_dir),
+            domain,
+            problem_candidate,
+            index,
+            index,
+            random_walk_score(row.get("rating")),
+        )
+    return list(series_by_candidate.values())
+
+
 def collect_runs(experiments_dir):
     """Load per-iteration run series using the run config as metadata."""
     runs = []
@@ -165,9 +204,14 @@ def collect_runs(experiments_dir):
             "seed": config.get("seed"),
             "run_dir": str(run_dir),
             "summary_metrics": summary.get("summary_metrics", {}),
+            "candidates_evaluated": summary.get("aux", {}).get("candidates_evaluated"),
+            "solved_at_candidate": summary.get("aux", {}).get("solved_at_candidate"),
         }
         summaries.append(run_summary)
-        if search == "greedy":
+        series = _read_candidate_log(run_dir, domain, search)
+        if series is not None:
+            pass
+        elif search == "greedy":
             turns = config.get("planning_strategy_args", {}).get("turns", 0)
             series = _read_greedy_log(run_dir, domain, int(turns or 0))
         else:

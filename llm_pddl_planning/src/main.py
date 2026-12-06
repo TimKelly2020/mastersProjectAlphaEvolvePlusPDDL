@@ -348,7 +348,8 @@ def run(cfg):
             task_index=first_task_index,
             exp_flags=cfg.exp_flags,
             time_limit_seconds=cfg.search_args.time_limit_seconds,
-            search_procedure=cfg.search_args.search_procedure
+            search_procedure=cfg.search_args.search_procedure,
+            seed=cfg.seed,
         )
         timings['search_and_candidate_evaluation_seconds'] = time.perf_counter() - phase_started
         phase_started = time.perf_counter()
@@ -382,7 +383,9 @@ def run(cfg):
             planning_strategy=planning_strategy,
             task_index=first_task_index,
             exp_flags=cfg.exp_flags,
-            time_limit_seconds=cfg.search_args.time_limit_seconds
+            time_limit_seconds=cfg.search_args.time_limit_seconds,
+            search_procedure=cfg.search_args.search_procedure,
+            seed=cfg.seed,
         )
         timings['search_and_candidate_evaluation_seconds'] = time.perf_counter() - phase_started
         gen_problem_list = copy.deepcopy(target_problem_list)
